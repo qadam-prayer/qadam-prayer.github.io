@@ -1,6 +1,6 @@
 import os,shutil,json,time,hashlib,sys
 SRC="/home/claude/namaz";OUT="/home/claude/qadam-prayer.github.io";P="/home/claude/pwa_src"
-skip={"index.html","index_v1_backup.html","parts_head.html","parts_script.html","parts_head.v2.bak","parts_script.v2.bak","test.html","mean_manual.json"}
+skip={"index.html","index_v1_backup.html","parts_head.html","parts_script.html","parts_head.v2.bak","parts_script.v2.bak","test.html","mean_manual.json","abdest.js","rehber_a.js","rehber_b.js"}
 if os.path.exists(OUT):
     for f in os.listdir(OUT):
         if f==".git":continue
@@ -19,8 +19,18 @@ assert mig in s;s=s.replace(mig,"",1)
 import re;h=re.sub(r'<meta name="claude:[^>]*>\n?','',h)
 pw=open(P+"/pwa_part.html").read()
 i=s.rindex("</body>");s=s[:i]+pw+"\n"+s[i:]
-open(OUT+"/index.html","w").write(h+s)
-shutil.copy2(P+"/manifest.webmanifest",OUT)
+# görseller: poses/*.jpg -> 600px webp
+from PIL import Image
+for root,ds,fs in os.walk(OUT+"/poses"):
+    for f in fs:
+        if f.endswith(".jpg"):
+            pth=os.path.join(root,f);im=Image.open(pth).convert("RGB");w,hh=im.size
+            if w>600:im=im.resize((600,round(hh*600/w)),Image.LANCZOS)
+            im.save(pth[:-4]+".webp","WEBP",quality=80,method=6);os.remove(pth)
+html=(h+s).replace('.jpg"','.webp"').replace(".jpg'",".webp'")
+assert ".jpg" not in html,"jpg kaldı"
+open(OUT+"/index.html","w").write(html)
+shutil.copy2(P+"/manifest.webmanifest",OUT);shutil.copy2(P+"/privacy.html",OUT)
 # precache list: everything except big quran audio
 pre=["./","index.html","manifest.webmanifest"]
 for root,ds,fs in os.walk(OUT):
@@ -28,7 +38,7 @@ for root,ds,fs in os.walk(OUT):
     for f in fs:
         rel=os.path.relpath(os.path.join(root,f),OUT)
         if rel in("sw.js","index.html","manifest.webmanifest","CNAME",".nojekyll") or rel.startswith("k/") and rel.endswith(".mp4"):continue
-        if rel.startswith("k/t-"):continue  # meal dosyaları istendikçe
+        if rel.startswith("k/t-") or rel.startswith("q/") or rel=="cities.json":continue  # istendikçe önbelleğe alınır
         pre.append(rel)
 dig=hashlib.sha1()
 for r in sorted(pre[1:]):

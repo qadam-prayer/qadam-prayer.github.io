@@ -15,7 +15,8 @@ const store={get(k,d){if(k in MEM)return MEM[k];try{const v=localStorage.getItem
   set(k,v){MEM[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(SYNCK.includes(k)){try{localStorage.setItem("nz-t",String(Date.now()))}catch(e){}MEM["nz-t"]=Date.now();syncYaz()}}};
 const ILK_ONB=(()=>{try{return !!JSON.parse(localStorage.getItem("nz-onb"))}catch(e){return false}})();
 const S=Object.assign({lang:null,loc:null,method:"auto",asr:"auto"},store.get("nz-set",{}));
-if(!S.lang){const n=(navigator.language||"tr").slice(0,2);S.lang=I18N[n]?n:"en"}
+if(!S.lang){const M={nb:"no",nn:"no",kmr:"ku"};S.lang="en";for(const t of (navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"en"])){const b=String(t).toLowerCase().split("-")[0],n=M[b]||b;if(I18N[n]){S.lang=n;break}}}
+const LANGS=()=>{const k=Object.keys(I18N),lat=x=>/^[A-Za-zÀ-ɏ]/.test(I18N[x].name);return [...k.filter(lat).sort((a,b)=>I18N[a].name.localeCompare(I18N[b].name,"en")),...k.filter(x=>!lat(x))]};
 // önceki sürümü kullanan için konumu koru
 if(!S.loc&&store.get("nz-tempo2",null)!=null)S.loc={n:"Mönchengladbach",cc:"DE",lat:51.185,lng:6.442,tz:"Europe/Berlin"};
 const save=()=>store.set("nz-set",S);
@@ -195,7 +196,7 @@ const VT=(()=>{const Rd=Math.PI/180,sn=d=>Math.sin(d*Rd),cs=d=>Math.cos(d*Rd),tn
     if(M.im)r.i=mg+M.im/60;else if(isNaN(r.i)||r.i>r.s+hl[1]*night)r.i=r.s+hl[1]*night;
     const z=tzOff(loc.tz,y,m,d)-LNG/15,off=M.off||[0,0,0,0,0,0];
     return[r.f,r.r,r.z,r.a,mg,r.i].map((h,k)=>Math.round((h+z)*60+off[k]))}})();
-const times=(y,m,d)=>{let M=METHODS[curMethod()];if(M===METHODS.diyanet&&S.loc.cc=="TR")M={...M,i:17};return VT(y,m,d,S.loc,M,curAsr())};
+const times=(y,m,d)=>{let M=METHODS[curMethod()];if(M===METHODS.diyanet&&S.loc.cc=="TR")M={...M,i:17};const t=VT(y,m,d,S.loc,M,curAsr());if(t.some(isNaN)){/* kutup gündüzü/gecesi: en yakın uygun enlem (65°) */const L={...S.loc,lat:Math.sign(S.loc.lat)*Math.min(Math.abs(S.loc.lat),65)},u=VT(y,m,d,L,M,curAsr());return t.map((x,k)=>isNaN(x)?u[k]:x)}return t};
 const hm=m=>{m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
 
 /* ---------- metinleri uygula ---------- */
@@ -363,7 +364,7 @@ $("ay-geri").onclick=()=>{if(--ayM<1){ayM=12;ayY--}vtAy()};$("ay-ileri").onclick
 const radio=(name,opts,val)=>opts.map(([v,l,off])=>`<label class="${off?"off":""}"><input type="radio" name="${name}" value="${v}" ${String(v)==String(val)?"checked":""} ${off?"disabled":""}> ${esc(l)}${off?` <small>${esc(T.soon)}</small>`:""}</label>`).join("");
 const country=cc=>{try{return new Intl.DisplayNames([S.lang],{type:"region"}).of(cc)}catch(e){return cc}};
 function renderSet(){
-  $("s-lang").innerHTML=Object.entries(I18N).map(([k,v])=>`<option value="${k}" ${k==S.lang?"selected":""}>${esc(v.name)}</option>`).join("");
+  $("s-lang").innerHTML=LANGS().map(k=>[k,I18N[k]]).map(([k,v])=>`<option value="${k}" ${k==S.lang?"selected":""}>${esc(v.name)}</option>`).join("");
   $("s-yer").innerHTML=S.loc?`<b>${esc(S.loc.n)}</b><span>${esc(country(S.loc.cc))}</span>`:`<span>${esc(T.noLoc)}</span>`;
   $("s-met").innerHTML=`<option value="auto">${esc(T.auto)}${S.loc?" — "+esc(METHODS[autoMethod(S.loc.cc)].n):""}</option>`+Object.entries(METHODS).map(([k,m])=>`<option value="${k}" ${k==S.method?"selected":""}>${esc(m.n)}</option>`).join("");
   $("s-asr").innerHTML=radio("asr",[["auto",T.auto],[1,T.asr1],[2,T.asr2]],S.asr);
@@ -571,7 +572,7 @@ let framed=true;try{framed=window.self!==window.top}catch(e){}if(framed||!naviga
 /* ---------- tanışma ---------- */
 let tnI=0,tnLocEl=null,tnLocPar=null,tnLocNext=null;const TN_N=5;
 function tanisAc(){const L=document.querySelector(".ust .marka");["tn-logo","tn-logo2"].forEach(i=>{$(i).innerHTML=L?L.outerHTML.replace("<h1","<div").replace("</h1>","</div>"):""});
-  $("tn-dil").innerHTML=Object.keys(I18N).map(l=>`<button data-l="${l}" lang="${l}" dir="${I18N[l].dir}">${esc(I18N[l].name)}</button>`).join("");
+  $("tn-dil").innerHTML=LANGS().map(l=>`<button data-l="${l}" lang="${l}" dir="${I18N[l].dir}">${esc(I18N[l].name)}</button>`).join("");
   $("tn-nok").innerHTML=Array.from({length:TN_N},()=>"<i></i>").join("");$("tanis").hidden=false;tnI=0;tnGoster()}
 function tnSec(){document.querySelectorAll("#tn-dil button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==S.lang));
   document.querySelectorAll("#tn-kar button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==(S.chr||"w")));
