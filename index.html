@@ -415,6 +415,7 @@ table.ay{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numer
       <div><h3 data-i="yaz"></h3><select id="s-yaz"></select></div>
       <div><h3 data-i="mez"></h3><div class="seg" id="s-mez"></div></div>
       <div><h3 data-i="tema"></h3><div class="seg" id="s-tema"></div></div>
+      <div id="ntf-w" hidden><label class="chk"><input id="s-ntf" type="checkbox"> <span data-i="ntf"></span></label><small class="not" id="ntf-not" style="display:block;margin-top:6px"></small></div>
       <div><h3 data-i="chr"></h3><div class="seg" id="s-chr"></div></div>
       <div><h3 data-i="dgAyar"></h3><div class="seg" id="s-hof"></div><label class="chk" style="margin-top:10px"><input id="s-kandil" type="checkbox"> <span data-i="dgKandil"></span></label></div>
     </div>
@@ -1179,6 +1180,29 @@ if(!S.loc&&!store.get("nz-onb",0)){sekme("namaz");tanisAc()}else{if(S.loc)store.
  const ac=()=>{if(!k)return;const x=k;k=null;x.classList.add("out");setTimeout(()=>x.remove(),260)};
  document.addEventListener("visibilitychange",()=>{document.visibilityState=="hidden"?ort():setTimeout(ac,60)});
  addEventListener("pagehide",ort);addEventListener("pageshow",()=>setTimeout(ac,60))})();
+/* ---------- vakit bildirimleri (web push, Supabase) ---------- */
+(()=>{const PU="https://ficmicpodronlgbgxzzq.supabase.co/functions/v1/push/",VK="BD-lmduXTgYMktXXIcLY_2cZIN0O4jFxV6T9xzxL95GT0jZMfdRWSFVodNlfZtxppzjO0rUukQoC2iNF8YDoBWU";
+ const w=$("ntf-w"),cb=$("s-ntf"),not=$("ntf-not");if(!w)return;
+ const b64=x=>{const r=atob((x+"=".repeat((4-x.length%4)%4)).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from(r,c=>c.charCodeAt(0))};
+ const sa=matchMedia("(display-mode: standalone)").matches||navigator.standalone,ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform=="MacIntel"&&navigator.maxTouchPoints>1);
+ const reg=async()=>{try{return await navigator.serviceWorker?.getRegistration()}catch(e){return null}};
+ const isler=()=>{if(!S.loc)return[];const out=[],now=Date.now(),f=new Intl.DateTimeFormat("en-CA",{timeZone:S.loc.tz,year:"numeric",month:"2-digit",day:"2-digit"});
+   for(let k=0;k<16;k++){const p=f.format(new Date(now+k*864e5)).split("-").map(Number),t=times(p[0],p[1],p[2]),z=tzOff(S.loc.tz,p[0],p[1],p[2]);
+     [0,2,3,4,5].forEach((ix,j)=>{const m=t[ix];if(!isFinite(m))return;const ep=Date.UTC(p[0],p[1]-1,p[2])+Math.round((m-z*60)*6e4);if(ep>now)out.push({t:ep,b:fmt(T.ntfB,{x:T.pr[j],t:hm(m)})})})}
+   const g=new Set();return out.filter(j=>!g.has(j.t)&&g.add(j.t)).sort((a,b)=>a.t-b.t).slice(0,75)};
+ const gonder=async()=>{if(!S.ntf||!("Notification" in window)||Notification.permission!="granted")return;const r=await reg(),s=r&&await r.pushManager.getSubscription();if(!s)return;
+   try{await fetch(PU+"subscribe",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({sub:s.toJSON(),jobs:isler()})})}catch(e){}};
+ const ciz=async()=>{const r=await reg();if(!r||!("PushManager" in window)||!("Notification" in window)){w.hidden=!(r&&ios&&!sa);if(!w.hidden){cb.disabled=true;not.textContent=T.ntfIos}return}
+   w.hidden=false;cb.disabled=false;cb.checked=!!S.ntf&&Notification.permission=="granted";not.textContent=Notification.permission=="denied"?T.ntfNo:T.ntfS};
+ cb.onchange=async()=>{if(cb.checked){try{const p=await Notification.requestPermission();if(p!="granted"){cb.checked=false;not.textContent=T.ntfNo;return}
+     const r=await navigator.serviceWorker.ready;let s=await r.pushManager.getSubscription();if(!s)s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(VK)});
+     S.ntf=true;save();await gonder();ciz()}catch(e){cb.checked=false;not.textContent=T.ntfNo}}
+   else{S.ntf=false;save();const r=await reg(),s=r&&await r.pushManager.getSubscription();if(s){fetch(PU+"unsubscribe",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({endpoint:s.endpoint})}).catch(()=>{});s.unsubscribe().catch(()=>{})}ciz()}};
+ let zt=0;const sset=store.set.bind(store);store.set=(k,v)=>{sset(k,v);if(k=="nz-set"&&S.ntf){clearTimeout(zt);zt=setTimeout(gonder,2500)}};
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible")gonder()});
+ const al=applyLang;applyLang=function(){al.apply(this,arguments);try{ciz()}catch(e){}};
+ ciz();setTimeout(ciz,1500);navigator.serviceWorker?.ready.then(()=>{ciz();gonder()});
+})();
 }
 </script>
 <div id="pw-up" class="pw-t" hidden><span id="pw-up-t"></span><button type="button" id="pw-up-b"></button></div>
