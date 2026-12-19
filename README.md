@@ -13,3 +13,8 @@ Bu dal (`kaynak`) uygulamanın düzenlenebilir kaynaklarını tutar. Yayındaki 
 1. `uygulama/` içeriğini bir klasöre koy, `main` dalındaki `k/*.mp4` dosyalarını `k/` altına ekle.
 2. `pwa/build.py` içindeki `SRC`, `OUT`, `P` yollarını ayarla ve çalıştır.
 3. Çıkan klasörü `main` dalına gönder.
+
+## Diller
+- `diller/<kod>.json`: 2026-12 eklenen 16 dilin çevirileri (arayüz, dua anlamları, rehberler, kurulum metinleri).
+- `diller/gen_lang.js` bunlardan `uygulama/lang_extra.js` dosyasını üretir (load.js mevcut dil dosyalarını yükler).
+- `diller/mk_tr.py` Tanzil meallerinden `k/t-<kod>.json` dosyalarını üretir (bu dosyalar `main` dalında).

@@ -34,7 +34,7 @@ es:["Nueva versión lista","Actualizar","Instala Qadam en tu teléfono","Se abre
 bs:["Nova verzija je spremna","Osvježi","Instaliraj Qadam na telefon","Otvara se jednim dodirom s početnog ekrana, preko cijelog ekrana i bez interneta.","Dodirni ikonu Dijeli (pored adresne trake ili u ••• meniju)","Skrolaj i odaberi „Dodaj na početni ekran“","Dodirni „Dodaj“ gore desno","Instaliraj","Ne sada","Razumijem","Dodirni ikonu Dijeli desno u adresnoj traci"],
 sq:["Versioni i ri është gati","Rifresko","Instalo Qadam në telefon","Hapet me një prekje nga ekrani kryesor, në ekran të plotë dhe pa internet.","Prek ikonën Ndaj (pranë shiritit të adresës ose te menyja •••)","Rrëshqit dhe zgjidh “Shto në ekranin bazë”","Prek “Shto” lart djathtas","Instalo","Jo tani","Në rregull","Prek ikonën Ndaj në të djathtë të shiritit të adresës"],
 sw:["Toleo jipya liko tayari","Onyesha upya","Sakinisha Qadam kwenye simu","Hufunguka kwa mguso mmoja kutoka skrini ya nyumbani, skrini nzima na bila mtandao.","Gusa aikoni ya Shiriki (kando ya upau wa anwani au kwenye menyu ya •••)","Sogeza na uchague “Ongeza kwenye Skrini ya Nyumbani”","Gusa “Ongeza” juu kulia","Sakinisha","Si sasa","Nimeelewa","Gusa aikoni ya Shiriki upande wa kulia wa upau wa anwani"]};
-const $=id=>document.getElementById(id);
+Object.assign(L,window.PWAL||{});const $=id=>document.getElementById(id);
 const lang=()=>{try{const s=JSON.parse(localStorage.getItem("nz-set")||"{}");return L[s.lang]?s.lang:"tr"}catch(e){return "tr"}};
 const t=()=>L[lang()];
 /* güncelleme */

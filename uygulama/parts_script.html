@@ -3,6 +3,7 @@
 <script src="mean.js"></script>
 <script src="safii_data.js"></script>
 <script src="rehber.js"></script>
+<script src="lang_extra.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -30,7 +31,7 @@ const VAKIT=[
  {id:"yatsi",dk:["#253374","#18235a"],ix:5,sky:["#1c2648","#0f1530"],g:"moon",gece:1,parts:[["s1",4,"yatsı namazının ilk sünnetini","g"],["f",4,"yatsı namazının farzını"],["s2",2,"yatsı namazının son sünnetini"],["w",3,"vitir namazını","v"]]}
 ];
 const vName=v=>T.pr[VAKIT.indexOf(v)];
-const MEZ=()=>S.mez||(["id","ms","sw"].includes(S.lang)?"s":"h");
+const MEZ=()=>S.mez||(["id","ms","sw","so","ku","ta"].includes(S.lang)?"s":"h");
 const VS={sabah:[["s",2,"sabah namazının sünnetini"],["f",2,"sabah namazının farzını"]],
  ogle:[["s1",4,"öğle namazının ilk sünnetini","c"],["f",4,"öğle namazının farzını"],["s2",2,"öğle namazının son sünnetini"]],
  ikindi:[["s",4,"ikindi namazının sünnetini","c"],["f",4,"ikindi namazının farzını"]],
@@ -62,7 +63,7 @@ const ADN={
 [DS.tr,DS.lat,DS.ar,DS.cyr,D].forEach(x=>{x.rabbenagfir=[x.rabbenagfir.join(" ")]});
 const KOLAY={...D,w:{tekbir:"Allahu Ekber",ruku:"Sub7ana Rabbiyal-3azim",secde:"Sub7ana Rabbiyal-a3la",semi:"Semi3allahu liman 7amidah",rabbana:"Rabbana lakal-7amd",selam:"Assalamu 3alaykum wa ra7matullah",t1:"Allahumme entas-salamu wa minkas-salam",t2:"Tabarakta ya zal-jalali wal-ikram",sub:"Sub7anallah",ham:"El7amdulillah",kbr:"Allahu Ekber",amin:"Amin"}};
 for(const k in DS.lat)if(!(k in KOLAY))KOLAY[k]=DS.lat[k];
-const YAZ=()=>{const y=S.yaz||"auto";if(y!="auto")return y;return S.lang=="tr"?"tr":["ar","ur","fa"].includes(S.lang)?"ar":S.lang=="ru"?"cyr":"lat"};
+const YAZ=()=>{const y=S.yaz||"auto";if(y!="auto")return y;return S.lang=="tr"?"tr":["ar","ur","fa","ps"].includes(S.lang)?"ar":["ru","kk"].includes(S.lang)?"cyr":"lat"};
 const TX=()=>YAZ()=="kolay"?KOLAY:DS[YAZ()];
 const W=k=>TX().w[k];
 const AD=()=>S.lang=="tr"?ADN.tr:["ar","ur","fa"].includes(S.lang)?ADN.ara:ADN.lat;
@@ -509,9 +510,9 @@ function exit(){clearTimeout(timer);sesDur();sayacKapat();paused=false;["durdu",
 $("cik").onclick=exit;
 
 /* ---------- Kur'an dinle ---------- */
-const MEAL={tr:"Diyanet İşleri Başkanlığı",en:"Saheeh International",de:"Frank Bubenheim & Nadeem Elyas",fr:"Muhammad Hamidullah",id:"Kementerian Agama RI",ms:"Abdullah Muhammad Basmeih",ur:"Fateh Muhammad Jalandhry",bn:"Muhiuddin Khan",fa:"Naser Makarem Shirazi",ru:"Elmir Kuliev",es:"Muhammad Isa García",bs:"Besim Korkut",sq:"Sherif Ahmeti",sw:"Ali Muhsin Al-Barwani",ar:"التفسير الميسر"};
+const MEAL={tr:"Diyanet İşleri Başkanlığı",en:"Saheeh International",de:"Frank Bubenheim & Nadeem Elyas",fr:"Muhammad Hamidullah",id:"Kementerian Agama RI",ms:"Abdullah Muhammad Basmeih",ur:"Fateh Muhammad Jalandhry",bn:"Muhiuddin Khan",fa:"Naser Makarem Shirazi",ru:"Elmir Kuliev",es:"Muhammad Isa García",bs:"Besim Korkut",sq:"Sherif Ahmeti",sw:"Ali Muhsin Al-Barwani",ar:"التفسير الميسر"};Object.assign(MEAL,window.MEALX||{});
 let KQ=null,KT={},kS=-1,kA=0,kOn=false,kTok=0;const KA=new Audio(),KP=new Audio();KA.preload=KP.preload="auto";
-async function kData(){if(!KQ)KQ=await (await fetch("k/quran.json")).json();const l=MEAL[S.lang]?S.lang:"en";if(!KT[l])KT[l]=await (await fetch("k/t-"+l+".json")).json();return [KQ,KT[l],l]}
+async function kData(){if(!KQ)KQ=await (await fetch("k/quran.json")).json();let l=MEAL[S.lang]?S.lang:({kk:"ru"}[S.lang]||"en");if(!KT[l]){let r=await fetch("k/t-"+l+".json");if(!r.ok){l="en";r=await fetch("k/t-en.json")}KT[l]=await r.json()}return [KQ,KT[l],l]}
 const kName=s=>(KQ.names[S.lang]||{})[s.n]||s.tl;
 async function renderKuran(){const[Q,,l]=await kData();
   $("sure-l").innerHTML=Q.s.map((s,j)=>`<button class="sr" data-k="${j}"><i>${s.n}</i><div><b>${esc(s.tl)}</b><small>${esc(kName(s)!=s.tl?kName(s)+" · ":"")}${s.v.length}</small></div><em>${s.ar.replace("سورة ","")}</em></button>`).join("");
