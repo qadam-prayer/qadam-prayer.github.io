@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qadam</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Qadam">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="Namaz rehberi, vakitler, Kur'an ve tesbih.">
+
+<meta name="theme-color" content="#f8f7f4" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#141316" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Cormorant+Garamond:wght@600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--gold:light-dark(#a87523,#d9a441);--bg:light-dark(#f8f7f4,#141316);--ink:light-dark(#2f2d33,#f2ece2);--mute:light-dark(#776e65,#9d958b);--card:light-dark(#ffffff,#1e1c21);--line:light-dark(#e8e5df,#2f2c33);--ac:light-dark(#4a4072,#d9a441);--ac2:light-dark(#c99a4a,#f0c977);--pri:light-dark(#3d3460,#d9a441);--onpri:light-dark(#f7f4ee,#17151a);--stage:light-dark(#e8e2d7,#e8e2d7);--r:20px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.ln[lang=ar]{font-family:"Amiri","Noto Naskh Arabic","Geeza Pro",serif;font-weight:400;font-size:27px;line-height:1.75;transform-origin:right center}.ln.cur[lang=ar]{font-size:31px}
+.ln[dir=rtl] .sy{margin-left:0;margin-right:8px}
+.abd-kart{width:100%;display:flex;align-items:center;gap:14px;text-align:start;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:14px 16px;margin-bottom:14px;color:var(--ink)}
+.abd-kart svg{width:40px;height:40px;flex:none}.abd-kart b{font:600 24px/1 "Cormorant Garamond","Amiri",serif;display:block}.abd-kart span{font-size:13px;color:var(--mute)}
+#abdest .box{max-height:88vh;display:flex;flex-direction:column;text-align:start}#abd-list{overflow:auto;margin:6px 0 12px;padding:0;list-style:none;counter-reset:a}
+#abd-list li{display:flex;gap:12px;padding:12px 2px;border-top:1px solid var(--line)}#abd-list li:first-child{border-top:0}
+#abd-list li::before{counter-increment:a;content:counter(a);flex:none;width:30px;height:30px;border-radius:50%;background:var(--pri);color:var(--onpri);display:grid;place-items:center;font-weight:600;font-size:14px}
+#abd-list b{display:block;margin-bottom:2px}#abd-list p{margin:0;color:var(--mute);font-size:15px;line-height:1.45}
+.kible{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0;display:flex;align-items:center;gap:18px}
+.kible svg{width:118px;height:118px;flex:none}.kible h3{margin:0 0 4px;font:600 24px/1.1 "Cormorant Garamond","Amiri",serif}.kible p{margin:4px 0;color:var(--mute);font-size:14px}
+#kb-kadran{transition:transform .25s linear;transform-origin:60px 60px}
+.sure-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}.sr>div{min-width:0}.sr b,.sr small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr{display:flex;align-items:center;gap:10px;text-align:start;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:12px;color:var(--ink);min-height:64px}
+.sr i{font-style:normal;flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 12%,transparent);color:var(--ac);font-weight:700;font-size:13px}
+.sr b{display:block;font-size:15px}.sr small{color:var(--mute);font-size:12px}.sr em{font:400 20px/1 "Amiri",serif;font-style:normal;margin-inline-start:auto;color:var(--mute)}
+#kp{position:fixed;inset:0;background:var(--bg);z-index:4;display:none;flex-direction:column}#kp.on{display:flex}
+#kp .kh{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}#kp .kh b{font:600 26px/1 "Cormorant Garamond","Amiri",serif}#kp .kh span{color:var(--mute);font-size:13px}#kp .kh .ar{margin-inline-start:auto;font:400 26px/1 "Amiri",serif}
+#kliste{flex:1;overflow:auto;padding:14px 14px 30px;max-width:780px;width:100%;margin:0 auto}
+.ky{padding:16px 14px;border-radius:18px;margin-bottom:6px;transition:background .3s,box-shadow .3s;cursor:pointer}
+.ky .a{font:400 27px/1.95 "Amiri","Noto Naskh Arabic",serif;text-align:right;direction:rtl}.ky .a sup{font-size:.55em;color:var(--ac);margin-inline-start:6px}
+.ky .m{margin-top:6px;color:var(--mute);font-size:15px;line-height:1.5}
+.ky.cur{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--ac)}.ky.cur .m{color:var(--ink)}
+.ky.bsm .a{text-align:center;font-size:24px;color:var(--mute)}
+.kbar{direction:ltr;display:flex;justify-content:center;align-items:center;gap:22px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--card)}
+.kbar button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px}.kbar #kpl{width:66px;height:66px;background:var(--pri);color:var(--onpri);border:0;font-size:24px}
+.kcredit{color:var(--mute);font-size:12px;margin-top:18px;line-height:1.5}.kcredit a{color:inherit}
+.ln .mn{font-size:.6em;font-weight:400;line-height:1.35;margin-top:4px;opacity:.8;font-family:"Figtree",system-ui,sans-serif}.ln.cur .mn{opacity:.92}.ln.t3{flex-wrap:wrap}.ln.t3 .mn{flex-basis:100%;margin-top:0}
+#akis,#kliste,#abd-list,.rehber-list{zoom:var(--fz,1)}
+.fsz{display:flex;gap:8px}.fsz button{flex:1;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-weight:700}.fsz button[aria-pressed=true]{border-color:var(--ac);color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}
+.og-h{font-size:20px;margin:6px 0 10px}.rk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}.rk button{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink);font-size:12.5px;font-weight:600;min-height:72px;line-height:1.15}.rk i{font-style:normal;color:var(--ac);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:color-mix(in srgb,var(--ac) 10%,transparent)}
+.hero{width:100%;border:0;border-radius:28px;background:linear-gradient(160deg,#e7e3dc,#dcd8d1);display:flex;align-items:stretch;justify-content:space-between;overflow:hidden;padding:0;margin:0 0 22px;min-height:250px;text-align:start;color:var(--ink);cursor:pointer}
+.hero-t{flex:1;display:flex;flex-direction:column;gap:10px;padding:24px 8px 22px 22px;justify-content:center}
+.hero-t b{font:600 clamp(28px,8vw,40px)/1.05 "Cormorant Garamond","Amiri",serif;color:#2b2320;text-wrap:balance}
+.hero-t span{font-size:15px;line-height:1.45;color:#5b514b}
+.hero-t em{font-style:normal;align-self:flex-start;margin-top:4px;background:var(--pri);color:var(--onpri);border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px}
+.hero img{width:42%;max-width:220px;object-fit:cover;object-position:50% 8%;align-self:stretch;mix-blend-mode:multiply}
+[dir=rtl] .hero-t{padding:24px 22px 22px 8px}
+.ilk-kart{width:100%;text-align:start;border:0;border-radius:20px;padding:16px 18px;margin-bottom:12px;background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 70%,#c8b08a));color:#fff;display:flex;flex-direction:column;gap:4px}.ilk-kart b{font:600 22px/1.1 "Cormorant Garamond","Amiri",serif}.ilk-kart span{font-size:14px;opacity:.9}
+.ezb{max-height:90vh;overflow:auto;text-align:start;width:min(560px,100%)}#ez-dualar{display:flex;flex-direction:column;gap:8px}#ez-dualar button{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;color:var(--ink);font-size:16px;font-weight:600;min-height:50px;text-align:start}#ez-dualar small{color:var(--mute);font-weight:400}#ez-dualar .ok2{color:#2f8f5b}
+.ez-ust{display:flex;align-items:center;gap:10px}.ez-ust b{font-size:18px}.ez-ust span{margin-inline-start:auto;color:var(--mute);font-size:14px}.ez-bar{height:4px;background:var(--line);border-radius:4px;margin:10px 0 14px;overflow:hidden}.ez-bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .3s}
+.ez-kart{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px 18px;min-height:150px;display:flex;flex-direction:column;justify-content:center;text-align:center;zoom:var(--fz,1)}#ez-satir{font-size:24px;font-weight:600;line-height:1.4;transition:filter .3s}#ez-satir[lang=ar]{font:400 30px/1.8 "Amiri",serif}.ez-mn{color:var(--mute);margin-top:10px;font-size:15px;transition:filter .3s}.ez-kart.gizli #ez-satir,.ez-kart.gizli .ez-mn{filter:blur(9px)}
+[hidden]{display:none!important}.ez-sor{font-weight:600;text-align:center;margin:14px 0 6px}.ez-uyari{background:#fbeee0;color:#6b4a1f;border-radius:12px;padding:10px 12px;font-size:14px;margin:0 0 10px}
+.rk{grid-template-columns:repeat(2,1fr)!important}
+.adm{display:flex;flex-direction:column;gap:6px}.ad-img{background:linear-gradient(160deg,#e7e3dc,#dcd8d1);border-radius:18px;height:min(36vh,300px);display:flex;justify-content:center;overflow:hidden}.ad-img img{height:100%;object-fit:contain;mix-blend-mode:multiply}
+.ad-rk{color:var(--mute);margin-top:4px}.ad-h{margin:0;font-size:21px}.ad-ok{max-height:30vh;overflow:auto;background:var(--bg);border-radius:14px;padding:10px 12px;font-size:16px;line-height:1.5}
+.ad-ok b{display:block;font-size:13px;color:var(--ac);margin-top:6px}.ad-ok b:first-child{margin-top:0}.ad-ok p{margin:2px 0}.ad-ok .i{font-style:italic;color:var(--mute)}.ad-ok .x{color:var(--mute);font-size:13px}
+.ad-okw{position:relative}.ad-ok{scrollbar-width:none;padding-right:22px!important}.ad-ok::-webkit-scrollbar{display:none}
+.ad-tr{display:none;position:absolute;top:10px;bottom:10px;right:6px;width:6px;border-radius:6px;background:var(--line)}.ad-tr i{position:absolute;left:0;right:0;border-radius:6px;background:var(--ac);min-height:24px}.ad-okw.kay .ad-tr{display:block}
+.ad-ipucu{display:none;position:absolute;left:0;right:0;bottom:0;height:46px;border-radius:0 0 14px 14px;background:linear-gradient(transparent,var(--bg) 70%);align-items:flex-end;justify-content:center;gap:4px;padding-bottom:5px;font-size:12px;font-weight:600;color:var(--ac);pointer-events:none}
+.ad-okw.kay .ad-ipucu{display:flex}.ad-okw.kay.son .ad-ipucu{display:none}.ad-ipucu svg{animation:adz 1.4s ease-in-out infinite}@keyframes adz{50%{transform:translateY(3px)}}
+.ad-ok .m{color:var(--mute);font-size:.88em;margin:0 0 6px}.ad-anl{align-self:flex-start;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px}.ad-anl[aria-pressed=true]{border-color:var(--ac);color:var(--ac)}
+.tsb-kart{width:100%;display:flex;align-items:center;gap:14px;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:14px 16px;margin-top:14px;text-align:start;color:var(--ink)}
+.tsb-kart i{width:46px;height:46px;border-radius:50%;background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac);display:grid;place-items:center;flex:none}.tsb-kart div{flex:1;display:flex;flex-direction:column}.tsb-kart b{font-size:18px}.tsb-kart span{color:var(--mute);font-size:14px}.tsb-kart em{font-style:normal;font-size:24px;color:var(--mute)}
+.tsbx{display:flex;flex-direction:column;gap:10px;align-items:stretch}.tsb-sif{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;font-weight:600;font-size:13px}
+.tsb-z{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.tsb-z::-webkit-scrollbar{display:none}.tsb-z button{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 12px;font-weight:600;font-size:14px;white-space:nowrap}.tsb-z button[aria-pressed=true]{background:var(--pri);color:var(--onpri);border-color:var(--ac)}
+.tsb-alan{position:relative;border:0;background:none;width:min(72vw,300px);aspect-ratio:1;align-self:center;padding:0;color:var(--ink);-webkit-tap-highlight-color:transparent;touch-action:manipulation}.tsb-alan:active{transform:scale(.98)}
+.tsb-alan svg{width:100%;height:100%;transform:rotate(-90deg)}.tsb-alan .tr{fill:var(--card);stroke:var(--line);stroke-width:8}.tsb-alan .ar{fill:none;stroke:var(--ac);stroke-width:8;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .2s}
+.tsb-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.tsb-in b{font-weight:700;font-size:clamp(52px,16vw,76px);line-height:1;font-variant-numeric:tabular-nums}.tsb-in small{color:var(--mute);font-size:16px}.tsb-in em{font-style:normal;color:var(--ac);font-weight:700;font-size:14px;min-height:18px}.tsb-in i{font-style:normal;color:#2f8f5b;font-weight:700}
+.tsb-ad{text-align:center;font-size:20px;font-weight:600;margin:0}.tsb-h{display:flex;gap:8px;justify-content:center}.tsb-h button{min-width:64px;height:40px;border-radius:20px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600}.tsb-h button[aria-pressed=true]{border-color:var(--ac);color:var(--ac)}
+.rm{display:flex;flex-direction:column;align-items:center;background:linear-gradient(160deg,#283a73,#17204a);border:1px solid #d9a44166;color:#fdfcfa;border-radius:20px;padding:14px;margin-bottom:14px}.rm span{opacity:.95;font-size:14px}.rm b{color:#d9a441;font-size:34px;font-variant-numeric:tabular-nums;letter-spacing:1px}.rm small{opacity:.92}
+.dg-chip{display:block;width:100%;border:0;border-radius:14px;background:color-mix(in srgb,var(--ac) 12%,var(--card));color:var(--ac);font-weight:600;font-size:15px;padding:10px 14px;margin-bottom:14px;text-align:start}
+.dg{margin:18px 0}.dg-ust{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.dg-ust h3{margin:0}.dg-ust span{color:var(--mute);font-size:14px}
+#dg-list{list-style:none;margin:10px 0;padding:0;display:flex;flex-direction:column;gap:8px}#dg-list li{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+#dg-list li.bu{border-color:var(--ac)}#dg-list div{display:flex;flex-direction:column;gap:2px}#dg-list b{font-size:16px}#dg-list span{color:var(--mute);font-size:13px}#dg-list p{margin:4px 0 0;font-size:14px}#dg-list em{font-style:normal;font-size:13px;font-weight:600;color:var(--ac);white-space:nowrap}
+.ust-not{margin:-6px 0 14px}[dir=rtl] .marka{text-align:right}
+.marka{display:flex;align-items:center;gap:12px;margin:0 0 6px;line-height:1}.marka img{width:44px;height:44px;border-radius:11px;box-shadow:0 4px 14px -6px rgba(0,0,0,.45)}.marka span{font:600 40px/1 "Cormorant Garamond",serif;color:light-dark(var(--ink),#efe4cf);letter-spacing:-.5px}[dir=rtl] .marka{justify-content:flex-end}
+
+#vakitler .vk{color:#fdfcfa!important}#vakitler .vk{border:1px solid rgba(255,255,255,.06)}#vakitler .vk span{color:#ebe8f0}#vakitler .vk>*{position:relative}#vakitler .vk svg{position:absolute}#vakitler .vk.gece::before{display:none}#vakitler .vk.gece{color:#eef1f7!important}
+.vk.simdi{outline:2px solid var(--gold);outline-offset:3px}
+.vk.simdi::after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:var(--gold);right:16px;bottom:16px;box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 25%,transparent)}
+[dir=rtl] .vk.simdi::after{right:auto;left:16px}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.tabs button[aria-selected=true]{color:var(--ink)}
+.hero{background:linear-gradient(160deg,#efede9,#e3e0da)!important}
+.hero-t em{background:#3d3460!important;color:#f7f4ee!important}
+.dg-chip{background:color-mix(in srgb,var(--gold) 14%,var(--card));color:var(--ac)}
+.tsb-kart i,.rk i,.sr i{background:color-mix(in srgb,var(--gold) 16%,transparent);color:var(--ac)}
+.tsb-alan .ar{stroke:var(--gold)}
+.ez-bar i,.ad-tr i{background:var(--gold)}
+#tanis{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) 20px max(16px,env(safe-area-inset-bottom))}#tanis[hidden]{display:none}
+.tn-nok{display:flex;gap:6px;justify-content:center;padding:8px 0 4px}.tn-nok i{width:22px;height:4px;border-radius:2px;background:var(--line)}.tn-nok i.on{background:var(--gold)}
+.tn-ic{flex:1;overflow:auto;padding:14px 2px}.tn-adim{display:none;flex-direction:column;gap:10px;max-width:520px;margin:0 auto}.tn-adim.on{display:flex;animation:tnf .35s ease}@keyframes tnf{from{opacity:0;transform:translateY(8px)}}
+.tn-adim h2{font:600 32px/1.1 "Cormorant Garamond","Amiri",serif;margin:6px 0 0}.tn-adim p{color:var(--mute);margin:0 0 6px;line-height:1.5}.tn-adim h3{margin:10px 0 4px;font-size:14px;color:var(--mute);font-weight:600}
+.tn-logo{margin:16px 0 8px}.tn-logo .marka img{width:64px;height:64px;border-radius:16px}.tn-logo .marka span{font-size:52px}
+.tn-dil{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.tn-dil button,.tn-sec button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px 14px;font:inherit;font-weight:600;text-align:start;min-height:50px}
+.tn-dil button[aria-pressed=true],.tn-sec button[aria-pressed=true],.tn-kar button[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold)}
+.tn-kar{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tn-kar button{border:1px solid var(--line);background:#ece6db;border-radius:18px;padding:0;overflow:hidden;display:flex;flex-direction:column;color:#2f2d33;font:inherit;font-weight:600}
+.tn-kar img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%;mix-blend-mode:multiply}.tn-kar span{padding:10px;background:var(--card);color:var(--ink)}
+.tn-sec{display:flex;flex-direction:column;gap:10px}.tn-sec button{display:flex;flex-direction:column;gap:3px}.tn-sec small{color:var(--mute);font-weight:400;font-size:13px}
+#tn-yer>div{display:flex;flex-direction:column;gap:8px}#tn-yer h3{display:none}#tn-yer input[type=search]{width:100%;font:inherit;font-size:16px;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:8px 12px}#tn-yer #sonuc{list-style:none;padding:0;margin:0}#tn-yer #sonuc button{width:100%;text-align:start;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;padding:12px 4px}#tn-yer .yerim:empty{display:none}
+.tn-alt{display:flex;gap:10px;max-width:520px;width:100%;margin:0 auto}.tn-alt .btn{flex:1;min-height:52px}.tn-ilk{margin-top:14px}
+.tes-git{width:100%;margin-top:10px;min-height:50px}
+#rsay{position:fixed;z-index:3;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--bg);padding:16px;text-align:center}#rsay.on{display:flex}
+.rs-z{font:600 30px/1.2 "Cormorant Garamond","Amiri",serif;margin:0}.rs-h{position:relative;width:min(56vw,240px);aspect-ratio:1}.rs-h svg{width:100%;height:100%;transform:rotate(-90deg)}
+.rs-h .tr{fill:var(--card);stroke:var(--line);stroke-width:8}.rs-h .ar{fill:none;stroke:var(--gold);stroke-width:8;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .15s}
+.rs-h span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.rs-h b{font-size:clamp(48px,14vw,68px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}.rs-h small{color:var(--mute);font-size:16px}
+.rs-ip{color:var(--mute);margin:0;font-size:14px}.rs-alt{display:flex;gap:10px}.rs-b{min-height:44px;min-width:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 16px;font:inherit;font-weight:600;display:flex;align-items:center;justify-content:center}
+
+/* uyum: lacivert = seçili/etkileşim, altın = vurgu/ilerleme */
+.tsb-alan .ar,.ez-bar i,.ad-tr i{stroke:var(--gold)}.ez-bar i,.ad-tr i{background:var(--gold)}
+.tsb-kart i,.rk i,.sr i{background:light-dark(#efecf5,color-mix(in srgb,var(--gold) 16%,transparent))!important;color:var(--ac)!important}
+.dg-chip{background:light-dark(#efecf5,color-mix(in srgb,var(--gold) 14%,var(--card)))!important}
+.tabs button[aria-selected=true]{color:light-dark(#3d3460,var(--ink));font-weight:700}
+.tsb-h button[aria-pressed=true],.fsz button[aria-pressed=true],.ad-anl[aria-pressed=true]{background:light-dark(#efecf5,transparent)}
+.tsb-z button[aria-pressed=true]{border-color:var(--pri)}
+.bugun *{--mute:#dcd8e6}#vakitler .vk span{opacity:.95}.bugun [style*=opacity],.bugun small,.bugun span{opacity:1}
+
+.hz-ozel{display:block;margin:12px auto 0;border:1px solid var(--line);background:var(--card);color:var(--ac);font:inherit;font-weight:600;font-size:14px;border-radius:999px;padding:9px 16px}
+.hz-ozel small{color:var(--mute);font-weight:500}
+.seg3{display:flex;gap:4px;background:var(--line);border-radius:12px;padding:3px;flex:none}
+.seg3 button{border:0;background:transparent;color:var(--mute);font:inherit;font-size:12.5px;font-weight:600;padding:7px 9px;border-radius:9px;white-space:nowrap}
+.seg3 button[aria-pressed=true]{background:var(--pri);color:var(--onpri)}
+.bil-r{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.bil-r span{font-weight:600;font-size:15px;min-width:0}
+.bil-hz{margin:10px 0 8px}.bil-hz p{margin:12px 0 6px!important;font-size:14px}
+#bil-h2{color:var(--mute);font-weight:500!important}
+.bil-v{display:flex;gap:6px;flex-wrap:wrap}
+.bil-v button{min-width:52px;height:36px;border-radius:18px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:600}
+.bil-v button[aria-pressed=true]{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+#bu-dua p{margin:12px 0 6px!important}#bu-seg .seg3{display:flex}#bu-seg .seg3 button{flex:1;font-size:14px;padding:9px 6px}
+@media (max-width:380px){.bil-r{flex-direction:column;align-items:stretch}.seg3 button{flex:1}}
+#akis .ln{overflow-wrap:anywhere;word-break:break-word}
+#run .r-mn{display:none;margin-left:auto;border:0;background:rgba(255,255,255,.08);color:inherit;width:38px;height:32px;border-radius:10px;font-size:20px;line-height:1}
+#run.tes .r-mn{display:block}#run.tes #ryer{display:none}
+#run.tes #sahne{display:none}#run.tes .panes{grid-template-rows:1fr;grid-template-columns:1fr}
+#run.tes #yazi{overflow-y:auto;-webkit-overflow-scrolling:touch;mask-image:none;-webkit-mask-image:none}
+#run.tes #akis{padding:18vh 0 40vh}#run.tes #akis .ln{opacity:1;cursor:pointer}#run.tes #akis .ln .t{display:none}
+#durdu.tes .hzx,#durdu.tes .hiz,#durdu.tes .hz-p,#durdu.tes #bu-dua{display:none!important}
+#sc-list .tes-p{display:block;width:100%;margin:10px 0 12px;min-height:56px;border:0;border-radius:16px;background:var(--pri);color:var(--onpri);font:inherit;font-size:17px;font-weight:700;text-align:center;cursor:pointer}
+</style>
+</head>
+<body>
+<style>
+
+#sp{position:fixed;inset:0;z-index:100;background:#151b3d;cursor:pointer}#sp svg{animation:spIn .35s ease-out both}#sp svg{position:absolute;inset:0;width:100%;height:100%}
+#sp .qg{animation:rise 1.45s cubic-bezier(.22,.8,.25,1) .25s both}
+#sp .tl{transform-origin:592px 620px;animation:tail .5s ease-out 1.35s both}
+#sp .gl{animation:fade 1.4s ease-out .5s both}#sp .rf{animation:rf .6s ease-out both;transform-origin:512px 0}
+#sp .tx{position:absolute;left:0;right:0;top:calc(50% + min(40vw,250px));text-align:center;color:#efe4cf}
+#sp .tx b{display:block;font:600 46px/1 "Cormorant Garamond",serif;color:#efe4cf;letter-spacing:.5px;animation:up .8s ease-out 1.6s both}
+#sp .tx span{display:block;margin-top:12px;font-size:16px;color:#cfc3d6;animation:up .7s ease-out 1.95s both}
+@keyframes spIn{from{opacity:0}}@keyframes rise{from{transform:translateY(270px)}}@keyframes tail{from{opacity:0;transform:scale(.4)}}
+@keyframes fade{from{opacity:0}}@keyframes rf{from{opacity:0;transform:scaleX(.2)}}@keyframes up{from{opacity:0;transform:translateY(10px)}}
+#sp.out{animation:spOut .45s ease-in forwards!important}@keyframes spOut{to{opacity:0}}
+
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}</style>
+<div id="sp"><svg viewBox="162 360 700 700" preserveAspectRatio="xMidYMid meet" overflow="visible"><defs>
+<linearGradient id="sp-sky" gradientUnits="userSpaceOnUse" x1="0" y1="150" x2="0" y2="700"><stop offset="0" stop-color="#151b3d"/><stop offset=".55" stop-color="#36305e"/><stop offset=".85" stop-color="#5e4773"/><stop offset="1" stop-color="#b98089"/></linearGradient>
+<linearGradient id="sp-sun" gradientUnits="userSpaceOnUse" x1="0" y1="302" x2="0" y2="720"><stop offset="0" stop-color="#fff0c4"/><stop offset="1" stop-color="#f2b465"/></linearGradient>
+<linearGradient id="sp-sea" gradientUnits="userSpaceOnUse" x1="0" y1="700" x2="0" y2="1300"><stop offset="0" stop-color="#232a52"/><stop offset="1" stop-color="#121733"/></linearGradient>
+<radialGradient id="sp-glow" gradientUnits="userSpaceOnUse" cx="512" cy="500" r="430"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".42"/><stop offset=".55" stop-color="#ffcf8f" stop-opacity=".12"/><stop offset="1" stop-color="#ffcf8f" stop-opacity="0"/></radialGradient>
+<clipPath id="sp-ab"><rect x="-2000" y="-2000" width="5024" height="2700"/></clipPath></defs>
+<rect x="-2000" y="-2000" width="5024" height="5024" fill="url(#sp-sky)"/><rect class="gl" x="-2000" y="-2000" width="5024" height="5024" fill="url(#sp-glow)"/>
+<g clip-path="url(#sp-ab)"><g class="qg"><circle cx="512" cy="500" r="165" fill="#fff2d6" opacity=".10"/><circle cx="512" cy="500" r="165" fill="none" stroke="url(#sp-sun)" stroke-width="66"/></g></g>
+<rect x="-2000" y="700" width="5024" height="3000" fill="url(#sp-sea)"/><path d="M-2000 700 H3024" stroke="#f6d6a0" stroke-opacity=".35" stroke-width="3"/>
+<path class="tl" d="M604 600 C652 650 702 688 784 706 C726 728 662 714 578 642 Z" fill="url(#sp-sun)"/><path class="rf" style="animation-delay:1.25s" d="M392 762 H632" stroke="#f6d6a0" stroke-opacity="0.5" stroke-width="11" stroke-linecap="round"/><path class="rf" style="animation-delay:1.37s" d="M428 804 H596" stroke="#f6d6a0" stroke-opacity="0.34" stroke-width="11" stroke-linecap="round"/><path class="rf" style="animation-delay:1.49s" d="M462 842 H562" stroke="#f6d6a0" stroke-opacity="0.22" stroke-width="11" stroke-linecap="round"/><path class="rf" style="animation-delay:1.6099999999999999s" d="M488 876 H536" stroke="#f6d6a0" stroke-opacity="0.14" stroke-width="11" stroke-linecap="round"/></svg>
+<div class="tx" style="top:calc(50% + min(50vw,350px))"><b>Qadam</b></div></div>
+
+
+<style>
+#home{max-width:780px;margin:0 auto;padding:28px 18px 44px}
+#home h1{font:600 34px/1.05 "Cormorant Garamond","Amiri",serif;margin:0 0 4px}
+.ust{margin:0 0 18px}.ust p{margin:0;color:var(--mute);font-size:15px}
+.vakitler{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+/*vk*/.vk{position:relative;overflow:hidden;border:1px solid transparent;border-radius:20px;padding:16px 14px 14px;text-align:left;min-height:124px;display:flex;flex-direction:column;justify-content:flex-end;color:#14213d;box-shadow:0 1px 2px rgba(20,33,61,.06),0 8px 24px -12px rgba(20,33,61,.25);transition:transform .2s}
+.vk.gece{color:#eef1f7}
+.vk b{font:600 28px/1 "Cormorant Garamond","Amiri",serif}
+.vk span{font-size:13px;opacity:.8;margin-top:4px}
+.vk svg{position:absolute;right:12px;top:12px;width:34px;height:34px}
+.vk[aria-pressed=true]{border-color:var(--ac);outline:2.5px solid var(--ac);outline-offset:3px}
+.ayar{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 18px 14px}
+.ayar label{display:block;font-weight:600;margin-bottom:2px}
+.hz-b{width:44px;height:44px;border-radius:50%;border:1px solid var(--line,#ccc);background:transparent;color:var(--ac);font-size:22px;font-weight:800;line-height:1;cursor:pointer;flex:none}
+.hiz{display:grid;grid-template-columns:auto auto 1fr auto auto;align-items:center;gap:12px;color:var(--mute);font-size:14px}
+.hiz input{width:100%;accent-color:var(--ac);height:44px}
+.hz-p{display:flex;gap:6px;justify-content:center;margin:6px 0 4px;flex-wrap:wrap}.hz-p button{min-width:48px;padding:0 6px;height:36px;border-radius:18px;border:1px solid var(--line,#ccc);background:transparent;color:var(--ink,inherit);font:inherit;font-size:14px;font-weight:600;position:relative}.hz-p button.vs::after{content:"";position:absolute;left:50%;bottom:-6px;width:5px;height:5px;border-radius:50%;background:var(--ac);transform:translateX(-50%)}.hz-p button.on{background:var(--pri);color:var(--onpri);border-color:var(--ac)}
+.hiz-ad{font-weight:800;color:var(--ac);font-size:15px;margin-left:6px}
+.ayar small{color:var(--mute);display:block}
+.chk{display:flex;gap:10px;align-items:center;margin-top:10px;min-height:44px;font-weight:400!important}
+.chk input{width:22px;height:22px;accent-color:var(--ac)}
+.not{color:var(--mute);font-size:14px;margin-top:16px}
+.tabs{display:flex;gap:2px;background:var(--line);border-radius:16px;padding:4px;margin:0 0 22px}
+.tabs button{border:0;background:none;min-height:44px;border-radius:12px;font-weight:600;font-size:clamp(12px,3.6vw,14px);padding:0 6px;line-height:1.15;flex:1 1 auto;white-space:nowrap;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.vk em{font-style:normal;font-size:20px;font-weight:600;position:absolute;left:14px;top:14px;opacity:.85}
+.bugun{background:linear-gradient(160deg,#283a73,#17204a);color:#fdfcfa;border:1px solid rgba(255,255,255,.07);border-radius:24px;padding:20px 20px 10px}
+.yer2{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;opacity:.85}.yer2 b{font:600 24px/1 "Cormorant Garamond","Amiri",serif;opacity:1}
+.sonraki{margin:18px 0 14px}.sonraki span{display:block;font-size:14px;opacity:.8}.sonraki b{display:block;color:#f4efe6;font:600 46px/1.1 Figtree,sans-serif;letter-spacing:-.01em;font-variant-numeric:tabular-nums}.sonraki small{font-size:14px;opacity:.8}
+.gunluk{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.18)}
+.gunluk li{padding:10px 0;font-size:13px;opacity:.75}.gunluk li b{display:block;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}.gunluk li.su{opacity:1}.gunluk li.su b{color:#d9a441}
+.ayhead{display:flex;align-items:center;justify-content:space-between;margin:24px 0 8px}.ayhead b{font:600 26px/1 "Cormorant Garamond","Amiri",serif}
+.ok{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:22px}
+table.ay{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+.ay th{font-weight:600;color:var(--mute);text-align:right;padding:6px 4px;font-size:12px}.ay th:first-child,.ay td:first-child{text-align:left}
+.ay td{padding:7px 4px;text-align:right;border-top:1px solid var(--line)}.ay tr.bu td{background:color-mix(in srgb,var(--ac) 12%,transparent);font-weight:700}
+.parca{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:16px;padding:14px 16px;margin-bottom:10px;min-height:60px}
+.parca i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--pri);color:var(--onpri);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.parca b{font-size:18px}.parca span{margin-left:auto;color:var(--mute);font-size:15px}
+.box input[type=range]{width:100%;accent-color:var(--ac);height:44px}
+.set{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 18px;margin-bottom:14px}
+.set>div{padding:14px 0;border-top:1px solid var(--line)}.set>div:first-child{border-top:0}
+.set h3{margin:0 0 8px;font-size:14px;font-weight:600;color:var(--mute)}
+.set select,.set input[type=search]{width:100%;font:inherit;font-size:16px;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:8px 12px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg label{flex:1 1 140px;display:flex;align-items:center;gap:8px;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg)}
+.seg input{accent-color:var(--ac);width:20px;height:20px}.seg label.off{opacity:.5}.seg small{color:var(--mute);margin-inline-start:auto;font-size:12px}
+.yerim{display:flex;align-items:center;gap:10px;margin-bottom:10px}.yerim b{font-size:18px}.yerim span{color:var(--mute);font-size:14px}
+.gpsb{min-height:46px;border-radius:12px;border:1px solid var(--ac);color:var(--ac);background:none;font-weight:600;padding:8px 14px;margin-bottom:10px;width:100%}
+#sonuc{list-style:none;margin:6px 0 0;padding:0;max-height:260px;overflow:auto}#sonuc button{width:100%;text-align:start;border:0;background:none;padding:11px 6px;border-bottom:1px solid var(--line);min-height:44px}#sonuc small{color:var(--mute)}
+.bos{background:var(--card);border:1px dashed var(--line);border-radius:20px;padding:22px;text-align:center;color:var(--mute)}.bos button{margin-top:12px}
+[dir=rtl] .ay th,[dir=rtl] .ay td{text-align:left}[dir=rtl] .ay th:first-child,[dir=rtl] .ay td:first-child{text-align:right}
+[dir=rtl] .vk{text-align:right}[dir=rtl] .vk svg{right:auto;left:12px}[dir=rtl] .parca{text-align:right}[dir=rtl] .parca span{margin-left:0;margin-right:auto}
+</style>
+<main id="home">
+  <header class="ust"><h1 class="marka" dir="ltr" lang="en"><img src="icon-96.png" alt="" width="44" height="44"><span>Qadam</span></h1><p data-i="slogan"></p></header>
+  <nav class="tabs" role="tablist"><button role="tab" data-t="namaz" data-i="tabPray"></button><button role="tab" data-t="ogren" data-i="tabLearn"></button><button role="tab" data-t="kuran" data-i="tabQ"></button><button role="tab" data-t="vakit" data-i="tabTimes"></button><button role="tab" data-t="ayar" data-i="tabSet"></button></nav>
+  <section id="t-namaz">
+    <p class="not ust-not" data-i="sub"></p>
+    <div class="rm" id="rm-kart" hidden><span id="rm-ad"></span><b id="rm-say">--:--:--</b><small id="rm-saat"></small></div>
+    <button class="dg-chip" id="dg-yakin" hidden></button>
+    <div class="vakitler" id="vakitler"></div>
+    <button class="tsb-kart" id="tsb-ac"><i><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="4" r="1.6"/><circle cx="17.7" cy="6.3" r="1.6"/><circle cx="20" cy="12" r="1.6"/><circle cx="17.7" cy="17.7" r="1.6"/><circle cx="6.3" cy="6.3" r="1.6"/><circle cx="4" cy="12" r="1.6"/><circle cx="6.3" cy="17.7" r="1.6"/><path d="M12 18v4M10.5 22h3"/></svg></i><div><b data-i="tsbT"></b><span data-i="tsbS"></span></div><em>›</em></button>
+    <p class="not" data-i="tap"></p>
+  </section>
+  <section id="t-ogren" hidden>
+    <button class="hero" id="ilk-ac"><div class="hero-t"><b data-i="ilkQ"></b><span data-i="ilkS"></span><em data-i="ilk"></em></div><img id="hero-img" alt="" src="poses/kiyamH.jpg"></button>
+    <h2 class="og-h" data-i="gTitle"></h2>
+    <div class="rk" id="rk"><button data-g="abd"><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.5 5 6 8.2 6 11.5a6 6 0 0 1-12 0C6 11.2 8.5 8 12 3z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/></svg></i><span data-i="abd"></span></button><button data-g="gusul"><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h14M12 5v4"/><path d="M7 13v1M12 13v2M17 13v1M9.5 17v1M14.5 17v1M12 20v1"/></svg></i><span data-i="gusl"></span></button><button data-g="teyem"><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18"/><path d="M5 18c1-3 3-5 7-5s6 2 7 5"/><circle cx="9" cy="9" r="1"/><circle cx="14" cy="7" r="1"/><circle cx="16.5" cy="11" r="1"/></svg></i><span data-i="teyem"></span></button><button data-g="adim"><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="18" r="2"/><path d="M7.5 7.5l3 3M13.5 13.5l3 3"/></svg></i><span data-i="adimT"></span></button></div>
+    <h2 class="og-h" data-i="ezb"></h2><p class="not" style="margin:0 0 10px" data-i="ezbS"></p>
+    <p class="ez-uyari" id="ez-uyari" hidden></p><div id="ez-dualar"></div>
+  </section>
+  <section id="t-kuran" hidden>
+    <p class="not" style="margin:0 0 14px" data-i="qSub"></p>
+    <div class="sure-l" id="sure-l"></div>
+    <p class="kcredit" id="kcredit"></p>
+  </section>
+  <section id="t-vakit" hidden>
+    <div id="vt-yok" class="bos"><p data-i="noLoc"></p><button class="btn p" id="vt-git" data-i="tabSet"></button></div>
+    <div id="vt-var">
+      <div class="bugun">
+        <div class="yer2"><b id="vt-yer"></b><span id="vt-tarih"></span></div>
+        <div class="sonraki"><span id="vt-sad"></span><b id="vt-say">--:--:--</b><small id="vt-saat"></small></div>
+        <ol class="gunluk" id="vt-gun"></ol>
+      </div>
+      <div class="dg"><div class="dg-ust"><h3 data-i="dgT"></h3><span id="dg-hicri"></span></div><ul id="dg-list"></ul><p class="not" data-i="dgNot"></p></div>
+      <div class="kible"><svg viewBox="0 0 120 120"><g id="kb-kadran"><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="2"/><text x="60" y="17" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" opacity=".55">N</text><g id="kb-ok"><path d="M60 22l9 40H51z" fill="var(--ac)"/><path d="M60 98l-6-36h12z" fill="currentColor" opacity=".2"/><rect x="54" y="14" width="12" height="12" rx="2" fill="#1d1d1f"/><rect x="54" y="17" width="12" height="2" fill="#c9a44c"/></g></g><circle cx="60" cy="60" r="4" fill="currentColor" opacity=".6"/></svg>
+        <div><h3 data-i="qibla"></h3><p id="kb-der"></p><p id="kb-ipucu"></p><button class="gpsb" id="kb-canli" data-i="qlive" hidden></button></div></div>
+      <div class="ayhead"><button class="ok" id="ay-geri" aria-label="‹">‹</button><b id="ay-ad"></b><button class="ok" id="ay-ileri" aria-label="›">›</button></div>
+      <div class="scroll"><table class="ay"><thead><tr id="ay-th"></tr></thead><tbody id="ay-tb"></tbody></table></div>
+      <p class="not" id="vt-not"></p>
+    </div>
+  </section>
+  <section id="t-ayar" hidden>
+    <div class="set">
+      <div><h3 data-i="lang"></h3><select id="s-lang"></select></div>
+      <div><h3 data-i="loc"></h3><div class="yerim" id="s-yer"></div><button class="gpsb" id="s-gps" data-i="gps"></button><input type="search" id="s-ara" autocomplete="off"><ul id="sonuc"></ul><small class="not" id="s-gpserr" hidden data-i="gpsErr"></small></div>
+      <div><h3 data-i="method"></h3><select id="s-met"></select></div>
+      <div><h3 data-i="asr"></h3><div class="seg" id="s-asr"></div></div>
+    </div>
+    <div class="set">
+      <div><h3 data-i="yaz"></h3><select id="s-yaz"></select></div>
+      <div><h3 data-i="mez"></h3><div class="seg" id="s-mez"></div></div>
+      <div><h3 data-i="tema"></h3><div class="seg" id="s-tema"></div></div>
+      <div><h3 data-i="chr"></h3><div class="seg" id="s-chr"></div></div>
+      <div><h3 data-i="dgAyar"></h3><div class="seg" id="s-hof"></div><label class="chk" style="margin-top:10px"><input id="s-kandil" type="checkbox"> <span data-i="dgKandil"></span></label></div>
+    </div>
+    <div class="set">
+      <div><h3><span data-i="speed"></span> <span class="hiz-ad" id="tempoOut"></span></h3>
+        <div class="hiz"><button class="hz-b" data-d="-0.05" aria-label="-5%">−</button><span data-i="slow"></span><input id="tempo" type="range" min="0.5" max="2" step="0.05" value="1"><span data-i="fast"></span><button class="hz-b" data-d="0.05" aria-label="+5%">+</button></div>
+        <div class="hz-p"></div>
+        <button type="button" class="hz-ozel" id="hz-ozel"><span id="hz-ozel-t"></span> <small id="hz-ozel-s"></small> ›</button>
+        <small class="not" data-i="speedHint"></small></div>
+      
+      <div><label class="chk"><input id="anl" type="checkbox"> <span data-i="anlL"></span></label></div>
+      <div><h3 data-i="fsz"></h3><div class="fsz" id="s-fs"><button data-f="0.9" style="font-size:14px">A</button><button data-f="1" style="font-size:17px">A</button><button data-f="1.15" style="font-size:21px">A</button><button data-f="1.3" style="font-size:25px">A</button><button data-f="1.5" style="font-size:29px">A</button></div></div>
+      <div><label class="chk"><input id="sesli" type="checkbox"> <span data-i="ses"></span></label><small class="not" id="ses-not" style="display:block;margin-top:6px"></small><button class="gpsb" id="ses-dene" data-i="sesDene" style="margin-top:8px"></button><label class="chk" id="robot-w" style="margin-top:6px"><input id="robot" type="checkbox"> <span data-i="robotL"></span></label><small class="not" style="display:block;margin-top:6px;opacity:.75">Ali el-Huzeyfî · King Fahd Glorious Qur'an Printing Complex</small></div>
+    </div>
+  </section>
+</main>
+
+<style>
+#run{position:fixed;inset:0;display:none;flex-direction:column;background:var(--bg)}
+#run.on{display:flex}
+.bar{display:flex;align-items:baseline;gap:10px;padding:10px 18px 8px;font-size:14px;color:var(--mute);border-bottom:1px solid var(--line);background:var(--card)}
+.bar b{font:600 22px/1 "Cormorant Garamond","Amiri",serif;color:var(--ink)}.bar .yer{margin-left:auto;font-weight:600;color:var(--ink)}
+.prog{height:3px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .6s}
+.panes{flex:1;display:grid;grid-template-rows:.82fr 1.18fr;min-height:0}
+@media (orientation:landscape){.panes{grid-template-rows:none;grid-template-columns:1.1fr 1fr}}
+#yazi{overflow:hidden;padding:0 18px;order:2;mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+@media (orientation:landscape){#yazi{order:1}}
+#akis{padding:42vh 0}
+.sec{font-size:13px;color:var(--mute);font-weight:600;margin:28px 0 8px 14px;display:flex;align-items:center;gap:10px}
+.sec::after{content:"";flex:1;height:1px;background:var(--line)}
+[dir=rtl] .ln .t{left:auto;right:0}
+.ln{font-size:22px;line-height:1.3;font-weight:600;padding:9px 14px;border-radius:14px;margin:2px 0;transition:background .35s,color .35s,opacity .35s,transform .35s;opacity:.42;position:relative;overflow:hidden;transform-origin:left center}
+.ln.lbl::before{content:attr(data-l);display:block;font-size:12px;font-weight:600;color:var(--mute);margin-bottom:1px}
+.ln.info{font-size:16px;font-weight:400;color:var(--mute)}
+.ln.past{opacity:.2}
+.ln.t3{display:flex;align-items:center;justify-content:space-between;gap:10px}.ln.t3 .sy{flex:none;font-size:15px;padding:3px 10px}.ln.t3.cur{font-size:23px}
+.sy{display:inline-block;white-space:nowrap;margin-left:8px;font-size:.62em;font-weight:600;padding:1px 8px;border-radius:99px;background:color-mix(in srgb,currentColor 14%,transparent);vertical-align:middle}
+.ln.cur{opacity:1;background:var(--pri);color:var(--onpri);font-size:25px;box-shadow:0 12px 28px -14px var(--ac)}
+.ln.cur.lbl::before{color:inherit;opacity:.7}
+.ln.info.cur{background:var(--card);color:var(--ink);font-size:19px;box-shadow:inset 0 0 0 1px var(--line)}
+.ln .t{position:absolute;left:0;bottom:0;height:3px;background:rgba(255,255,255,.7);width:0}
+.ln.info .t{background:var(--ac2)}
+#sahne{position:relative;order:1;background:var(--stage);overflow:hidden}
+@media (orientation:landscape){#sahne{order:2}}
+#sahne{background:#e1ded7!important}
+#sahne img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;opacity:0;transition:opacity var(--fd,1.3s) cubic-bezier(.45,0,.25,1),filter var(--fd,1.3s) ease;filter:blur(1.5px);-webkit-mask-image:radial-gradient(ellipse 50% 58% at 50% 56%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 50% 58% at 50% 56%,#000 62%,transparent 100%)}
+#sahne img.on{opacity:1;filter:none}
+#sahne .nefes{position:absolute;inset:6px 0 0;transform-origin:50% 92%;animation:nefes 5s ease-in-out infinite}
+@keyframes nefes{50%{transform:scale(1.012)}}
+#sahne img.gir{animation:otur 1.6s cubic-bezier(.25,.6,.2,1)}
+@keyframes otur{from{transform:scale(1.012)}to{transform:none}}
+</style>
+<section id="kp"><div class="kh"><button class="ok" id="kgeri" aria-label="‹">‹</button><div><b id="kad"></b><br><span id="kalt"></span></div><span class="ar" id="kar"></span></div><div id="kliste"></div>
+<div class="kbar"><button id="kprev" aria-label="prev">⏮</button><button id="kpl" aria-label="play">▶</button><button id="knext" aria-label="next">⏭</button></div></section>
+<section id="run">
+  <div class="bar"><b id="rvakit"></b><span id="rpart"></span><span class="yer" id="ryer"></span><button type="button" class="r-mn" id="r-mn" aria-label="Menü">⋯</button></div>
+  <div class="prog"><i id="rprog"></i></div>
+  <div class="panes">
+    <div id="yazi"><div id="akis"></div>
+      <div id="rsay" aria-live="polite"><p class="rs-z" id="rs-z"></p>
+        <div class="rs-h"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" class="tr"/><circle cx="60" cy="60" r="54" class="ar" id="rs-arc" pathLength="1"/></svg><span><b id="rs-n">0</b><small id="rs-t"></small></span></div>
+        <p class="rs-ip" data-i="tsbDok"></p>
+        <div class="rs-alt"><button class="rs-b" id="rs-dur" aria-label="II"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button><button class="rs-b" id="rs-atla" data-i="rsAtla"></button></div>
+      </div></div>
+    <div id="sahne"><div class="nefes"><img id="ia" alt=""><img id="ib" alt=""></div></div>
+  </div>
+</section>
+
+<style>
+.ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(8,12,24,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:5;padding:16px}
+.ov.on{display:flex}
+.box{background:var(--card);border-radius:24px;padding:22px;width:min(460px,100%);max-height:92vh;overflow:auto;box-shadow:0 30px 60px -20px rgba(0,0,0,.4)}
+.box h2{margin:0 0 14px;font:600 30px/1 "Cormorant Garamond","Amiri",serif}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.btn{flex:1;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--bg);font-weight:600;padding:8px 10px}
+.btn.p{background:var(--pri);color:var(--onpri);border:0}
+.box small{color:var(--mute)}
+.box p{margin:14px 0 6px;font-weight:600}
+#sayac{text-align:center;color:#fff}
+#sayac b{display:block;font:600 130px/1 "Cormorant Garamond","Amiri",serif}
+#sayac small{display:block;font-size:19px;margin-top:10px;opacity:.85}
+</style>
+<div class="ov" id="bil"><div class="box">
+  <h2 id="bil-ad"></h2><small id="bil-ac"></small>
+  <div class="bil-hz"><p id="bil-h2"></p><p id="bil-h1"></p><div class="bil-v" id="bil-v1"></div><p id="bil-h0"></p><div class="bil-v" id="bil-v0"></div></div>
+  <div id="bil-list"></div>
+  <div class="row" style="margin-top:14px"><button class="btn p" id="bil-kapat"></button></div></div></div>
+<div class="ov" id="durdu">
+  <div class="box">
+    <h2 data-i="paused"></h2>
+    <div class="row"><button class="btn p" id="devam" data-i="resume"></button></div>
+    <div class="row"><button class="btn" id="geri" data-i="prev"></button><button class="btn" id="ileri" data-i="next"></button></div>
+    <div id="bu-dua" hidden><p id="bu-ad"></p><div id="bu-seg"></div></div>
+    <p class="hzx"><span data-i="speed"></span>: <span id="hizyaz" style="color:var(--ac)"></span></p>
+    <div class="hiz"><button class="hz-b" data-d="-0.05" data-r="1" aria-label="-5%">−</button><span data-i="slow"></span><input id="tempo2" type="range" min="0.5" max="2" step="0.05" value="1"><span data-i="fast"></span><button class="hz-b" data-d="0.05" data-r="1" aria-label="+5%">+</button></div>
+    <div class="hz-p" data-r="1"></div>
+    <div class="row"><button class="btn" id="cik" data-i="exit"></button></div>
+  </div>
+</div>
+<div class="ov" id="secim"><div class="box"><h2 id="sc-t"></h2><div id="sc-list"></div><div class="row"><button class="btn" id="sc-x" data-i="cancel"></button></div></div></div>
+<div class="ov" id="bitti"><div class="box"><h2 id="bt-t"></h2><div id="bt-next"></div><div class="row"><button class="btn" id="bt-home" data-i="home"></button></div></div></div>
+<div class="ov" id="abdest"><div class="box"><h2 id="abd-t"></h2><ol id="abd-list"></ol><div class="row"><button class="btn p" id="abd-x" data-i="ok"></button></div></div></div>
+<div class="ov" id="adim"><div class="box ezb adm">
+  <div class="ez-ust"><button class="ok" id="ad-x" aria-label="×">×</button><b data-i="adimT"></b><span id="ad-say"></span></div><div class="ez-bar"><i id="ad-bar"></i></div>
+  <div class="ad-img"><img id="ad-img" alt=""></div><small class="ad-rk" id="ad-rk"></small><h3 class="ad-h" id="ad-h"></h3>
+  <div class="ad-okw" id="ad-okw"><div class="ad-ok" id="ad-ok"></div><span class="ad-tr" id="ad-tr"><i id="ad-th"></i></span><span class="ad-ipucu" id="ad-ipucu"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg><span data-i="adKay"></span></span></div><button class="ad-anl" id="ad-anl" hidden></button>
+  <div class="row"><button class="btn" id="ad-onceki" data-i="ezbOnc"></button><button class="btn p" id="ad-sonraki"></button></div>
+</div></div>
+<div id="tanis" hidden>
+  <div class="tn-nok" id="tn-nok"></div>
+  <div class="tn-ic">
+  <section class="tn-adim" data-s="0"><div class="tn-logo" id="tn-logo"></div><h2 data-i="obHos"></h2><p data-i="obHosS"></p><h3 data-i="obDil"></h3><div class="tn-dil" id="tn-dil"></div></section>
+  <section class="tn-adim" data-s="1"><h2 data-i="obKar"></h2><p data-i="obKarS"></p><div class="tn-kar" id="tn-kar"><button data-v="w"><img src="poses/kavma.jpg" alt=""><span data-i="wom"></span></button><button data-v="m"><img src="poses/m/kavma.jpg" alt=""><span data-i="man"></span></button></div></section>
+  <section class="tn-adim" data-s="2"><h2 data-i="obMez"></h2><p data-i="obMezS"></p><div class="tn-sec" id="tn-mez"><button data-v="h"><b data-i="han"></b><small data-i="obHanS"></small></button><button data-v="s"><b data-i="saf"></b><small data-i="obSafS"></small></button><button data-v="x"><b data-i="obBilm"></b></button></div></section>
+  <section class="tn-adim" data-s="3"><h2 data-i="obKon"></h2><p data-i="obKonS"></p><div id="tn-yer"></div></section>
+  <section class="tn-adim" data-s="4"><div class="tn-logo" id="tn-logo2"></div><h2 data-i="obHazir"></h2><p data-i="obHazirS"></p><button class="btn tn-ilk" id="tn-ilk" data-i="obIlk"></button></section>
+  </div>
+  <div class="tn-alt"><button class="btn" id="tn-geri" data-i="obGeri"></button><button class="btn p" id="tn-ileri"></button></div>
+</div>
+<div class="ov" id="tsb"><div class="box ezb tsbx">
+  <div class="ez-ust"><button class="ok" id="tsb-x" aria-label="×">×</button><b data-i="tsbT"></b><button class="tsb-sif" id="tsb-sif" data-i="tsbSif"></button></div>
+  <div class="tsb-z" id="tsb-z"></div>
+  <button class="tsb-alan" id="tsb-alan"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" class="tr"/><circle cx="60" cy="60" r="54" class="ar" id="tsb-arc" pathLength="1"/></svg><span class="tsb-in"><b id="tsb-n">0</b><small id="tsb-hd"></small><em id="tsb-r"></em><i id="tsb-ok" hidden data-i="tsbBitti"></i></span></button>
+  <p class="tsb-ad" id="tsb-ad"></p><p class="not" style="text-align:center;margin:0" data-i="tsbDok"></p>
+  <div class="tsb-h" id="tsb-h"></div>
+</div></div>
+<div class="ov" id="ezber"><div class="box ezb">
+  <div id="ez-liste" hidden><button id="ez-x" hidden></button></div>
+  <div id="ez-calis" hidden><div class="ez-ust"><button class="ok" id="ez-geri" aria-label="‹">‹</button><b id="ez-ad"></b><span id="ez-say"></span></div><div class="ez-bar"><i id="ez-bar"></i></div>
+    <div class="ez-kart" id="ez-kart"><div id="ez-satir"></div><div class="ez-mn" id="ez-mn"></div></div><p class="not" id="ez-ipucu" style="text-align:center;margin:8px 0"></p>
+    <div class="row"><button class="btn" id="ez-dinle" data-i="ezbDinle"></button><button class="btn" id="ez-gizle"></button></div><div class="row" id="ez-nav"><button class="btn" id="ez-onceki" data-i="ezbOnc"></button><button class="btn p" id="ez-sonraki"></button></div>
+    <div id="ez-son" hidden><p class="ez-sor" data-i="ezbSor"></p><div class="row"><button class="btn" id="ez-tekrar" data-i="ezbTekrar"></button><button class="btn p" id="ez-evet" data-i="ezbEvet"></button></div><div class="row"><button class="btn" id="ez-hayir" data-i="ezbHenuz"></button></div></div></div>
+</div></div>
+<div class="ov" id="hazir"><div id="sayac"><b id="say">5</b><small data-i="place"></small></div></div>
+
+<script src="i18n.js"></script>
+<script src="dualar.js"></script>
+<script src="mean.js"></script>
+<script src="safii_data.js"></script>
+<script src="rehber.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=(s,o)=>s.replace(/\{(\w)\}/g,(_,k)=>o[k]??"");
+/* ---------- ayarlar ---------- */
+const SYNCK=["nz-set","nz-onb","nz-tempo2","nz-ezb2","nz-tsb","nz-ilk","nz-bil","nz-hz3"],MEM={};let syncYaz=()=>{};
+const store={get(k,d){if(k in MEM)return MEM[k];try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){MEM[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(SYNCK.includes(k)){try{localStorage.setItem("nz-t",String(Date.now()))}catch(e){}MEM["nz-t"]=Date.now();syncYaz()}}};
+const ILK_ONB=(()=>{try{return !!JSON.parse(localStorage.getItem("nz-onb"))}catch(e){return false}})();
+const S=Object.assign({lang:null,loc:null,method:"auto",asr:"auto"},store.get("nz-set",{}));
+if(!S.lang){const n=(navigator.language||"tr").slice(0,2);S.lang=I18N[n]?n:"en"}
+// önceki sürümü kullanan için konumu koru
+
+const save=()=>store.set("nz-set",S);
+let T=I18N[S.lang];
+const t=k=>T[k]??I18N.en[k]??k;
+
+/* ---------- namaz yapısı ---------- */
+const VAKIT=[
+ {id:"sabah",dk:["#4b3b6c","#352b55"],ix:0,sky:["#f4d8cf","#e8e6f3"],g:"dawn",parts:[["s",2,"sabah namazının sünnetini"],["f",2,"sabah namazının farzını"]]},
+ {id:"ogle",dk:["#2b5679","#20425f"],ix:2,sky:["#dbe9f5","#f6f1e6"],g:"sun",parts:[["s1",4,"öğle namazının ilk sünnetini","m"],["f",4,"öğle namazının farzını"],["s2",2,"öğle namazının son sünnetini"]]},
+ {id:"ikindi",dk:["#6b4b2b","#4f3720"],ix:3,sky:["#f2e3c9","#f6f1e8"],g:"sun2",parts:[["s",4,"ikindi namazının sünnetini","g"],["f",4,"ikindi namazının farzını"]]},
+ {id:"aksam",dk:["#6b3453","#4f2840"],ix:4,sky:["#e9cfdc","#d4d9ee"],g:"dusk",parts:[["f",3,"akşam namazının farzını"],["s",2,"akşam namazının sünnetini"]]},
+ {id:"yatsi",dk:["#253374","#18235a"],ix:5,sky:["#1c2648","#0f1530"],g:"moon",gece:1,parts:[["s1",4,"yatsı namazının ilk sünnetini","g"],["f",4,"yatsı namazının farzını"],["s2",2,"yatsı namazının son sünnetini"],["w",3,"vitir namazını","v"]]}
+];
+const vName=v=>T.pr[VAKIT.indexOf(v)];
+const MEZ=()=>S.mez||(["id","ms","sw"].includes(S.lang)?"s":"h");
+const VS={sabah:[["s",2,"sabah namazının sünnetini"],["f",2,"sabah namazının farzını"]],
+ ogle:[["s1",4,"öğle namazının ilk sünnetini","c"],["f",4,"öğle namazının farzını"],["s2",2,"öğle namazının son sünnetini"]],
+ ikindi:[["s",4,"ikindi namazının sünnetini","c"],["f",4,"ikindi namazının farzını"]],
+ aksam:[["f",3,"akşam namazının farzını"],["s",2,"akşam namazının sünnetini"]],
+ yatsi:[["s1",2,"yatsı namazının ilk sünnetini"],["f",4,"yatsı namazının farzını"],["s2",2,"yatsı namazının son sünnetini"],["w",3,"vitir namazını","v"]]};
+const vParts=v=>MEZ()=="s"?VS[v.id]:v.parts;
+const pName=p=>T.parts[p[0]];
+const D={
+ subhaneke:["Subhaneke Allahumme wa bi7amdik","Wa tabarakasmuk","Wa ta3ala jadduk","Wa la ilaha ğayruk"],
+ euzu:["A3uzu billahi mineş-şeytanirracim"],
+ besmele:["Bismillahirra7manirra7im"],
+ fatiha:["El7amdu lillahi rabbil 3alemin","Erra7manirra7im","Maliki yawmiddin","İyyaka na3budu wa iyyaka neste3in","İhdinas-sıratal-mustaqim","Sıratallezine en3amta 3aleyhim","Ğayrilmağdubi 3aleyhim walad-dallin","Amin"],
+ ihlas:["Qul huwallahu a7ad","Allahus-samed","Lam yalid wa lam yulad","Wa lam yakul-lahu kufuwan a7ad"],
+ felak:["Qul a3uzu birabbil-falaq","Min şarri ma 5alaq","Wa min şarri ğasiqin iza waqab","Wa min şarrin-naffasati fil-3uqad","Wa min şarri 7asidin iza 7asad"],
+ nas:["Qul a3uzu birabbin-nas","Malikin-nas","İlahin-nas","Min şarril-waswasil-5annas","Allazi yuwaswisu fi sudurin-nas","Minal-jinnati wan-nas"],
+ tehiyyat:["Ette7iyyatu lillahi was-salawatu wat-tayyibat","Assalamu 3alayka ayyuhan-nabiyyu wa ra7matullahi wa barakatuh","Assalamu 3alayna wa 3ala 3ibadillahis-salihin","Eşhedu en la ilaha illallah","Wa eşhedu enne Mu7ammeden 3abduhu wa rasuluh"],
+ salli:["Allahumme salli 3ala Mu7ammedin wa 3ala ali Mu7ammed","Kema salleyta 3ala İbrahime wa 3ala ali İbrahim","İnneke 7amidun mejid"],
+ barik:["Allahumme barik 3ala Mu7ammedin wa 3ala ali Mu7ammed","Kema barakta 3ala İbrahime wa 3ala ali İbrahim","İnneke 7amidun mejid"],
+ rabbena:["Rabbena atina fid-dunya 7asaneten","Wa fil-a5irati 7asaneten","Wa qina 3azaban-nar"],
+ rabbenagfir:["Rabbenağfir li wa liwalidayya","Wa lil-mu^minine yawma yaqumul-7isab"],
+ kunut1:["Allahumme inna nasta3inuka wa nastağfiruka wa nastahdik","Wa nu^minu bika wa natubu ilayk","Wa natawakkalu 3alayk","Wa nusni 3alaykal-5ayra kullahu naşkuruk","Wa la nakfuruka wa na5la3u wa natruku man yafjuruk"],
+ kunut2:["Allahumme iyyaka na3budu","Wa laka nusalli wa nasjudu","Wa ilayka nas3a wa na7fidu","Narju ra7mataka wa na5şa 3azabak","İnna 3azabaka bil-kuffari mul7iq"],
+ ayet:["Allahu la ilaha illa huwal-7ayyul-qayyum","La ta^5uzuhu sinatun wa la nawm","Lahu ma fis-samawati wa ma fil-^ard","Man zallazi yaşfa3u 3indahu illa bi iznih","Ya3lamu ma bayna aydihim wa ma 5alfahum","Wa la yu7ituna bi şay^im-min 3ilmihi illa bima şa^","Wasi3a kursiyyuhus-samawati wal-^ard","Wa la ya^uduhu 7ifzuhuma wa huwal-3aliyyul-3azim"]
+};
+const ADN={
+ tr:{subhaneke:"Sübhaneke",euzu:"Eûzü",besmele:"Besmele",fatiha:"Fâtiha",ihlas:"İhlâs",felak:"Felak",nas:"Nâs",tehiyyat:"Ettehiyyatü",salli:"Salli",barik:"Bârik",rabbena:"Rabbena âtina",rabbenagfir:"Rabbenağfir",kunut1:"Kunut 1",kunut2:"Kunut 2",ayet:"Âyetel Kürsî",iftitah:"İftitah (Veccehtü)",tehiyyatS:"Ettehiyyâtü",salliK:"Salavat",celseD:"İki secde arası dua",kunutS:"Sabah kunutu",istiaze:"Selamdan önce dua"},
+ lat:{subhaneke:"Thana (Subhanaka)",euzu:"Ta'awwudh",besmele:"Basmala",fatiha:"Al-Fatiha",ihlas:"Al-Ikhlas",felak:"Al-Falaq",nas:"An-Nas",tehiyyat:"Tashahhud",salli:"Salat Ibrahimiyya 1",barik:"Salat Ibrahimiyya 2",rabbena:"Rabbana atina",rabbenagfir:"Rabbana-ghfir li",kunut1:"Qunut 1",kunut2:"Qunut 2",ayet:"Ayat al-Kursi",iftitah:"Iftitah (Wajjahtu)",tehiyyatS:"Tashahhud",salliK:"Salawat",celseD:"Dua between the prostrations",kunutS:"Qunut (Fajr)",istiaze:"Dua before salam"},
+ ara:{subhaneke:"دعاء الاستفتاح",euzu:"الاستعاذة",besmele:"البسملة",fatiha:"الفاتحة",ihlas:"الإخلاص",felak:"الفلق",nas:"الناس",tehiyyat:"التشهد",salli:"الصلاة الإبراهيمية ١",barik:"الصلاة الإبراهيمية ٢",rabbena:"ربنا آتنا",rabbenagfir:"ربنا اغفر لي",kunut1:"القنوت ١",kunut2:"القنوت ٢",ayet:"آية الكرسي",iftitah:"دعاء الاستفتاح",tehiyyatS:"التشهد",salliK:"الصلاة على النبي",celseD:"الدعاء بين السجدتين",kunutS:"قنوت الفجر",istiaze:"الدعاء قبل السلام"}};
+[DS.tr,DS.lat,DS.ar,DS.cyr,D].forEach(x=>{x.rabbenagfir=[x.rabbenagfir.join(" ")]});
+const KOLAY={...D,w:{tekbir:"Allahu Ekber",ruku:"Sub7ana Rabbiyal-3azim",secde:"Sub7ana Rabbiyal-a3la",semi:"Semi3allahu liman 7amidah",rabbana:"Rabbana lakal-7amd",selam:"Assalamu 3alaykum wa ra7matullah",t1:"Allahumme entas-salamu wa minkas-salam",t2:"Tabarakta ya zal-jalali wal-ikram",sub:"Sub7anallah",ham:"El7amdulillah",kbr:"Allahu Ekber",amin:"Amin"}};
+for(const k in DS.lat)if(!(k in KOLAY))KOLAY[k]=DS.lat[k];
+const YAZ=()=>{const y=S.yaz||"auto";if(y!="auto")return y;return S.lang=="tr"?"tr":["ar","ur","fa"].includes(S.lang)?"ar":S.lang=="ru"?"cyr":"lat"};
+const TX=()=>YAZ()=="kolay"?KOLAY:DS[YAZ()];
+const W=k=>TX().w[k];
+const AD=()=>S.lang=="tr"?ADN.tr:["ar","ur","fa"].includes(S.lang)?ADN.ara:ADN.lat;
+
+/* ---------- akış ---------- */
+let L=[],pose="niyet",part=0,rk="";
+const sec=x=>L.push({k:"sec",t:x});
+const say=(x,p,o={})=>{if(p)pose=p;L.push({k:"say",t:x,pose,part,rk,...o})};
+const sil=(p,s=1.3)=>{if(p)pose=p;L.push({k:"sil",t:"",s,pose,part,rk})};
+const info=(x,p)=>{if(p)pose=p;L.push({k:"info",t:x,pose,part,rk})};
+const dua=(key,p)=>TX()[key].forEach((x,i)=>say(x,p,i?{dk:key}:{dk:key,l:AD()[key]}));
+const x3=x=>{for(let i=1;i<=3;i++)say(x,0,{t3:1,rep:i,dk:"tesbih"})};
+function rekat(n,o={}){
+  rk=fmt(T.rk,{n});sec(rk);
+  if(o.first){sil("tekbir",1.1);say(W("tekbir"));sil("kiyam",1)}
+  if(o.first||o.subh){dua("subhaneke","kiyam");dua("euzu")}
+  dua("besmele","kiyam");dua("fatiha");
+  if(o.sure)dua(o.sure);
+  if(o.kunut){sil("tekbir",1);say(W("tekbir"));sil("kiyam",1);dua("kunut1");dua("kunut2")}
+  say(W("tekbir"),"ruku");x3(W("ruku"));
+  say(W("semi"),"kavma");say(W("rabbana"));
+  say(W("tekbir"),"secde",{s:2.8,fix:1});x3(W("secde"));
+  say(W("tekbir"),"celse",{s:1.3});sil(0,.5);
+  say(W("tekbir"),"secde",{s:1.4});x3(W("secde"));
+  const e=o.end||"stand";
+  if(e=="stand")say(W("tekbir"),"kiyam",{s:3.2,fix:1});
+  else if(e=="kisa"||e=="uzun"){say(W("tekbir"),"kade");dua("tehiyyat");if(e=="uzun"){dua("salli");dua("barik")}say(W("tekbir"),"kiyam",{s:3.2,fix:1})}
+  else{say(W("tekbir"),"kade");["tehiyyat","salli","barik","rabbena","rabbenagfir"].forEach(k=>dua(k));
+    sil("selamR",1);say(W("selam"));sil("selamL",1);say(W("selam"));sil("kade",.8)}
+}
+const AUD={"ayet-0":9.11,"ayet-1":6.16,"ayet-2":5.11,"ayet-3":8.6,"ayet-4":5.69,"ayet-5":11.34,"ayet-6":4.14,"ayet-7":8.42,"besmele-0":7.02,"fatiha-0":6.59,"fatiha-1":5.87,"fatiha-2":5.51,"fatiha-3":7.06,"fatiha-4":5.62,"fatiha-5":4.32,"fatiha-6":10.3,"felak-0":4.1,"felak-1":4.0,"felak-2":5.26,"felak-3":6.23,"felak-4":5.33,"ihlas-0":3.46,"ihlas-1":3.06,"ihlas-2":3.64,"ihlas-3":4.43,"nas-0":5.72,"nas-1":4.36,"nas-2":4.43,"nas-3":6.52,"nas-4":6.48,"nas-5":6.41,"rabbena-0":4.64,"rabbena-1":3.35,"rabbena-2":5.22,"rabbenagfir-0":8.68};
+function auMap(){const m=new Map(),t=TX();for(const k of ["besmele","fatiha","ihlas","felak","nas","ayet","rabbena","rabbenagfir"])t[k].forEach((x,j)=>{if(AUD[k+"-"+j])m.set(x,k+"-"+j)});return m}
+function arMap(){const m=new Map(),t=TX(),a=DS.ar;for(const k in a){if(k=="w"){for(const w in a.w)m.set(t.w[w],a.w[w])}else a[k].forEach((x,j)=>m.set(t[k][j],x))}return m}
+function mnMap(){const m=new Map(),t=TX(),M=window.MEAN&&MEAN[S.lang];if(!M)return m;for(const k in M){if(k=="w"){for(const w in M.w)if(t.w[w])m.set(t.w[w],M.w[w])}else if(t[k])M[k].forEach((x,j)=>{if(x&&t[k][j])m.set(t[k][j],x)})}return m}
+function build(v,only,tes){build0(v,only,tes);const M=arMap(),Q=auMap(),N=mnMap();L.forEach(x=>{if(x.k=="say"){const b=x.t.replace(/\s+×33$/,"");x.ar=M.get(b);x.au=Q.get(x.t);x.mn=N.get(b)}})}
+function rekatS(n,o={}){
+  rk=fmt(T.rk,{n});sec(rk);
+  if(o.first){sil("tekbir",1.1);say(W("tekbir"));sil("kiyam",1);dua("iftitah","kiyam")}
+  dua("euzu","kiyam");dua("besmele");dua("fatiha");(o.sure?[].concat(o.sure):[]).forEach(k=>dua(k));
+  sil("tekbir",.9);say(W("tekbir"),"ruku");x3(W("ruku"));
+  sil("tekbir",.9);say(W("semi"),"kavma");say(W("rabbana"));
+  if(o.kunut)dua("kunutS","kunut");
+  say(W("tekbir"),"secde",{s:2.8,fix:1});x3(W("secde"));
+  say(W("tekbir"),"celse",{s:1.3});dua("celseD");
+  say(W("tekbir"),"secde",{s:1.4});x3(W("secde"));
+  const e=o.end||"stand";
+  if(e=="stand"){if(o.ist)sil("celse",.9);say(W("tekbir"),"kiyam",{s:3.2,fix:1})}
+  else if(e=="kisa"){say(W("tekbir"),"kade");dua("tehiyyatS");dua("salliK");sil("tekbir",.9);say(W("tekbir"),"kiyam",{s:3.2,fix:1})}
+  else{say(W("tekbir"),"kadeT");dua("tehiyyatS");dua("salli");dua("barik");dua("istiaze");
+    sil("selamR",1);say(W("selam"));sil("selamL",1);say(W("selam"));sil("kade",.8)}}
+function birimS(v,p,niy,iki){const n=p[1];
+  info(S.lang=="tr"?"Niyet ettim Allah rızası için "+niy+" kılmaya.":fmt(NIYET[S.lang],{p:vName(v),k:pName(p)}),"niyet");
+  if(iki==2){rekatS(1,{first:1,sure:"ihlas",ist:1});rekatS(2,{sure:"felak",end:"son",kunut:v.id=="sabah"&&p[0]=="f"})}
+  else if(iki==1){rekatS(1,{first:1,sure:["ihlas","felak","nas"],end:"son"})}
+  else if(n==3){rekatS(1,{first:1,sure:"ihlas",ist:1});rekatS(2,{sure:"felak",end:"kisa"});rekatS(3,{end:"son"})}
+  else{rekatS(1,{first:1,sure:"ihlas",ist:1});rekatS(2,{sure:"felak",end:"kisa"});rekatS(3,{ist:1});rekatS(4,{end:"son"})}}
+function build0(v,only,tes){
+  if(MEZ()=="s"){L=[];part=0;vParts(v).forEach((p,pi)=>{if(pi!=only)return;const[,n,niy,tip]=p;part=pi;rk="";sec(pName(p)+" · "+n+" "+T.rakat);
+      if(tip=="c"){birimS(v,p,niy,2);rk="";sec(pName(p)+" · 2 + 2");birimS(v,p,niy,2)}
+      else if(tip=="v"){birimS(v,p,niy,2);rk="";sec(pName(p)+" · 1");birimS(v,p,niy,1)}
+      else birimS(v,p,niy,n==2?2:0);rk=""});
+    if(tes){part=only;rk="";sec(T.tesbT);say(W("t1"),"kade");say(W("t2"));dua("ayet");
+      say(W("sub")+"  ×33",0,{s:30,cnt:33});say(W("ham")+"  ×33",0,{s:30,cnt:33});say(W("kbr")+"  ×33",0,{s:30,cnt:33});say(W("amin"),"dua",{s:8})}
+    return}
+  L=[];part=0;
+  v.parts.forEach((p,pi)=>{if(pi!=only)return;const[,n,niy,tip]=p;
+    part=pi;rk="";sec(pName(p)+" · "+n+" "+T.rakat);
+    info(S.lang=="tr"?"Niyet ettim Allah rızası için "+niy+" kılmaya.":fmt(NIYET[S.lang],{p:vName(v),k:pName(p)}),"niyet");
+    if(n==2){rekat(1,{first:1,sure:"ihlas"});rekat(2,{sure:"felak",end:"son"})}
+    else if(tip=="v"){rekat(1,{first:1,sure:"ihlas"});rekat(2,{sure:"felak",end:"kisa"});rekat(3,{sure:"nas",kunut:1,end:"son"})}
+    else if(n==3){rekat(1,{first:1,sure:"ihlas"});rekat(2,{sure:"felak",end:"kisa"});rekat(3,{end:"son"})}
+    else if(tip=="m"){rekat(1,{first:1,sure:"ihlas"});rekat(2,{sure:"felak",end:"kisa"});rekat(3,{sure:"nas"});rekat(4,{sure:"nas",end:"son"})}
+    else if(tip=="g"){rekat(1,{first:1,sure:"ihlas"});rekat(2,{sure:"felak",end:"uzun"});rekat(3,{subh:1,sure:"ihlas"});rekat(4,{sure:"felak",end:"son"})}
+    else{rekat(1,{first:1,sure:"ihlas"});rekat(2,{sure:"felak",end:"kisa"});rekat(3,{});rekat(4,{end:"son"})}
+    rk="";
+  });
+  if(tes){part=only;rk="";sec(T.tesbT);say(W("t1"),"kade");say(W("t2"));dua("ayet");
+    say(W("sub")+"  ×33",0,{s:30,cnt:33});say(W("ham")+"  ×33",0,{s:30,cnt:33});say(W("kbr")+"  ×33",0,{s:30,cnt:33});say(W("amin"),"dua",{s:8})}
+}
+
+/* ---------- görseller ---------- */
+const IMG={kunut:"kunut",kadeT:"teverruk",niyet:"kavma",kavma:"kavma",kiyam:"kiyam",tekbir:"tekbir",ruku:"ruku",secde:"secde",celse:"kade",kade:"kade",selamR:"selamR",selamL:"selamL",dua:"kade"};
+function onYukle(){[...new Set(Object.keys(IMG).map(imgOf))].forEach(n=>{const i=new Image();i.src="poses/"+n+".jpg"})}
+const MHAS=new Set(["kavma","tekbir","kiyam","kiyamS","ruku","secde","kade","teverruk","kunut","selamR","selamL"]);
+const imgOf=x=>{let f=IMG[x]||"kiyam";
+  if(S.chr=="m"){if(MEZ()=="s"&&f=="kiyam")f="kiyamS";if(!MHAS.has(f))f=({teverruk:"kade",kiyamS:"kiyam",kunut:"kavma"})[f]||f;return"m/"+f}
+  if(MEZ()=="h"){if(f=="kade")return"teverruk";if(f=="kiyam")return"kiyamH"}return f};
+const VIA={"secde>kiyam":["ruku"],"kade>kiyam":["ruku"],"kavma>secde":["kade"]};
+let front=0,shown="",lastN="niyet",pq=[],pt=0;
+function fade(f,ms){if(f==shown)return;shown=f;
+  const a=$(front?"ia":"ib"),b=$(front?"ib":"ia");$("sahne").style.setProperty("--fd",ms+"ms");
+  a.src="poses/"+f+".jpg";a.classList.remove("gir");void a.offsetWidth;a.classList.add("on","gir");b.classList.remove("on");front^=1}
+function setPose(n){clearTimeout(pt);const via=VIA[lastN+">"+n]||[];lastN=n;pq=[...via,n].map(imgOf);
+  const step=()=>{const f=pq.shift();fade(f,pq.length?1100:1300);if(pq.length)pt=setTimeout(step,1050)};step()}
+
+/* ---------- vakit hesabı (dünya geneli) ---------- */
+const METHODS={
+ diyanet:{n:"Diyanet",f:18,i:16,hl:[.205,.18],off:[0,-7,5,4,7,0]},
+ mwl:{n:"Muslim World League",f:18,i:17},
+ isna:{n:"ISNA",f:15,i:15},
+ egypt:{n:"Egyptian General Authority",f:19.5,i:17.5},
+ makkah:{n:"Umm al-Qura",f:18.5,im:90},
+ karachi:{n:"Univ. of Islamic Sciences, Karachi",f:18,i:18},
+ tehran:{n:"Inst. of Geophysics, Tehran",f:17.7,i:14,mg:4.5},
+ jakim:{n:"JAKIM (Malaysia)",f:20,i:18},
+ kemenag:{n:"Kemenag (Indonesia)",f:20,i:18},
+ muis:{n:"MUIS (Singapore)",f:20,i:18}
+};
+const EU="DE AT CH NL BE FR DK SE NO GB IT ES LU FI IE PL CZ HU GR BG RO SK SI HR PT".split(" ");
+function autoMethod(cc){if(cc=="TR"||(S.lang=="tr"&&EU.includes(cc)))return"diyanet";
+  if(["SA","YE","AE","QA","KW","BH","OM"].includes(cc))return"makkah";if(["US","CA"].includes(cc))return"isna";
+  if(["EG","SD","LY","SY","LB","IQ","JO","PS","DZ","TN","MA"].includes(cc))return"egypt";if(["PK","IN","BD","AF"].includes(cc))return"karachi";
+  if(cc=="IR")return"tehran";if(cc=="MY")return"jakim";if(cc=="ID")return"kemenag";if(["SG","BN"].includes(cc))return"muis";return"mwl"}
+const curMethod=()=>S.loc?(S.method=="auto"?autoMethod(S.loc.cc):S.method):"mwl";
+const curAsr=()=>S.asr=="auto"?(MEZ()=="h"&&S.loc&&["PK","IN","BD","AF"].includes(S.loc.cc)?2:1):+S.asr;
+function tzOff(tz,y,m,d){try{const dt=new Date(Date.UTC(y,m-1,d,12));const p={};new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric"}).formatToParts(dt).forEach(x=>p[x.type]=+x.value);return(Date.UTC(p.year,p.month-1,p.day,p.hour%24,p.minute)-dt)/36e5}catch(e){return -new Date(y,m-1,d,12).getTimezoneOffset()/60}}
+function nowIn(tz){const d=new Date();try{const p={};new Intl.DateTimeFormat("en-GB",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",second:"numeric"}).formatToParts(d).forEach(x=>p[x.type]=+x.value);return p}catch(e){return{year:d.getFullYear(),month:d.getMonth()+1,day:d.getDate(),hour:d.getHours(),minute:d.getMinutes(),second:d.getSeconds()}}}
+const VT=(()=>{const Rd=Math.PI/180,sn=d=>Math.sin(d*Rd),cs=d=>Math.cos(d*Rd),tn=d=>Math.tan(d*Rd),as=x=>Math.asin(x)/Rd,ac=x=>Math.acos(x)/Rd,at2=(y,x)=>Math.atan2(y,x)/Rd,acot=x=>Math.atan(1/x)/Rd,fa=a=>((a%360)+360)%360,fh=h=>((h%24)+24)%24;
+  const jul=(y,m,d)=>{if(m<=2){y--;m+=12}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5};
+  const sun=jd=>{const D=jd-2451545,g=fa(357.529+.98560028*D),q=fa(280.459+.98564736*D),L=fa(q+1.915*sn(g)+.02*sn(2*g)),e=23.439-.00000036*D,RA=at2(cs(e)*sn(L),cs(L))/15;return{decl:as(sn(e)*sn(L)),eqt:q/15-fh(RA)}};
+  return function(y,m,d,loc,M,af){const LAT=loc.lat,LNG=loc.lng,JD=jul(y,m,d)-LNG/360,mid=x=>fh(12-sun(JD+x).eqt);
+    const sat=(a,x,ccw)=>{const s=sun(JD+x),n=mid(x),T=ac((-sn(a)-sn(s.decl)*sn(LAT))/(cs(s.decl)*cs(LAT)))/15;return n+(ccw?-T:T)};
+    const asr=x=>{const s=sun(JD+x);return sat(-acot(af+tn(Math.abs(LAT-s.decl))),x)};
+    let r={f:5,r:6,z:12,a:13,s:18,m:18,i:18};
+    for(let k=0;k<2;k++){const p=x=>r[x]/24;r={f:sat(M.f,p("f"),1),r:sat(.833,p("r"),1),z:mid(p("z")),a:asr(p("a")),s:sat(.833,p("s")),m:M.mg?sat(M.mg,p("m")):0,i:M.i?sat(M.i,p("i")):0}}
+    const night=24-(r.s-r.r),hl=M.hl||[M.f/60,(M.i||17)/60];
+    if(isNaN(r.f)||r.f<r.r-hl[0]*night)r.f=r.r-hl[0]*night;
+    const mg=M.mg&&!isNaN(r.m)?r.m:r.s;
+    if(M.im)r.i=mg+M.im/60;else if(isNaN(r.i)||r.i>r.s+hl[1]*night)r.i=r.s+hl[1]*night;
+    const z=tzOff(loc.tz,y,m,d)-LNG/15,off=M.off||[0,0,0,0,0,0];
+    return[r.f,r.r,r.z,r.a,mg,r.i].map((h,k)=>Math.round((h+z)*60+off[k]))}})();
+const times=(y,m,d)=>{let M=METHODS[curMethod()];if(M===METHODS.diyanet&&S.loc.cc=="TR")M={...M,i:17};return VT(y,m,d,S.loc,M,curAsr())};
+const hm=m=>{m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
+
+/* ---------- metinleri uygula ---------- */
+function applyLang(){T=I18N[S.lang]||I18N.en;document.documentElement.lang=S.lang;document.documentElement.dir=T.dir;
+  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
+  $("s-ara").placeholder=T.search;document.title="Qadam"}
+const GLY={dawn:'<circle cx="17" cy="24" r="7" fill="#f6b9a0"/><path d="M4 26h26" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',sun:'<circle cx="17" cy="17" r="8" fill="#f8d77a"/>',sun2:'<circle cx="17" cy="19" r="7.5" fill="#f2c26b"/>',dusk:'<circle cx="17" cy="24" r="7" fill="#ee8f97"/><path d="M4 26h26" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',moon:'<circle cx="17" cy="17" r="9" fill="#f4ecd8"/><circle cx="21" cy="14" r="8" fill="#1c2648"/>'};
+function renderV(){let tt=null;if(S.loc){const n=nowIn(S.loc.tz);tt=times(n.year,n.month,n.day)}
+  $("vakitler").innerHTML=VAKIT.map(v=>`<button class="vk${v.gece?" gece":""}" data-id="${v.id}" style="background:linear-gradient(160deg,${v.dk[0]},${v.dk[1]})"><svg viewBox="0 0 34 34">${GLY[v.g]}</svg><b>${esc(vName(v))}</b><span>${tt?hm(tt[v.ix])+" · ":""}${vParts(v).reduce((a,p)=>a+p[1],0)} ${esc(T.rakat)}</span></button>`).join("")}
+const monthName=(y,m)=>{try{return new Intl.DateTimeFormat(S.lang,{month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(Date.UTC(y,m-1,15)))}catch(e){return m+"/"+y}};
+const dateName=n=>{try{return new Intl.DateTimeFormat(S.lang,{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(Date.UTC(n.year,n.month-1,n.day)))}catch(e){return n.day+"."+n.month+"."+n.year}};
+let ayY,ayM,vtIv=0;
+function vtGun(){const n=nowIn(S.loc.tz),tt=times(n.year,n.month,n.day),now=n.hour*60+n.minute+n.second/60;
+  let k=tt.findIndex(x=>x>now),hedef,ad;
+  if(k<0){const d=new Date(Date.UTC(n.year,n.month-1,n.day+1));hedef=times(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate())[0]+1440;ad=T.tm[0]}else{hedef=tt[k];ad=T.tm[k]}
+  const kal=Math.max(0,Math.round((hedef-now)*60));
+  $("vt-yer").textContent=S.loc.n;$("vt-tarih").textContent=dateName(n);
+  $("vt-sad").textContent=fmt(T.left,{x:ad});$("vt-say").textContent=[kal/3600|0,(kal%3600)/60|0,kal%60].map(x=>String(x).padStart(2,"0")).join(":");
+  $("vt-saat").textContent=ad+" "+hm(hedef);
+  $("vt-gun").innerHTML=tt.map((x,j)=>`<li class="${j==k?"su":""}">${esc(T.tm[j])}<b>${hm(x)}</b></li>`).join("")}
+function vtAy(){const n=nowIn(S.loc.tz);$("ay-ad").textContent=monthName(ayY,ayM);
+  $("ay-th").innerHTML=`<th>${esc(T.day)}</th>`+T.tm.map(x=>`<th>${esc(x)}</th>`).join("");
+  const gs=new Date(Date.UTC(ayY,ayM,0)).getUTCDate();let h="";
+  for(let d=1;d<=gs;d++){const tt=times(ayY,ayM,d);h+=`<tr class="${d==n.day&&ayM==n.month&&ayY==n.year?"bu":""}"><td>${d}</td>${tt.map(x=>`<td>${hm(x)}</td>`).join("")}</tr>`}
+  $("ay-tb").innerHTML=h;$("vt-not").textContent=fmt(T.note,{x:METHODS[curMethod()].n})}
+function renderVakit(){clearInterval(vtIv);$("vt-yok").hidden=!!S.loc;$("vt-var").hidden=!S.loc;if(!S.loc)return;
+  const n=nowIn(S.loc.tz);if(!ayY){ayY=n.year;ayM=n.month}vtGun();vtAy();renderKible();renderDG();vtIv=setInterval(vtGun,1000)}
+let tab="namaz";
+function sekme(x){tab=x;document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t==x));
+  ["namaz","ogren","kuran","vakit","ayar"].forEach(k=>$("t-"+k).hidden=k!=x);clearInterval(vtIv);clearInterval(rmIv);
+  if(x=="ogren"){ezberAc();$("hero-img").src="poses/"+imgOf("kiyam")+".jpg"}if(x=="kuran")renderKuran();if(x=="vakit")renderVakit();if(x=="ayar")renderSet();if(x=="namaz"){renderV();dgBanner();rmGuncel();rmIv=setInterval(rmGuncel,1000)}store.set("nz-tab",x)}
+document.querySelector(".tabs").onclick=e=>{const b=e.target.closest("button");if(b)sekme(b.dataset.t)};
+/* ---------- rehberler ---------- */
+function rehberAc(g){if(g=="ezber")return sekme("ogren");if(g=="adim")return adimAc();const l=(g=="abd"?ABD[S.lang]:RH[S.lang]&&RH[S.lang][g])?S.lang:"en",A=g=="abd"?ABD[l]:RH[l][g];
+  $("abd-t").textContent=t(g=="gusul"?"gusl":g);$("abd-list").setAttribute("dir",["ar","ur","fa"].includes(l)?"rtl":"ltr");
+  $("abd-list").innerHTML=A.map(([b,x])=>`<li><div><b>${esc(b)}</b><p>${esc(x)}</p></div></li>`).join("");$("abd-list").scrollTop=0;$("abdest").classList.add("on");
+  if(g=="ilk")store.set("nz-ilk",1)}
+$("rk").onclick=e=>{const b=e.target.closest("[data-g]");if(b)rehberAc(b.dataset.g)};
+function yapis(t){return String(t).replace(/ (mi|mı|mu|mü|mısın|misin|musun|müsün)([?\s]|$)/g,"\u00a0$1$2")}
+$("ilk-ac").onclick=()=>rehberAc("ilk");
+const _hq=document.querySelector("#ilk-ac [data-i=ilkQ]");if(_hq){new MutationObserver(()=>{const v=yapis(_hq.textContent);if(v!==_hq.textContent)_hq.textContent=v}).observe(_hq,{childList:true,characterData:true,subtree:true});_hq.textContent=yapis(_hq.textContent)}
+$("abd-x").onclick=()=>$("abdest").classList.remove("on");
+/* ---------- ezber ---------- */
+const EZ=["subhaneke","euzu","besmele","fatiha","ihlas","felak","nas","tesbih","tehiyyat","salli","barik","rabbena","rabbenagfir","kunut1","kunut2","ayet"];
+let ezK="",ezL=[],ezI=0,ezG=false,ezT=new Set();const EZKEY="nz-ezb2";
+function ezSatirlar(k){const t=TX(),Q=auMap(),N=mnMap(),M=arMap();const ws=k=="tesbih"?["tekbir","ruku","semi","rabbana","secde"].map(w=>t.w[w]):t[k];
+  return ws.map(x=>({t:x,au:Q.get(x),ar:M.get(x),mn:N.get(x)}))}
+const ezAd=k=>k=="tesbih"?T.ezbTes:AD()[k];
+const EZS=["iftitah","euzu","besmele","fatiha","ihlas","felak","nas","tesbih","celseD","tehiyyatS","salliK","salli","barik","istiaze","kunutS","ayet"];
+function ezberAc(){const P=store.get(EZKEY,{});
+  $("ez-dualar").innerHTML=(MEZ()=="s"?EZS:EZ).map(k=>`<button data-k="${k}"><span>${esc(ezAd(k))}</span><small class="${P[k]==2?"ok2":""}">${P[k]==2?"✓ "+esc(T.ezbOk):P[k]==1?esc(T.ezbCal)+" · "+ezSatirlar(k).length:ezSatirlar(k).length}</small></button>`).join("");
+  $("ezber").classList.remove("on")}
+$("ez-dualar").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;ezK=b.dataset.k;ezL=ezSatirlar(ezK);ezI=0;ezT=new Set();$("ez-uyari").hidden=true;$("ez-son").hidden=true;$("ez-nav").hidden=false;$("ez-ad").textContent=ezAd(ezK);$("ez-calis").hidden=false;$("ezber").classList.add("on");ezGoster()};
+function ezGoster(){const x=ezL[ezI],ar=YAZ()=="ar";ezG=false;$("ez-kart").classList.remove("gizli");
+  $("ez-satir").textContent=x.t;$("ez-satir").setAttribute("lang",ar?"ar":S.lang);$("ez-satir").dir=ar?"rtl":"auto";$("ez-mn").textContent=S.anl===true&&x.mn?x.mn:"";
+  $("ez-say").textContent=fmt(T.ezbSay,{a:ezI+1,b:ezL.length});$("ez-bar").style.width=(100*(ezI+1)/ezL.length)+"%";
+  $("ez-gizle").textContent=T.ezbGizle;$("ez-ipucu").textContent=T.ezbIp1;$("ez-onceki").disabled=ezI==0;
+  $("ez-sonraki").textContent=ezI==ezL.length-1?T.ezbBitir:T.ezbSon;$("ez-dinle").hidden=!(x.au||(SV&&SS&&x.ar))}
+/* ---------- hicri & dini günler ---------- */
+const HCAL=(()=>{try{return new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{timeZone:"UTC"}).resolvedOptions().calendar=="islamic-umalqura"?"islamic-umalqura":"islamic-civil"}catch(e){return"islamic-civil"}})();
+const HF=new Intl.DateTimeFormat("en-u-ca-"+HCAL,{day:"numeric",month:"numeric",year:"numeric",timeZone:"UTC"});
+const hOff=()=>+(S.hof||0);
+function hicri(y,m,d){const p={};HF.formatToParts(new Date(Date.UTC(y,m-1,d-hOff()))).forEach(x=>p[x.type]=parseInt(x.value,10));return{y:p.year,m:p.month,d:p.day}}
+function hicriAd(y,m,d){try{const p={};new Intl.DateTimeFormat(S.lang+"-u-ca-"+HCAL,{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).formatToParts(new Date(Date.UTC(y,m-1,d-hOff()))).forEach(x=>p[x.type]=x.value);return String(p.day).replace(/^0/,"")+" "+p.month+" "+p.year}catch(e){const h=hicri(y,m,d);return h.d+"."+h.m+"."+h.y}}
+const kandilAcik=()=>S.kandil!==undefined?!!S.kandil:["tr","bs"].includes(S.lang);
+const DGE=[["e_hy",1,1],["e_asure",1,10],["e_ram",9,1],["e_son10",9,21,1],["e_rb",10,1],["e_arefe",12,9],["e_kb",12,10]];
+const DGK=[["k_mirac",7,27],["k_berat",8,15],["k_kadir",9,27],["k_mevlid",3,12]];
+const bugunN=()=>{if(S.loc)return nowIn(S.loc.tz);const d=new Date();return{year:d.getFullYear(),month:d.getMonth()+1,day:d.getDate()}};
+function dgListe(gun=390){const n=bugunN(),out=[],K=kandilAcik();
+  for(let i=0;i<gun;i++){const dt=new Date(Date.UTC(n.year,n.month-1,n.day+i)),y=dt.getUTCFullYear(),m=dt.getUTCMonth()+1,d=dt.getUTCDate(),h=hicri(y,m,d),h2=hicri(y,m,d+1);
+    DGE.forEach(([k,hm_,hd,ak])=>{const x=ak?h2:h;if(x.m==hm_&&x.d==hd)out.push({k,i,y,m,d,ak})});
+    if(K){DGK.forEach(([k,hm_,hd])=>{if(h2.m==hm_&&h2.d==hd)out.push({k,i,y,m,d,ak:1})});
+      if(dt.getUTCDay()==4&&h2.m==7&&h2.d<=7)out.push({k:"k_regaib",i,y,m,d,ak:1})}}
+  return out}
+function dgTarih(e){let s;try{s=new Intl.DateTimeFormat(S.lang,{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"}).format(new Date(Date.UTC(e.y,e.m-1,e.d)))}catch(_){s=e.d+"."+e.m}return e.ak?fmt(T.dgAksam,{x:s}):s}
+function dgKalan(i){try{return new Intl.RelativeTimeFormat(S.lang,{numeric:"auto"}).format(i,"day")}catch(_){return"+"+i}}
+function renderDG(){const n=bugunN();$("dg-hicri").textContent=hicriAd(n.year,n.month,n.day);
+  $("dg-list").innerHTML=dgListe().map(e=>`<li class="${e.i==0?"bu":""}"><div><b>${esc(T[e.k])}</b><span>${esc(dgTarih(e))} · ${esc(hicriAd(e.y,e.m,e.d+(e.ak?1:0)))}</span>${e.k[0]=="e"?`<p>${esc(T["d_"+e.k.slice(2)])}</p>`:""}</div><em>${esc(dgKalan(e.i))}</em></li>`).join("")}
+function dgBanner(){const e=dgListe(3)[0],b=$("dg-yakin");if(!e){b.hidden=true;return}b.hidden=false;
+  const k=dgKalan(e.i);b.textContent=T[e.k]+" — "+(e.ak?fmt(T.dgAksam,{x:k}):k)}
+$("dg-yakin").onclick=()=>sekme("vakit");
+let rmIv=0;
+function simdiIsaretle(){if(!S.loc)return;const n=nowIn(S.loc.tz),tt=times(n.year,n.month,n.day),now=n.hour*60+n.minute;
+  const id=now>=tt[5]||now<tt[0]?"yatsi":now>=tt[4]?"aksam":now>=tt[3]?"ikindi":now>=tt[2]?"ogle":now<tt[1]?"sabah":"ogle";
+  document.querySelectorAll("#vakitler .vk").forEach(b=>b.classList.toggle("simdi",b.dataset.id==id))}
+function rmGuncel(){simdiIsaretle();const e=$("rm-kart");if(!S.loc){e.hidden=true;return}
+  const n=nowIn(S.loc.tz),tt=times(n.year,n.month,n.day),now=n.hour*60+n.minute+n.second/60,h=hicri(n.year,n.month,n.day),tm=new Date(Date.UTC(n.year,n.month-1,n.day+1)),Y=[tm.getUTCFullYear(),tm.getUTCMonth()+1,tm.getUTCDate()],h2=hicri(...Y);
+  let hedef=null,ad="",saat=0;
+  if(h.m==9&&now<tt[0]){hedef=tt[0];ad=T.rmIms;saat=tt[0]}else if(h.m==9&&now<tt[4]){hedef=tt[4];ad=T.rmIft;saat=tt[4]}
+  else if(h2.m==9&&now>=tt[4]){const t2=times(...Y);hedef=t2[0]+1440;ad=T.rmIms;saat=t2[0]}
+  if(hedef==null){e.hidden=true;return}e.hidden=false;const kal=Math.max(0,Math.round((hedef-now)*60));
+  $("rm-ad").textContent=ad;$("rm-say").textContent=[kal/3600|0,(kal%3600)/60|0,kal%60].map(x=>String(x).padStart(2,"0")).join(":");$("rm-saat").textContent=hm(saat)}
+/* ---------- tesbih ---------- */
+const ZK=["sub","ham","kbr","lail","istig","salv"];
+const ZEK={tr:{lail:"Lâ ilâhe illallâh",istig:"Estağfirullâh",salv:"Allâhümme salli alâ Muhammed"},lat:{lail:"La ilaha illallah",istig:"Astaghfirullah",salv:"Allahumma salli 'ala Muhammad"},ar:{lail:"لَا إِلَٰهَ إِلَّا اللَّهُ",istig:"أَسْتَغْفِرُ اللَّهَ",salv:"اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ"},cyr:{lail:"Ля иляха илля-Ллах",istig:"Астагфиру-Ллах",salv:"Аллахумма салли ‘аля Мухаммад"},kolay:{lail:"La ilahe illallah",istig:"Estaghfirullah",salv:"Allahumme salli 3ala Mu7ammad"}};
+const zText=k=>TX().w[k]||(ZEK[YAZ()]||ZEK.lat)[k];
+let TS=store.get("nz-tsb",null)||{z:"sub",h:33,c:{}};
+function tsbAc(){$("tsb").classList.add("on");tsbCiz()}
+function tsbCiz(){const ar=YAZ()=="ar";
+  $("tsb-z").innerHTML=ZK.map(k=>`<button data-z="${k}" aria-pressed="${TS.z==k}" ${ar?'lang="ar" dir="rtl"':""}>${esc(zText(k))}</button>`).join("");
+  $("tsb-h").innerHTML=[33,99,0].map(v=>`<button data-h="${v}" aria-pressed="${TS.h==v}">${v||esc(T.tsbSerbest)}</button>`).join("");tsbSay()}
+function tsbSay(){const c=TS.c[TS.z]||{n:0,r:0},h=TS.h;$("tsb-n").textContent=c.n;$("tsb-hd").textContent=h?"/ "+h:"";$("tsb-r").textContent=c.r?"× "+c.r:"";
+  $("tsb-arc").style.strokeDashoffset=String(1-(h?Math.min(1,c.n/h):0));$("tsb-ok").hidden=!(h&&c.n>=h);
+  $("tsb-ad").textContent=zText(TS.z);$("tsb-ad").dir=YAZ()=="ar"?"rtl":"ltr";store.set("nz-tsb",TS)}
+const titre=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+$("tsb-alan").onclick=()=>{const c=TS.c[TS.z]||(TS.c[TS.z]={n:0,r:0});if(TS.h&&c.n>=TS.h)c.n=0;c.n++;
+  if(TS.h&&c.n==TS.h){c.r++;titre([50,70,50])}else titre(12);tsbSay()};
+$("tsb-z").onclick=e=>{const b=e.target.closest("[data-z]");if(!b)return;TS.z=b.dataset.z;tsbCiz()};
+$("tsb-h").onclick=e=>{const b=e.target.closest("[data-h]");if(!b)return;TS.h=+b.dataset.h;tsbCiz()};
+$("tsb-sif").onclick=()=>{TS.c[TS.z]={n:0,r:0};tsbSay()};
+$("tsb-x").onclick=()=>$("tsb").classList.remove("on");
+$("tsb-ac").onclick=tsbAc;
+/* ---------- adım adım ---------- */
+let AD_S=[],adI=0;
+function adimKur(){const v=VAKIT[0],ps=vParts(v),fi=Math.max(0,ps.findIndex(p=>p[0]=="f"));build0(v,fi,false);
+  const S2=[];let cur=null,rkt="";
+  L.forEach(it=>{if(it.k=="sec"){if(/\d/.test(it.t)&&it.rk===undefined)rkt=it.t;return}
+    const r=it.rk||"",ps=it.pose||"kiyam";
+    if(it.k=="sil")return;if(it.t3&&it.rep>1)return;
+    if(!cur||cur.pose!=ps){cur={pose:ps,rk:r,items:[]};S2.push(cur)}else if(r)cur.rk=r;cur.items.push(it)});
+  return S2.filter(g=>g.items.length)}
+function adimAc(){AD_S=adimKur();adI=0;$("adim").classList.add("on");adimGoster()}
+function adimGoster(){const s=AD_S[adI],ar=YAZ()=="ar";
+  $("ad-img").src="poses/"+imgOf(s.pose)+".jpg";$("ad-h").textContent=(T.pz&&T.pz[s.pose])||s.pose;$("ad-rk").textContent=s.rk||"";
+  let h="";if(!s.items.length)h=`<p class="x">${esc(T.adimSes)}</p>`;
+  const N=mnMap(),an=S.anl===true;let varMn=false;
+  s.items.forEach(it=>{if(it.l)h+=`<b>${esc(it.l)}</b>`;const b0=it.t.replace(/\s+×33$/,""),mn=it.mn||N.get(b0);if(mn)varMn=true;
+    h+=it.k=="info"?`<p class="i" dir="auto">${esc(it.t)}</p>`:`<p dir="${ar?"rtl":"ltr"}" ${ar?'lang="ar"':""}>${esc(it.t)}${it.t3?' <span class="x">×3</span>':""}</p>${an&&mn?`<p class="m" dir="${T.dir}" lang="${S.lang}">${esc(mn)}</p>`:""}`});
+  $("ad-anl").hidden=!varMn;$("ad-anl").setAttribute("aria-pressed",an);$("ad-anl").textContent=an?T.adAnlK:T.adAnlA;
+  $("ad-ok").innerHTML=h;$("ad-ok").scrollTop=0;adKaydir();
+  $("ad-say").textContent=(adI+1)+" / "+AD_S.length;$("ad-bar").style.width=(100*(adI+1)/AD_S.length)+"%";
+  $("ad-onceki").disabled=adI==0;$("ad-sonraki").textContent=adI==AD_S.length-1?T.ok:T.ezbSon}
+$("ad-onceki").onclick=()=>{if(adI>0){adI--;adimGoster()}};
+$("ad-sonraki").onclick=()=>{if(adI<AD_S.length-1){adI++;adimGoster()}else $("adim").classList.remove("on")};
+$("ad-x").onclick=()=>$("adim").classList.remove("on");
+function adThumb(){const e=$("ad-ok"),tr=$("ad-tr").clientHeight,r=e.clientHeight/e.scrollHeight,th=Math.max(24,tr*r),m=e.scrollHeight-e.clientHeight;
+  $("ad-th").style.height=th+"px";$("ad-th").style.top=(m>0?(tr-th)*e.scrollTop/m:0)+"px";$("ad-okw").classList.toggle("son",e.scrollTop+e.clientHeight>=e.scrollHeight-4)}
+function adKaydir(){const e=$("ad-ok"),w=$("ad-okw");requestAnimationFrame(()=>{w.classList.toggle("kay",e.scrollHeight>e.clientHeight+4);adThumb()})}
+$("ad-ok").addEventListener("scroll",adThumb);
+$("ad-anl").onclick=()=>{S.anl=!(S.anl===true);save();if($("anl"))$("anl").checked=S.anl;adimGoster()};
+$("ez-dinle").onclick=()=>{const x=ezL[ezI];if(x.au)cal(x.au);else if(SV&&x.ar)konus(x.ar)};
+$("ez-gizle").onclick=()=>{ezG=!ezG;if(ezG)ezT.add(ezI);$("ez-kart").classList.toggle("gizli",ezG);$("ez-gizle").textContent=ezG?T.ezbGoster:T.ezbGizle;$("ez-ipucu").textContent=ezG?T.ezbIp2:T.ezbIp1};
+$("ez-kart").onclick=()=>$("ez-gizle").click();
+$("ez-onceki").onclick=()=>{if(ezI>0){ezI--;ezGoster()}};
+$("ez-sonraki").onclick=()=>{sesDur();if(ezI<ezL.length-1){ezI++;ezGoster();return}
+  const P=store.get(EZKEY,{});if(P[ezK]!=2){P[ezK]=1;store.set(EZKEY,P)}$("ez-nav").hidden=true;$("ez-son").hidden=false};
+$("ez-evet").onclick=()=>{const P=store.get(EZKEY,{});P[ezK]=2;store.set(EZKEY,P);$("ez-uyari").hidden=true;ezberAc()};
+$("ez-tekrar").onclick=()=>{ezI=0;ezT=new Set();$("ez-son").hidden=true;$("ez-nav").hidden=false;ezGoster()};
+$("ez-hayir").onclick=()=>{const P=store.get(EZKEY,{});P[ezK]=1;store.set(EZKEY,P);ezberAc()};
+$("ez-geri").onclick=()=>{sesDur();ezberAc()};$("ez-x").onclick=()=>{sesDur();$("ezber").classList.remove("on")};
+/* ---------- kıble ---------- */
+const kibleAci=(lat,lng)=>{const r=Math.PI/180,f1=lat*r,f2=21.4225*r,dl=(39.8262-lng)*r;return(Math.atan2(Math.sin(dl),Math.cos(f1)*Math.tan(f2)-Math.sin(f1)*Math.cos(dl))/r+360)%360};
+let kbA=0,kbCanli=false;
+function renderKible(){kbA=kibleAci(S.loc.lat,S.loc.lng);$("kb-ok").setAttribute("transform",`rotate(${kbA.toFixed(1)} 60 60)`);
+  $("kb-der").textContent=fmt(T.qdeg,{d:Math.round(kbA)});$("kb-ipucu").textContent=kbCanli?T.qhint:T.qfix;
+  let fr=true;try{fr=window.self!==window.top}catch(e){}$("kb-canli").hidden=fr||!("DeviceOrientationEvent" in window)||kbCanli}
+function yon(e){let h=e.webkitCompassHeading;if(h==null&&e.absolute&&e.alpha!=null)h=360-e.alpha;if(h==null)return;
+  if(!kbCanli){kbCanli=true;renderKible()}$("kb-kadran").style.transform=`rotate(${-h}deg)`}
+$("kb-canli").onclick=async()=>{try{if(typeof DeviceOrientationEvent.requestPermission=="function"&&await DeviceOrientationEvent.requestPermission()!="granted")return}catch(e){return}
+  addEventListener("deviceorientationabsolute",yon);addEventListener("deviceorientation",yon)};
+$("vt-git").onclick=()=>sekme("ayar");
+$("ay-geri").onclick=()=>{if(--ayM<1){ayM=12;ayY--}vtAy()};$("ay-ileri").onclick=()=>{if(++ayM>12){ayM=1;ayY++}vtAy()};
+
+/* ---------- ayarlar sekmesi ---------- */
+const radio=(name,opts,val)=>opts.map(([v,l,off])=>`<label class="${off?"off":""}"><input type="radio" name="${name}" value="${v}" ${String(v)==String(val)?"checked":""} ${off?"disabled":""}> ${esc(l)}${off?` <small>${esc(T.soon)}</small>`:""}</label>`).join("");
+const country=cc=>{try{return new Intl.DisplayNames([S.lang],{type:"region"}).of(cc)}catch(e){return cc}};
+function renderSet(){
+  $("s-lang").innerHTML=Object.entries(I18N).map(([k,v])=>`<option value="${k}" ${k==S.lang?"selected":""}>${esc(v.name)}</option>`).join("");
+  $("s-yer").innerHTML=S.loc?`<b>${esc(S.loc.n)}</b><span>${esc(country(S.loc.cc))}</span>`:`<span>${esc(T.noLoc)}</span>`;
+  $("s-met").innerHTML=`<option value="auto">${esc(T.auto)}${S.loc?" — "+esc(METHODS[autoMethod(S.loc.cc)].n):""}</option>`+Object.entries(METHODS).map(([k,m])=>`<option value="${k}" ${k==S.method?"selected":""}>${esc(m.n)}</option>`).join("");
+  $("s-asr").innerHTML=radio("asr",[["auto",T.auto],[1,T.asr1],[2,T.asr2]],S.asr);
+  sesNot();
+  $("s-yaz").innerHTML=[["auto",T.auto],["tr",T.yTr],["lat",T.yLat],["ar",T.yAr],["cyr",T.yCyr],["kolay",T.yEasy]].map(([k,l])=>`<option value="${k}" ${k==(S.yaz||"auto")?"selected":""}>${esc(l)}</option>`).join("");
+  $("s-mez").innerHTML=radio("mez",[["h",T.han],["s",T.saf]],MEZ());
+  $("s-chr").innerHTML=radio("chr",[["w",T.wom],["m",T.man]],S.chr||"w");$("s-tema").innerHTML=radio("tema",[["s",T.temaS],["a",T.temaA],["k",T.temaK]],S.tema||"s");$("s-hof").innerHTML=radio("hof",[["-1","−1"],["0","0"],["1","+1"]],String(S.hof||0));$("s-kandil").checked=kandilAcik();
+}
+$("s-lang").onchange=e=>{S.lang=e.target.value;save();applyLang();renderSet()};
+$("s-yaz").onchange=e=>{S.yaz=e.target.value;save()};
+$("s-met").onchange=e=>{S.method=e.target.value;save()};
+$("s-chr").onchange=e=>{S.chr=e.target.value;save()};
+function temaUygula(){document.documentElement.style.colorScheme=S.tema=="a"?"light":S.tema=="k"?"dark":"light dark"}temaUygula();
+$("s-tema").onchange=e=>{S.tema=e.target.value;save();temaUygula()};
+$("s-hof").onchange=e=>{S.hof=+e.target.value;save()};$("s-kandil").onchange=e=>{S.kandil=e.target.checked;save()};
+$("s-mez").onchange=e=>{S.mez=e.target.value;save();renderV()};
+$("s-asr").onchange=e=>{S.asr=e.target.value;save()};
+let CITY=null;
+async function cities(){if(CITY)return CITY;const r=await fetch("cities.json");const j=await r.json();CITY=j.c.map(c=>({n:c[0],cc:c[1],lat:c[2],lng:c[3],tz:j.tz[c[4]],k:c[0].normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}));return CITY}
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/ı/g,"i");
+let araT=0;
+$("s-ara").oninput=e=>{clearTimeout(araT);const q=norm(e.target.value.trim());if(q.length<2){$("sonuc").innerHTML="";return}
+  araT=setTimeout(async()=>{const C=await cities();const a=C.filter(c=>c.k.startsWith(q)),b=a.length<12?C.filter(c=>!c.k.startsWith(q)&&c.k.includes(q)):[];
+    $("sonuc").innerHTML=[...a,...b].slice(0,12).map(c=>`<li><button data-c="${C.indexOf(c)}">${esc(c.n)} <small>${esc(country(c.cc))}</small></button></li>`).join("")},150)};
+function setLoc(c){S.loc={n:c.n,cc:c.cc,lat:c.lat,lng:c.lng,tz:c.tz};ayY=0;save();$("s-ara").value="";$("sonuc").innerHTML="";renderSet();renderV()}
+$("sonuc").onclick=e=>{const b=e.target.closest("[data-c]");if(b)setLoc(CITY[+b.dataset.c])};
+$("s-gps").onclick=()=>{$("s-gpserr").hidden=true;
+  const fail=()=>{$("s-gpserr").hidden=false};
+  try{navigator.geolocation.getCurrentPosition(async p=>{const C=await cities();const{latitude:la,longitude:lo}=p.coords;let best=null,bd=1e9;
+    for(const c of C){const d=(c.lat-la)**2+((c.lng-lo)*Math.cos(la*Math.PI/180))**2;if(d<bd){bd=d;best=c}}
+    let tz;try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
+    setLoc({n:best?best.n:la.toFixed(2)+", "+lo.toFixed(2),cc:best?best.cc:"",lat:la,lng:lo,tz:tz||(best&&best.tz)||"UTC"})},fail,{timeout:12000})}catch(e){fail()}};
+
+/* ---------- hız ---------- */
+const TDEF=1.55;let tempo=store.get("nz-tempo2",TDEF)||TDEF;
+const tPct=v=>{let n;try{n=new Intl.NumberFormat(S.lang||"tr",{maximumFractionDigits:2}).format(v)}catch(e){n=String(v)}return n+"x"};
+const tName=v=>{const w=T.sp7||I18N.en.sp7,r=Math.round(v*100);return tPct(v)+" · "+w[r<=50?0:r<75?1:r<100?2:r==100?3:r<150?4:r<200?5:6]};
+const tAdim=(d,run)=>{const o=tempo;tempo=Math.round(Math.min(2,Math.max(.5,tempo+d))*20)/20;if(run&&typeof remain!="undefined")remain=remain*o/tempo;saveT()};
+const tSet=(v,run)=>{const o=tempo;tempo=v;if(run&&typeof remain!="undefined")remain=remain*o/tempo;saveT()};
+document.querySelectorAll(".hz-p").forEach(w=>{w.innerHTML=[.5,.75,1,1.25,1.55,2].map(v=>`<button type="button" data-v="${v}" class="${v==TDEF?"vs":""}">${tPct(v)}</button>`).join("");w.querySelectorAll("button").forEach(b=>b.onclick=()=>tSet(+b.dataset.v,w.dataset.r=="1"))});
+const saveT=()=>{document.querySelectorAll(".hz-p button").forEach(b=>{b.textContent=tPct(+b.dataset.v);b.classList.toggle("on",Math.abs(+b.dataset.v-tempo)<.001)});$("tempo").value=tempo;$("tempo2").value=tempo;$("tempoOut").textContent=tName(tempo);$("hizyaz").textContent=tName(tempo);store.set("nz-tempo2",tempo)};
+$("tempo").oninput=e=>{tempo=+e.target.value;saveT()};
+document.querySelectorAll(".hz-b").forEach(b=>b.onclick=()=>tAdim(+b.dataset.d,b.dataset.r=="1"));
+$("anl").checked=S.anl===true;$("anl").onchange=e=>{S.anl=e.target.checked;save()};
+const FSD=1.3;function fsUygula(){document.documentElement.style.setProperty("--fz",S.fs||FSD);document.querySelectorAll("#s-fs button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.f==(S.fs||FSD)))}
+$("s-fs").onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;S.fs=+b.dataset.f;save();fsUygula()};fsUygula();
+$("sesli").checked=!!S.ses;$("sesli").onchange=e=>{S.ses=e.target.checked;save()};
+$("ses-dene").onclick=()=>cal("fatiha-0");
+$("robot").checked=!!S.robot;$("robot").onchange=e=>{S.robot=e.target.checked;save()};
+
+
+/* ---------- oynatıcı ---------- */
+let lastPose="niyet",i=0,timer=0,remain=0,startT=0,paused=false,V=null,lock=null,els=[],cp=0;
+const HAR=/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,plen=s=>/[\u0600-\u06FF]/.test(s)?s.replace(HAR,"").length*1.45:s.length;
+let BIL=store.get("nz-bil",{}),HZ3=store.get("nz-hz3",{o:1.15,a:.85}),TP=tempo;
+const bilOf=k=>k&&BIL[k]!=null?BIL[k]:2;
+const tpOf=it=>{const l=bilOf(it&&it.dk);return l==2?tempo:Math.min(tempo,l==1?HZ3.o:HZ3.a)};
+const dur=it=>{const tp=tpOf(it);if(it.fix)return 1000*Math.max(it.s/tp,it.s*.85);if(it.t3)return 1000/tp*1.45;return 1000/tp*(it.s?it.s:it.k=="say"?(0.75+plen(it.t)*0.085+(S.anl===true&&it.mn?it.mn.length*.02:0)):it.k=="info"?(3.4+it.t.length*0.03):1.3)};
+function nextIdx(j,d){do j+=d;while(j>=0&&j<L.length&&L[j].k=="sec");return j}
+function blockStart(j){for(;;){const p=nextIdx(j,-1);if(p<0||L[p].pose!=L[j].pose)return j;j=p}}
+function renderList(){
+  let h="";L.forEach((it,j)=>{if(it.k=="sec")h+=`<div class="sec">${esc(it.t)}</div>`;else if(it.k!="sil"&&!(it.t3&&it.rep>1))h+=`<div class="ln ${it.k}${it.l?" lbl":""}${it.t3?" t3":""}" id="l${j}" data-a="${j}" data-b="${it.t3?j+2:j}" ${it.l?`data-l="${esc(it.l)}"`:""} dir="${it.k=="info"?"auto":YAZ()=="ar"?"rtl":"ltr"}" ${it.k=="say"&&YAZ()=="ar"?'lang="ar"':""}>${esc(it.t)}${it.t3?`<span class="sy">1/3</span>`:""}${S.anl===true&&it.mn?`<div class="mn" dir="${T.dir}" lang="${S.lang}">${esc(it.mn)}</div>`:""}<i class="t"></i></div>`});
+  $("akis").innerHTML=h;els=L.map((it,j)=>$("l"+(it.t3?j-it.rep+1:j)))}
+/* ---------- sesli okuma (cihazın kendi Arapça sesi) ---------- */
+let SV=null,sesTok=0,sesAn=false;const SS="speechSynthesis" in window;
+function sesSec(){if(!SS)return;const v=speechSynthesis.getVoices();SV=v.find(x=>/^ar[-_]SA/i.test(x.lang))||v.find(x=>/^ar/i.test(x.lang))||null;sesNot()}
+if(SS){sesSec();speechSynthesis.onvoiceschanged=sesSec}
+const sesAc=()=>S.ses&&SV&&SS;
+function sesNot(){const e=$("ses-not");if(!e)return;e.textContent=T.sesNot;$("robot-w").hidden=!SV}
+const AU=new Audio(),PRE=new Audio();AU.preload=PRE.preload="auto";
+function sesDur(){sesTok++;sesAn=false;if(SS)speechSynthesis.cancel();try{AU.pause()}catch(e){}}
+function konus(txt,cb){sesDur();const u=new SpeechSynthesisUtterance(txt);u.voice=SV;u.lang=SV.lang;u.rate=Math.min(1.6,Math.max(.55,.8*TP));const tok=sesTok;sesAn=true;
+  u.onend=u.onerror=()=>{if(tok!=sesTok)return;sesAn=false;cb&&cb()};speechSynthesis.speak(u)}
+const hRate=()=>Math.min(1.45,Math.max(.6,.6+.4*TP));
+function cal(k,cb){sesDur();const tok=sesTok,f=()=>{if(tok==sesTok&&cb)cb()};AU.src="q/"+k+".mp3";AU.playbackRate=hRate();AU.onended=f;AU.onerror=f;const p=AU.play();if(p)p.catch(f)}
+const robot=it=>S.robot&&SV&&SS&&it.ar;
+const sesli=it=>S.ses&&it.k=="say"&&!(it.s>=8)&&(it.au||robot(it));
+function seslendir(it,cb){if(it.au)cal(it.au,cb);else if(robot(it))konus(it.ar,cb)}
+function oku(it){TP=tpOf(it);if(cp<0){clearTimeout(timer);return}let ms=dur(it);
+  const n=nextIdx(i,1);if(S.ses&&L[n]&&L[n].au)PRE.src="q/"+L[n].au+".mp3";
+  if(!sesli(it)){run(ms);if(S.ses&&it.k=="say"&&it.s>=8&&robot(it))konus(it.ar);return}
+  if(it.fix){run(ms);seslendir(it);return}
+  if(it.au)ms=AUD[it.au]*1000/hRate();
+  run(Math.max(ms*3,20000));bar(ms);
+  seslendir(it,()=>{if(paused)return;clearTimeout(timer);timer=setTimeout(adv,it.au?120:(it.t3?150:300))})}
+function sesAcil(){if(!S.ses)return;AU.src="q/besmele-0.mp3";AU.muted=true;const p=AU.play();if(p)p.then(()=>{AU.pause();AU.muted=false}).catch(()=>{AU.muted=false})}
+function show(j){
+  i=j;const it=L[j],el=els[j];
+  document.querySelectorAll("#akis .ln").forEach(e=>{const a=+e.dataset.a,b=+e.dataset.b;e.classList.toggle("cur",j>=a&&j<=b);e.classList.toggle("past",b<j);const x=e.querySelector(".t");x.style.transition="none";x.style.width="0"});
+  if(it.t3&&el)el.querySelector(".sy").textContent=it.rep+"/3";
+  if(el)el.scrollIntoView({block:"center",behavior:"smooth"});
+  if(it.pose!=lastPose){lastPose=it.pose;setPose(it.pose)}
+  const p=vParts(V)[it.part];$("rpart").textContent=p?pName(p):T.tesbT;$("ryer").textContent=it.rk||"";
+  $("rprog").style.width=(100*j/(L.length-1))+"%";if(it.cnt){clearTimeout(timer);sesDur();sayacAc(it)}else{sayacKapat();oku(it)}}
+function bar(ms){const e=els[i];if(!e)return;const x=e.querySelector(".t");requestAnimationFrame(()=>{x.style.transition=`width ${ms}ms linear`;x.style.width="100%"})}
+function run(ms){clearTimeout(timer);remain=ms;startT=performance.now();bar(ms);timer=setTimeout(adv,ms)}
+function adv(){const n=nextIdx(i,1);if(n<L.length)show(n);else finish()}
+function pause(){if(paused)return;paused=true;clearTimeout(timer);sesDur();remain-=performance.now()-startT;const e=els[i];if(e){const x=e.querySelector(".t"),w=getComputedStyle(x).width;x.style.transition="none";x.style.width=w}buDua();$("durdu").classList.toggle("tes",cp<0);$("durdu").classList.add("on")}
+function resume(){paused=false;$("durdu").classList.remove("on");if(cp<0&&!(L[i]&&L[i].cnt))return;if(L[i]&&L[i].cnt){if(!SAY)sayacAc(L[i]);else if(SAY.n>=SAY.h){sayacKapat();adv()}return}if(i<L.length&&sesli(L[i])&&!L[i].fix){show(i);return}const ms=Math.max(remain,300);startT=performance.now();remain=ms;bar(ms);timer=setTimeout(adv,ms)}
+function jump(j){paused=false;$("durdu").classList.remove("on");show(j)}
+function finish(){clearTimeout(timer);sesDur();sayacKapat();i=L.length;$("rprog").style.width="100%";
+  const tesB=cp<0,p=tesB?null:vParts(V)[cp],nx=tesB?null:vParts(V)[cp+1];$("bt-t").textContent=fmt(T.done,{x:tesB?T.tesbT:pName(p)});
+  $("bt-next").innerHTML=(nx?`<button class="parca" id="bt-go"><i>${cp+2}</i><b>${esc(pName(nx))}</b><span>${nx[1]} ${esc(T.rakat)} ›</span></button>`:`<p style="margin:0 0 14px;color:var(--mute)">${esc(T.accept)}</p>`)
+    +(tesB?"":`<button class="btn tes-git" id="bt-tes">${esc(T.tesGec)}</button>`);
+  $("bitti").classList.add("on")}
+async function wake(){try{lock=await navigator.wakeLock?.request("screen")}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible"&&$("run").classList.contains("on"))wake()});
+async function start(pi,cd){
+  cp=pi;build(V,pi,pi<0);$("run").classList.toggle("tes",pi<0);renderList();$("rvakit").textContent=vName(V);$("rprog").style.width="0";
+  wake();try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen?.()}catch(e){}
+  ["secim","bitti"].forEach(x=>$(x).classList.remove("on"));
+  $("home").style.display="none";$("run").classList.add("on");shown="";lastN="niyet";lastPose="niyet";onYukle();fade(imgOf("niyet"),10);
+  if(pi<0||!cd){show(nextIdx(-1,1));return}
+  let n=cd;$("hazir").classList.add("on");$("say").textContent=n;
+  const iv=setInterval(()=>{n--;if(n<=0){clearInterval(iv);$("hazir").classList.remove("on");show(nextIdx(-1,1))}else $("say").textContent=n},1000)}
+function openV(id){V=VAKIT.find(v=>v.id==id);$("sc-t").textContent=fmt(T.ptitle,{x:vName(V)});
+  $("sc-list").innerHTML=vParts(V).map((p,k)=>`<button class="parca" data-p="${k}"><i>${k+1}</i><b>${esc(pName(p))}</b><span>${p[1]} ${esc(T.rakat)} ›</span></button>`).join("")+`<button class="tes-p" data-tes="1">${esc(T.tesbT)}</button>`;$("secim").classList.add("on")}
+$("vakitler").onclick=e=>{const b=e.target.closest(".vk");if(b)openV(b.dataset.id)};
+$("sc-list").onclick=e=>{if(e.target.closest("[data-tes]")){start(-1,0);return}const b=e.target.closest("[data-p]");if(b)sesAcil();if(b)start(+b.dataset.p,5)};
+$("sc-x").onclick=()=>$("secim").classList.remove("on");
+$("bt-next").onclick=e=>{if(e.target.closest("#bt-go")){sesAcil();start(cp+1,4)}else if(e.target.closest("#bt-tes")){start(-1,0)}};
+$("bt-home").onclick=()=>exit();
+/* ---------- tesbihat sayacı ---------- */
+let SAY=null;
+function rsYer(){const r=$("yazi").getBoundingClientRect(),e=$("rsay").style;e.top=r.top+"px";e.left=r.left+"px";e.width=r.width+"px";e.height=r.height+"px"}
+addEventListener("resize",()=>{if(SAY)rsYer()});
+function sayacAc(it){SAY={n:0,h:it.cnt};rsYer();$("rs-z").textContent=it.t.replace(/\s+×\d+$/,"");$("rs-z").dir=YAZ()=="ar"?"rtl":"ltr";sayacCiz();$("rsay").classList.add("on")}
+function sayacCiz(){$("rs-n").textContent=SAY.n;$("rs-t").textContent="/ "+SAY.h;$("rs-arc").style.strokeDashoffset=String(1-SAY.n/SAY.h)}
+function sayacKapat(){SAY=null;$("rsay").classList.remove("on")}
+function sayacDokun(){if(!SAY||SAY.n>=SAY.h)return;SAY.n++;sayacCiz();
+  if(SAY.n>=SAY.h){try{navigator.vibrate&&navigator.vibrate([50,70,50])}catch(e){}const s=SAY;setTimeout(()=>{if(SAY===s&&!paused){sayacKapat();adv()}},500)}
+  else try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}}
+$("rs-atla").onclick=e=>{e.stopPropagation();sayacKapat();adv()};
+$("rs-dur").onclick=e=>{e.stopPropagation();pause()};
+$("run").onclick=e=>{if(SAY&&!paused){sayacDokun();return}
+  if(cp<0){if(e.target.closest(".bar"))return;if(i>=L.length)return;const ln=e.target.closest("#akis .ln");if(ln&&+ln.dataset.a!=i&&!(i>=+ln.dataset.a&&i<=+ln.dataset.b)){show(+ln.dataset.a);return}adv();return}
+  if(i<L.length)pause()};
+$("r-mn").onclick=e=>{e.stopPropagation();pause()};
+$("devam").onclick=resume;
+$("geri").onclick=()=>{let s=blockStart(i);if(s==i){const p=nextIdx(i,-1);if(p>=0)s=blockStart(p)}jump(s)};
+$("ileri").onclick=()=>{let j=i;const p=L[j].pose;while(j<L.length&&(L[j].k=="sec"||L[j].pose==p))j++;jump(j<L.length?j:i)};
+$("tempo2").oninput=e=>{const o=tempo;tempo=+e.target.value;remain=remain*o/tempo;saveT()};
+function exit(){clearTimeout(timer);sesDur();sayacKapat();paused=false;["durdu","bitti","secim","hazir"].forEach(x=>$(x).classList.remove("on"));$("run").classList.remove("on");$("home").style.display="";renderV();try{lock?.release();document.fullscreenElement&&document.exitFullscreen()}catch(e){}}
+$("cik").onclick=exit;
+
+/* ---------- Kur'an dinle ---------- */
+const MEAL={tr:"Diyanet İşleri Başkanlığı",en:"Saheeh International",de:"Frank Bubenheim & Nadeem Elyas",fr:"Muhammad Hamidullah",id:"Kementerian Agama RI",ms:"Abdullah Muhammad Basmeih",ur:"Fateh Muhammad Jalandhry",bn:"Muhiuddin Khan",fa:"Naser Makarem Shirazi",ru:"Elmir Kuliev",es:"Muhammad Isa García",bs:"Besim Korkut",sq:"Sherif Ahmeti",sw:"Ali Muhsin Al-Barwani",ar:"التفسير الميسر"};
+let KQ=null,KT={},kS=-1,kA=0,kOn=false,kTok=0;const KA=new Audio(),KP=new Audio();KA.preload=KP.preload="auto";
+async function kData(){if(!KQ)KQ=await (await fetch("k/quran.json")).json();const l=MEAL[S.lang]?S.lang:"en";if(!KT[l])KT[l]=await (await fetch("k/t-"+l+".json")).json();return [KQ,KT[l],l]}
+const kName=s=>(KQ.names[S.lang]||{})[s.n]||s.tl;
+async function renderKuran(){const[Q,,l]=await kData();
+  $("sure-l").innerHTML=Q.s.map((s,j)=>`<button class="sr" data-k="${j}"><i>${s.n}</i><div><b>${esc(s.tl)}</b><small>${esc(kName(s)!=s.tl?kName(s)+" · ":"")}${s.v.length}</small></div><em>${s.ar.replace("سورة ","")}</em></button>`).join("");
+  $("kcredit").innerHTML=`${esc(T.meal)}: ${esc(MEAL[l])} · <a href="https://tanzil.net/trans/" target="_blank" rel="noopener">tanzil.net</a><br>Ali el-Huzeyfî · King Fahd Glorious Qur'an Printing Complex`}
+$("sure-l").onclick=e=>{const b=e.target.closest("[data-k]");if(b){kUnlock();kAc(+b.dataset.k,0,true)}};
+function kUnlock(){if(KA.src)return;KA.src="k/s112.mp4";KA.muted=true;const p=KA.play();if(p)p.then(()=>{if(!kOn)KA.pause()}).catch(()=>{})}
+async function kAc(j,a,play){const[Q,M,l]=await kData();kS=j;const s=Q.s[j],tr=M[String(s.n)]||[],rtl=["ar","ur","fa"].includes(l);
+  $("kad").textContent=s.tl;$("kalt").textContent=(kName(s)!=s.tl?kName(s)+" · ":"")+s.v.length;$("kar").textContent=s.ar;
+  const bsm=s.n!=1&&s.n!=9;
+  $("kliste").innerHTML=(bsm?`<div class="ky bsm" data-a="-1"><div class="a">${DS.ar.besmele[0]}</div></div>`:"")+
+    s.v.map((v,i)=>`<div class="ky" data-a="${i}"><div class="a">${v}<sup>${(i+1).toLocaleString("ar-EG")}</sup></div><div class="m" dir="${rtl?"rtl":"ltr"}">${esc(tr[i]||"")}</div></div>`).join("");
+  $("kp").classList.add("on");wake();kA=bsm&&a==0?-1:a;if(play)kCal();else kIsaret()}
+function kIsaret(){document.querySelectorAll("#kliste .ky").forEach(e=>e.classList.toggle("cur",+e.dataset.a==kA));const c=document.querySelector("#kliste .ky.cur");if(c)c.scrollIntoView({block:"center",behavior:"smooth"});$("kpl").textContent=kOn?"⏸":"▶"}
+const kDosya=s=>`k/s${String(s.n).padStart(3,"0")}.mp4`;
+function kIdx(t){const s=KQ.s[kS];let i=0;while(i+1<s.o.length&&s.o[i+1]<=t+.05)i++;return i-(s.b?1:0)}
+function kCal(){const s=KQ.s[kS];kOn=true;KA.muted=false;const tok=++kTok,f=kDosya(s),t0=s.o[kA+(s.b?1:0)];let hazir=false;
+  const go=()=>{if(tok!=kTok)return;KA.currentTime=t0;const p=KA.play();if(p)p.catch(()=>{kOn=false;kIsaret()})};
+  if(!KA.src.endsWith(f)){KA.onloadedmetadata=go;KA.src=f;KA.load()}else go();
+  KA.onended=()=>{if(tok!=kTok)return;if(kS+1<KQ.s.length)kAc(kS+1,0,true);else{kOn=false;kIsaret()}};
+  KA.ontimeupdate=()=>{if(tok!=kTok)return;if(!hazir){if(Math.abs(KA.currentTime-t0)<.6)hazir=true;else return}const a=kIdx(KA.currentTime);if(a!=kA){kA=a;kIsaret()}};
+  kIsaret();if(kS+1<KQ.s.length)KP.src=kDosya(KQ.s[kS+1])}
+function kDur(){kTok++;kOn=false;KA.pause();kIsaret()}
+$("kpl").onclick=()=>{if(kOn)kDur();else kCal()};
+$("knext").onclick=()=>{if(kS+1<KQ.s.length){kDur();kAc(kS+1,0,true)}};
+$("kprev").onclick=()=>{kDur();if(kA>0||(kA==0&&KQ.s[kS].n!=1&&KQ.s[kS].n!=9)){kAc(kS,0,true)}else if(kS>0)kAc(kS-1,0,true)};
+$("kliste").onclick=e=>{const d=e.target.closest(".ky");if(!d)return;kTok++;kA=+d.dataset.a;kCal()};
+$("kgeri").onclick=()=>{kDur();$("kp").classList.remove("on");try{lock?.release()}catch(e){}};
+
+applyLang();saveT();save();
+let framed=true;try{framed=window.self!==window.top}catch(e){}if(framed||!navigator.geolocation)$("s-gps").hidden=true;
+/* ---------- hesap eşitleme (ayarlar kaybolmasın) ---------- */
+(async()=>{let db=null,us=null,ref=null;
+  try{db=await window.claude?.use?.("db");us=await window.claude?.use?.("user")}catch(e){}
+  if(!db||!us)return;let id;try{id=await us.id()}catch(e){return}if(!id)return;
+  ref=db.doc("data/users/"+id+"/ayar");
+  let yazT=0,yaziyor=false,bekle=false;
+  const paket=()=>{const o={t:store.get("nz-t",0)||Date.now()};SYNCK.forEach(k=>{const v=store.get(k,undefined);if(v!==undefined)o[k.replace("nz-","")]=JSON.stringify(v)});return o};
+  const yaz=async()=>{if(yaziyor){bekle=true;return}yaziyor=true;try{await ref.set(paket())}catch(e){}yaziyor=false;if(bekle){bekle=false;yaz()}};
+  let snap;try{snap=await ref.get()}catch(e){return}
+  syncYaz=()=>{clearTimeout(yazT);yazT=setTimeout(yaz,1200)};
+  const localT=+store.get("nz-t",0)||0,uzak=snap&&snap.exists?snap.data():null;
+  if(uzak&&((+uzak.t||0)>localT||(!ILK_ONB&&uzak.onb))){
+    SYNCK.forEach(k=>{const r=uzak[k.replace("nz-","")];if(r!==undefined){try{const v=JSON.parse(r);MEM[k]=v;localStorage.setItem(k,r)}catch(e){}}});
+    try{localStorage.setItem("nz-t",String(uzak.t))}catch(e){}MEM["nz-t"]=uzak.t;
+    const ns=store.get("nz-set",{});for(const k in S)if(!(k in ns))delete S[k];Object.assign(S,ns);
+    try{tempo=store.get("nz-tempo2",TDEF)||TDEF;saveT()}catch(e){}
+    try{TS=store.get("nz-tsb",null)||TS}catch(e){}
+    try{applyLang();temaUygula();fsUygula();renderSet()}catch(e){}
+    if(!$("tanis").hidden&&(S.loc||store.get("nz-onb",0))){store.set("nz-onb",1);$("tanis").hidden=true;if(tnLocEl){tnLocPar.insertBefore(tnLocEl,tnLocNext);tnLocEl=null}$("s-yer").hidden=false}
+    sekme(S.loc?"namaz":"ayar")}
+  else if(!uzak||(+uzak.t||0)<localT)yaz()})();
+/* ---------- açılış animasyonu ---------- */
+(()=>{const sp=$("sp");if(!sp)return;const az=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const kapat=()=>{if(sp.dataset.k)return;sp.dataset.k=1;sp.classList.add("out");setTimeout(()=>sp.remove(),460)};
+  sp.addEventListener("click",kapat);setTimeout(kapat,az?150:2850)})();
+/* ---------- tanışma ---------- */
+let tnI=0,tnLocEl=null,tnLocPar=null,tnLocNext=null;const TN_N=5;
+function tanisAc(){const L=document.querySelector(".ust .marka");["tn-logo","tn-logo2"].forEach(i=>{$(i).innerHTML=L?L.outerHTML.replace("<h1","<div").replace("</h1>","</div>"):""});
+  $("tn-dil").innerHTML=Object.keys(I18N).map(l=>`<button data-l="${l}" lang="${l}" dir="${I18N[l].dir}">${esc(I18N[l].name)}</button>`).join("");
+  $("tn-nok").innerHTML=Array.from({length:TN_N},()=>"<i></i>").join("");$("tanis").hidden=false;tnI=0;tnGoster()}
+function tnSec(){document.querySelectorAll("#tn-dil button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==S.lang));
+  document.querySelectorAll("#tn-kar button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==(S.chr||"w")));
+  document.querySelectorAll("#tn-mez button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==(S.mez||"x")))}
+function tnGoster(){document.querySelectorAll(".tn-adim").forEach(e=>e.classList.toggle("on",+e.dataset.s==tnI));
+  document.querySelectorAll("#tn-nok i").forEach((e,i)=>e.classList.toggle("on",i<=tnI));
+  if(tnI==3&&!tnLocEl){tnLocEl=$("s-yer").parentElement;tnLocPar=tnLocEl.parentElement;tnLocNext=tnLocEl.nextSibling;$("tn-yer").appendChild(tnLocEl);renderSet()}
+  $("s-yer").hidden=tnI==3&&!S.loc;$("tn-geri").style.visibility=tnI?"visible":"hidden";
+  $("tn-ileri").textContent=tnI==TN_N-1?T.obBasla:(tnI==3&&!S.loc)?T.obAtla:T.obDevam;tnSec();$("tanis").querySelector(".tn-ic").scrollTop=0}
+function tnBitir(){store.set("nz-onb",1);$("s-yer").hidden=false;if(tnLocEl){tnLocPar.insertBefore(tnLocEl,tnLocNext);tnLocEl=null}$("tanis").hidden=true;sekme("namaz")}
+$("tn-dil").onclick=e=>{const b=e.target.closest("[data-l]");if(!b)return;S.lang=b.dataset.l;save();applyLang();tnGoster()};
+$("tn-kar").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;S.chr=b.dataset.v;save();tnSec()};
+$("tn-mez").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;if(b.dataset.v=="x")delete S.mez;else S.mez=b.dataset.v;save();tnSec()};
+$("tn-ileri").onclick=()=>{if(tnI<TN_N-1){tnI++;tnGoster()}else tnBitir()};
+$("tn-geri").onclick=()=>{if(tnI>0){tnI--;tnGoster()}};
+$("tn-ilk").onclick=()=>{tnBitir();sekme("ogren");rehberAc("ilk")};
+const _setLoc=setLoc;setLoc=function(c){_setLoc(c);if(!$("tanis").hidden)tnGoster()};
+if(!S.loc&&!store.get("nz-onb",0)){sekme("namaz");tanisAc()}else{if(S.loc)store.set("nz-onb",1);sekme(S.loc?store.get("nz-tab","namaz"):"ayar")}
+/* ---------- dua bazında hız ---------- */
+(()=>{const ADL=()=>(MEZ()=="s"?EZS:EZ);
+ const seg=(k,v)=>`<div class="seg3" data-k="${k}">${[2,1,0].map(l=>`<button type="button" data-l="${l}" aria-pressed="${v==l}">${esc(T["b"+l])}</button>`).join("")}</div>`;
+ const kaydet=()=>{store.set("nz-bil",BIL);store.set("nz-hz3",HZ3)};
+ const ayarla=(k,l)=>{if(l==2)delete BIL[k];else BIL[k]=l;kaydet();ozet()};
+ const ozet=()=>{const n=Object.keys(BIL).length;$("hz-ozel-s").textContent=n?"· "+n:""};
+ const hzRow=(id,vals,key)=>{$(id).innerHTML=vals.map(v=>`<button type="button" data-v="${v}" aria-pressed="${Math.abs(HZ3[key]-v)<.001}">${tPct(v)}</button>`).join("");
+   $(id).querySelectorAll("button").forEach(b=>b.onclick=()=>{HZ3[key]=+b.dataset.v;kaydet();hzRow(id,vals,key)})};
+ window.bilAc=()=>{$("bil-ad").textContent=T.bOzel;$("bil-ac").textContent=T.bAc;$("bil-h2").textContent=T.b2+" — "+tName(tempo);
+   $("bil-h1").textContent=T.b1;$("bil-h0").textContent=T.b0;$("bil-kapat").textContent=T.bKapat;
+   hzRow("bil-v1",[.75,1,1.15,1.3],"o");hzRow("bil-v0",[.5,.65,.75,.85,1],"a");
+   $("bil-list").innerHTML=ADL().map(k=>`<div class="bil-r"><span>${esc(ezAd(k))}</span>${seg(k,bilOf(k))}</div>`).join("");
+   $("bil").classList.add("on")};
+ $("bil-list").onclick=e=>{const b=e.target.closest("[data-l]");if(!b)return;const w=b.parentNode;ayarla(w.dataset.k,+b.dataset.l);w.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x==b))};
+ $("bil-kapat").onclick=()=>$("bil").classList.remove("on");
+ $("bil").onclick=e=>{if(e.target.id=="bil")$("bil").classList.remove("on")};
+ $("hz-ozel").onclick=bilAc;
+ window.buDua=()=>{const it=L[i],k=it&&it.dk,w=$("bu-dua");if(!k||it.cnt){w.hidden=true;return}w.hidden=false;
+   $("bu-ad").textContent=T.bThis+": "+ezAd(k);$("bu-seg").innerHTML=seg(k,bilOf(k))};
+ $("bu-seg").onclick=e=>{const b=e.target.closest("[data-l]");if(!b)return;const it=L[i],k=it&&it.dk;if(!k)return;
+   const o=tpOf(it);ayarla(k,+b.dataset.l);const n=tpOf(it);if(typeof remain!="undefined")remain=remain*o/n;
+   b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x==b))};
+ const yaz=()=>{$("hz-ozel-t").textContent=T.bBtn;ozet()};yaz();const _al=applyLang;applyLang=function(){_al.apply(this,arguments);try{yaz()}catch(e){}};
+})();
+
+}
+</script>
+<div id="pw-up" class="pw-t" hidden><span id="pw-up-t"></span><button type="button" id="pw-up-b"></button></div>
+<div id="pw-in" class="pw-s" hidden><div class="pw-box">
+  <img src="icon-192.png" alt="" width="56" height="56">
+  <h3 id="pw-in-h"></h3><p id="pw-in-p"></p>
+  <ol id="pw-in-ios" hidden><li><span id="pw-s1"></span> <svg width="20" height="22" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15V2M5 7l5-5 5 5"/><path d="M6 11H3v11h14V11h-3"/></svg></li><li id="pw-s2"></li><li id="pw-s3"></li></ol>
+  <div class="pw-row"><button type="button" id="pw-in-ok" class="pw-p"></button><button type="button" id="pw-in-x"></button></div>
+</div><div class="pw-ok" id="pw-ok" hidden>↓</div></div>
+<style>
+.pw-t{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:90;display:flex;align-items:center;gap:12px;background:var(--pri);color:var(--onpri);border-radius:16px;padding:12px 12px 12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-weight:600;font-size:14px}
+.pw-t span{flex:1}.pw-t button{border:0;border-radius:10px;padding:9px 14px;background:var(--onpri);color:var(--pri);font:inherit;font-weight:700}
+.pw-s{position:fixed;inset:0;z-index:95;background:rgba(10,10,20,.45);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.pw-box{width:100%;max-width:440px;background:var(--card);color:var(--ink);border-radius:24px;padding:22px 20px max(18px,env(safe-area-inset-bottom));text-align:center}
+.pw-box img{border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.pw-box h3{margin:12px 0 4px;font:600 26px/1.1 "Cormorant Garamond",serif}.pw-box p{margin:0 0 12px;color:var(--mute);font-size:14.5px;line-height:1.45}
+.pw-box ol{text-align:start;margin:0 0 14px;padding:0 0 0 22px;font-size:15px;line-height:1.5}.pw-box li{margin:6px 0}.pw-box li svg{vertical-align:-4px;color:var(--ac)}
+.pw-row{display:flex;flex-direction:column;gap:8px}.pw-row button{min-height:48px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:600;font-size:15px}
+.pw-row .pw-p{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.pw-ok{position:fixed;bottom:4px;left:50%;transform:translateX(-50%);font-size:34px;color:#fff;animation:pwz 1s ease-in-out infinite}@keyframes pwz{50%{transform:translate(-50%,8px)}}
+</style>
+<script>
+(()=>{const L={
+tr:["Yeni sürüm hazır","Yenile","Qadam'ı telefonuna kur","Ana ekrandan tek dokunuşla, tam ekran ve internetsiz açılır.","Alttaki Paylaş simgesine dokun","Listeyi kaydırıp “Ana Ekrana Ekle”yi seç","Sağ üstte “Ekle”ye dokun","Kur","Şimdi değil","Anladım"],
+en:["A new version is ready","Refresh","Install Qadam on your phone","Opens from your home screen in one tap, full screen and offline.","Tap the Share icon at the bottom","Scroll and choose “Add to Home Screen”","Tap “Add” at the top right","Install","Not now","Got it"],
+de:["Neue Version bereit","Aktualisieren","Qadam aufs Handy holen","Startet mit einem Tipp vom Home-Bildschirm, im Vollbild und offline.","Tippe unten auf das Teilen-Symbol","Scrolle und wähle „Zum Home-Bildschirm“","Tippe oben rechts auf „Hinzufügen“","Installieren","Nicht jetzt","Verstanden"],
+ar:["إصدار جديد جاهز","تحديث","ثبّت Qadam على هاتفك","يفتح من الشاشة الرئيسية بلمسة واحدة، بملء الشاشة وبدون إنترنت.","اضغط على أيقونة المشاركة في الأسفل","مرّر واختر «إضافة إلى الشاشة الرئيسية»","اضغط «إضافة» في الأعلى","تثبيت","ليس الآن","حسنًا"],
+fr:["Nouvelle version prête","Actualiser","Installe Qadam sur ton téléphone","S’ouvre d’un geste depuis l’écran d’accueil, en plein écran et hors ligne.","Touche l’icône Partager en bas","Fais défiler et choisis « Sur l’écran d’accueil »","Touche « Ajouter » en haut à droite","Installer","Plus tard","Compris"],
+id:["Versi baru siap","Muat ulang","Pasang Qadam di ponselmu","Buka dari layar utama sekali ketuk, layar penuh dan offline.","Ketuk ikon Bagikan di bawah","Gulir dan pilih “Tambah ke Layar Utama”","Ketuk “Tambah” di kanan atas","Pasang","Nanti","Mengerti"],
+ms:["Versi baharu sedia","Muat semula","Pasang Qadam di telefon anda","Buka dari skrin utama dengan satu ketikan, skrin penuh dan luar talian.","Ketik ikon Kongsi di bawah","Tatal dan pilih “Tambah ke Skrin Utama”","Ketik “Tambah” di atas kanan","Pasang","Bukan sekarang","Faham"],
+ur:["نیا ورژن تیار ہے","تازہ کریں","Qadam کو اپنے فون پر انسٹال کریں","ہوم اسکرین سے ایک ٹچ میں، فل اسکرین اور آف لائن کھلتا ہے۔","نیچے شیئر آئیکن پر ٹیپ کریں","اسکرول کر کے «Add to Home Screen» چنیں","اوپر «Add» پر ٹیپ کریں","انسٹال","ابھی نہیں","ٹھیک ہے"],
+bn:["নতুন সংস্করণ প্রস্তুত","রিফ্রেশ","ফোনে Qadam ইনস্টল করুন","হোম স্ক্রিন থেকে এক ট্যাপে, পূর্ণ স্ক্রিনে ও অফলাইনে খোলে।","নিচের শেয়ার আইকনে ট্যাপ করুন","স্ক্রল করে “Add to Home Screen” বেছে নিন","উপরে ডানে “Add” ট্যাপ করুন","ইনস্টল","এখন না","বুঝেছি"],
+fa:["نسخهٔ جدید آماده است","تازه‌سازی","Qadam را روی گوشی نصب کن","با یک لمس از صفحهٔ اصلی، تمام‌صفحه و آفلاین باز می‌شود.","روی نماد اشتراک‌گذاری پایین بزن","پایین برو و «افزودن به صفحهٔ اصلی» را بزن","بالا سمت راست «افزودن» را بزن","نصب","فعلاً نه","فهمیدم"],
+ru:["Новая версия готова","Обновить","Установи Qadam на телефон","Открывается с главного экрана одним касанием, на весь экран и без интернета.","Нажми значок «Поделиться» внизу","Прокрути и выбери «На экран „Домой“»","Нажми «Добавить» вверху справа","Установить","Не сейчас","Понятно"],
+es:["Nueva versión lista","Actualizar","Instala Qadam en tu teléfono","Se abre desde la pantalla de inicio con un toque, a pantalla completa y sin conexión.","Toca el icono Compartir abajo","Desliza y elige «Añadir a pantalla de inicio»","Toca «Añadir» arriba a la derecha","Instalar","Ahora no","Entendido"],
+bs:["Nova verzija je spremna","Osvježi","Instaliraj Qadam na telefon","Otvara se jednim dodirom s početnog ekrana, preko cijelog ekrana i bez interneta.","Dodirni ikonu Dijeli dolje","Skrolaj i odaberi „Dodaj na početni ekran“","Dodirni „Dodaj“ gore desno","Instaliraj","Ne sada","Razumijem"],
+sq:["Versioni i ri është gati","Rifresko","Instalo Qadam në telefon","Hapet me një prekje nga ekrani kryesor, në ekran të plotë dhe pa internet.","Prek ikonën Ndaj poshtë","Rrëshqit dhe zgjidh “Shto në ekranin bazë”","Prek “Shto” lart djathtas","Instalo","Jo tani","Në rregull"],
+sw:["Toleo jipya liko tayari","Onyesha upya","Sakinisha Qadam kwenye simu","Hufunguka kwa mguso mmoja kutoka skrini ya nyumbani, skrini nzima na bila mtandao.","Gusa aikoni ya Shiriki chini","Sogeza na uchague “Ongeza kwenye Skrini ya Nyumbani”","Gusa “Ongeza” juu kulia","Sakinisha","Si sasa","Nimeelewa"]};
+const $=id=>document.getElementById(id);
+const lang=()=>{try{const s=JSON.parse(localStorage.getItem("nz-set")||"{}");return L[s.lang]?s.lang:"tr"}catch(e){return "tr"}};
+const t=()=>L[lang()];
+/* güncelleme */
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("sw.js").then(reg=>{
+    const goster=w=>{if(!navigator.serviceWorker.controller)return;const x=t();$("pw-up-t").textContent=x[0];$("pw-up-b").textContent=x[1];$("pw-up").hidden=false;$("pw-up-b").onclick=()=>{w.postMessage("skip")}};
+    if(reg.waiting)goster(reg.waiting);
+    reg.addEventListener("updatefound",()=>{const n=reg.installing;n&&n.addEventListener("statechange",()=>{if(n.state=="installed")goster(n)})});
+    document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible")reg.update().catch(()=>{})});
+  }).catch(()=>{});
+  let yeni=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(yeni)return;yeni=true;location.reload()});
+}
+/* kurulum yönlendirmesi */
+const sa=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform=="MacIntel"&&navigator.maxTouchPoints>1);
+let dp=null;
+const gec=()=>{try{return +localStorage.getItem("pw-gec")||0}catch(e){return 0}};
+const kapat=()=>{$("pw-in").hidden=true;try{localStorage.setItem("pw-gec",String(Date.now()))}catch(e){}};
+const ac=()=>{if(sa||Date.now()-gec()<3*864e5)return;const tn=$("tanis");if(!localStorage.getItem("nz-onb")||(tn&&!tn.hidden&&getComputedStyle(tn).display!="none")||document.getElementById("sp"))return setTimeout(ac,4000);
+  const x=t();$("pw-in-h").textContent=x[2];$("pw-in-p").textContent=x[3];$("pw-in-x").textContent=x[8];
+  if(ios){$("pw-in-ios").hidden=false;$("pw-s1").textContent=x[4];$("pw-s2").textContent=x[5];$("pw-s3").textContent=x[6];$("pw-in-ok").textContent=x[9];$("pw-in-ok").onclick=()=>{$("pw-ok").hidden=false;setTimeout(kapat,6000)}}
+  else if(dp){$("pw-in-ok").textContent=x[7];$("pw-in-ok").onclick=async()=>{dp.prompt();try{await dp.userChoice}catch(e){}dp=null;kapat()}}
+  else return;
+  $("pw-in-x").onclick=kapat;$("pw-in").hidden=false};
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;setTimeout(ac,2500)});
+addEventListener("appinstalled",kapat);
+if(ios)setTimeout(ac,3500);
+})();
+</script>
+
+</body>
+</html>
