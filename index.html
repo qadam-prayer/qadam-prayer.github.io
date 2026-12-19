@@ -13,8 +13,137 @@
 
 <meta name="theme-color" content="#f8f7f4" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#141316" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Cormorant+Garamond:wght@600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>/* yazi tipleri bu sitede barindirilir */
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src:url(fonts/figtree-latin-ext-400-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src:url(fonts/figtree-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src:url(fonts/figtree-latin-ext-600-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src:url(fonts/figtree-latin-600-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 800;
+  src:url(fonts/figtree-latin-ext-800-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 800;
+  src:url(fonts/figtree-latin-800-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src:url(fonts/cormorant-garamond-cyrillic-ext-600-normal.woff2) format('woff2');
+  unicode-range: U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src:url(fonts/cormorant-garamond-cyrillic-600-normal.woff2) format('woff2');
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src:url(fonts/cormorant-garamond-latin-ext-600-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src:url(fonts/amiri-arabic-400-normal.woff2) format('woff2');
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src:url(fonts/amiri-latin-ext-400-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src:url(fonts/amiri-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src:url(fonts/amiri-arabic-700-normal.woff2) format('woff2');
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src:url(fonts/amiri-latin-ext-700-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src:url(fonts/amiri-latin-700-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+.kunye{margin:22px 4px 40px;font-size:12.5px;line-height:1.6;color:var(--mute)}.kunye h3{font-size:13px;margin:0 0 6px;color:var(--ink)}.kunye p{margin:0 0 8px}.kunye a{color:var(--ac)}
+</style>
 <style>
 :root{color-scheme:light dark;--gold:light-dark(#a87523,#d9a441);--bg:light-dark(#f8f7f4,#141316);--ink:light-dark(#2f2d33,#f2ece2);--mute:light-dark(#776e65,#9d958b);--card:light-dark(#ffffff,#1e1c21);--line:light-dark(#e8e5df,#2f2c33);--ac:light-dark(#4a4072,#d9a441);--ac2:light-dark(#c99a4a,#f0c977);--pri:light-dark(#3d3460,#d9a441);--onpri:light-dark(#f7f4ee,#17151a);--stage:light-dark(#e8e2d7,#e8e2d7);--r:20px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -248,7 +377,7 @@ table.ay{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numer
     <p class="not" data-i="tap"></p>
   </section>
   <section id="t-ogren" hidden>
-    <button class="hero" id="ilk-ac"><div class="hero-t"><b data-i="ilkQ"></b><span data-i="ilkS"></span><em data-i="ilk"></em></div><img id="hero-img" alt="" src="poses/kiyamH.jpg"></button>
+    <button class="hero" id="ilk-ac"><div class="hero-t"><b data-i="ilkQ"></b><span data-i="ilkS"></span><em data-i="ilk"></em></div><img id="hero-img" alt="" src="poses/kiyamH.webp"></button>
     <h2 class="og-h" data-i="gTitle"></h2>
     <div class="rk" id="rk"><button data-g="abd"><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.5 5 6 8.2 6 11.5a6 6 0 0 1-12 0C6 11.2 8.5 8 12 3z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/></svg></i><span data-i="abd"></span></button><button data-g="gusul"><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h14M12 5v4"/><path d="M7 13v1M12 13v2M17 13v1M9.5 17v1M14.5 17v1M12 20v1"/></svg></i><span data-i="gusl"></span></button><button data-g="teyem"><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18"/><path d="M5 18c1-3 3-5 7-5s6 2 7 5"/><circle cx="9" cy="9" r="1"/><circle cx="14" cy="7" r="1"/><circle cx="16.5" cy="11" r="1"/></svg></i><span data-i="teyem"></span></button><button data-g="adim"><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="18" r="2"/><path d="M7.5 7.5l3 3M13.5 13.5l3 3"/></svg></i><span data-i="adimT"></span></button></div>
     <h2 class="og-h" data-i="ezb"></h2><p class="not" style="margin:0 0 10px" data-i="ezbS"></p>
@@ -300,6 +429,12 @@ table.ay{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numer
       <div><h3 data-i="fsz"></h3><div class="fsz" id="s-fs"><button data-f="0.9" style="font-size:14px">A</button><button data-f="1" style="font-size:17px">A</button><button data-f="1.15" style="font-size:21px">A</button><button data-f="1.3" style="font-size:25px">A</button><button data-f="1.5" style="font-size:29px">A</button></div></div>
       <div><label class="chk"><input id="sesli" type="checkbox"> <span data-i="ses"></span></label><small class="not" id="ses-not" style="display:block;margin-top:6px"></small><button class="gpsb" id="ses-dene" data-i="sesDene" style="margin-top:8px"></button><label class="chk" id="robot-w" style="margin-top:6px"><input id="robot" type="checkbox"> <span data-i="robotL"></span></label><small class="not" style="display:block;margin-top:6px;opacity:.75">Ali el-Huzeyfî · King Fahd Glorious Qur'an Printing Complex</small></div>
     </div>
+    <div class="kunye"><h3 data-i="kaynak"></h3>
+      <p>Qur'an: <a href="https://quranenc.com" target="_blank" rel="noopener">QuranEnc</a> via quran-json (CC BY-SA 4.0)<br>
+      Translations: <a href="https://tanzil.net/trans/" target="_blank" rel="noopener">tanzil.net/trans</a> · © translators, non-commercial use<br>
+      Recitation: Ali al-Hudhaifi · King Fahd Glorious Qur'an Printing Complex · <a href="https://everyayah.com" target="_blank" rel="noopener">everyayah.com</a><br>
+      Voice: <a href="https://elevenlabs.io" target="_blank" rel="noopener">ElevenLabs</a> · Fonts: Figtree, Cormorant Garamond, Amiri (SIL OFL)</p>
+      <p><a href="privacy.html" target="_blank" rel="noopener" data-i="gizlilik"></a><span id="hata-w" hidden> · <a id="hata-a"></a></span></p></div>
   </section>
 </main>
 
@@ -398,7 +533,7 @@ table.ay{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numer
   <div class="tn-nok" id="tn-nok"></div>
   <div class="tn-ic">
   <section class="tn-adim" data-s="0"><div class="tn-logo" id="tn-logo"></div><h2 data-i="obHos"></h2><p data-i="obHosS"></p><h3 data-i="obDil"></h3><div class="tn-dil" id="tn-dil"></div></section>
-  <section class="tn-adim" data-s="1"><h2 data-i="obKar"></h2><p data-i="obKarS"></p><div class="tn-kar" id="tn-kar"><button data-v="w"><img src="poses/kavma.jpg" alt=""><span data-i="wom"></span></button><button data-v="m"><img src="poses/m/kavma.jpg" alt=""><span data-i="man"></span></button></div></section>
+  <section class="tn-adim" data-s="1"><h2 data-i="obKar"></h2><p data-i="obKarS"></p><div class="tn-kar" id="tn-kar"><button data-v="w"><img src="poses/kavma.webp" alt=""><span data-i="wom"></span></button><button data-v="m"><img src="poses/m/kavma.webp" alt=""><span data-i="man"></span></button></div></section>
   <section class="tn-adim" data-s="2"><h2 data-i="obMez"></h2><p data-i="obMezS"></p><div class="tn-sec" id="tn-mez"><button data-v="h"><b data-i="han"></b><small data-i="obHanS"></small></button><button data-v="s"><b data-i="saf"></b><small data-i="obSafS"></small></button><button data-v="x"><b data-i="obBilm"></b></button></div></section>
   <section class="tn-adim" data-s="3"><h2 data-i="obKon"></h2><p data-i="obKonS"></p><div id="tn-yer"></div></section>
   <section class="tn-adim" data-s="4"><div class="tn-logo" id="tn-logo2"></div><h2 data-i="obHazir"></h2><p data-i="obHazirS"></p><button class="btn tn-ilk" id="tn-ilk" data-i="obIlk"></button></section>
@@ -438,7 +573,8 @@ const store={get(k,d){if(k in MEM)return MEM[k];try{const v=localStorage.getItem
   set(k,v){MEM[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(SYNCK.includes(k)){try{localStorage.setItem("nz-t",String(Date.now()))}catch(e){}MEM["nz-t"]=Date.now();syncYaz()}}};
 const ILK_ONB=(()=>{try{return !!JSON.parse(localStorage.getItem("nz-onb"))}catch(e){return false}})();
 const S=Object.assign({lang:null,loc:null,method:"auto",asr:"auto"},store.get("nz-set",{}));
-if(!S.lang){const n=(navigator.language||"tr").slice(0,2);S.lang=I18N[n]?n:"en"}
+if(!S.lang){const M={nb:"no",nn:"no",kmr:"ku"};S.lang="en";for(const t of (navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"en"])){const b=String(t).toLowerCase().split("-")[0],n=M[b]||b;if(I18N[n]){S.lang=n;break}}}
+const LANGS=()=>{const k=Object.keys(I18N),lat=x=>/^[A-Za-zÀ-ɏ]/.test(I18N[x].name);return [...k.filter(lat).sort((a,b)=>I18N[a].name.localeCompare(I18N[b].name,"en")),...k.filter(x=>!lat(x))]};
 // önceki sürümü kullanan için konumu koru
 
 const save=()=>store.set("nz-set",S);
@@ -569,7 +705,7 @@ function build0(v,only,tes){
 
 /* ---------- görseller ---------- */
 const IMG={kunut:"kunut",kadeT:"teverruk",niyet:"kavma",kavma:"kavma",kiyam:"kiyam",tekbir:"tekbir",ruku:"ruku",secde:"secde",celse:"kade",kade:"kade",selamR:"selamR",selamL:"selamL",dua:"kade"};
-function onYukle(){[...new Set(Object.keys(IMG).map(imgOf))].forEach(n=>{const i=new Image();i.src="poses/"+n+".jpg"})}
+function onYukle(){[...new Set(Object.keys(IMG).map(imgOf))].forEach(n=>{const i=new Image();i.src="poses/"+n+".webp"})}
 const MHAS=new Set(["kavma","tekbir","kiyam","kiyamS","ruku","secde","kade","teverruk","kunut","selamR","selamL"]);
 const imgOf=x=>{let f=IMG[x]||"kiyam";
   if(S.chr=="m"){if(MEZ()=="s"&&f=="kiyam")f="kiyamS";if(!MHAS.has(f))f=({teverruk:"kade",kiyamS:"kiyam",kunut:"kavma"})[f]||f;return"m/"+f}
@@ -578,7 +714,7 @@ const VIA={"secde>kiyam":["ruku"],"kade>kiyam":["ruku"],"kavma>secde":["kade"]};
 let front=0,shown="",lastN="niyet",pq=[],pt=0;
 function fade(f,ms){if(f==shown)return;shown=f;
   const a=$(front?"ia":"ib"),b=$(front?"ib":"ia");$("sahne").style.setProperty("--fd",ms+"ms");
-  a.src="poses/"+f+".jpg";a.classList.remove("gir");void a.offsetWidth;a.classList.add("on","gir");b.classList.remove("on");front^=1}
+  a.src="poses/"+f+".webp";a.classList.remove("gir");void a.offsetWidth;a.classList.add("on","gir");b.classList.remove("on");front^=1}
 function setPose(n){clearTimeout(pt);const via=VIA[lastN+">"+n]||[];lastN=n;pq=[...via,n].map(imgOf);
   const step=()=>{const f=pq.shift();fade(f,pq.length?1100:1300);if(pq.length)pt=setTimeout(step,1050)};step()}
 
@@ -618,7 +754,7 @@ const VT=(()=>{const Rd=Math.PI/180,sn=d=>Math.sin(d*Rd),cs=d=>Math.cos(d*Rd),tn
     if(M.im)r.i=mg+M.im/60;else if(isNaN(r.i)||r.i>r.s+hl[1]*night)r.i=r.s+hl[1]*night;
     const z=tzOff(loc.tz,y,m,d)-LNG/15,off=M.off||[0,0,0,0,0,0];
     return[r.f,r.r,r.z,r.a,mg,r.i].map((h,k)=>Math.round((h+z)*60+off[k]))}})();
-const times=(y,m,d)=>{let M=METHODS[curMethod()];if(M===METHODS.diyanet&&S.loc.cc=="TR")M={...M,i:17};return VT(y,m,d,S.loc,M,curAsr())};
+const times=(y,m,d)=>{let M=METHODS[curMethod()];if(M===METHODS.diyanet&&S.loc.cc=="TR")M={...M,i:17};const t=VT(y,m,d,S.loc,M,curAsr());if(t.some(isNaN)){/* kutup gündüzü/gecesi: en yakın uygun enlem (65°) */const L={...S.loc,lat:Math.sign(S.loc.lat)*Math.min(Math.abs(S.loc.lat),65)},u=VT(y,m,d,L,M,curAsr());return t.map((x,k)=>isNaN(x)?u[k]:x)}return t};
 const hm=m=>{m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
 
 /* ---------- metinleri uygula ---------- */
@@ -649,7 +785,7 @@ function renderVakit(){clearInterval(vtIv);$("vt-yok").hidden=!!S.loc;$("vt-var"
 let tab="namaz";
 function sekme(x){tab=x;document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t==x));
   ["namaz","ogren","kuran","vakit","ayar"].forEach(k=>$("t-"+k).hidden=k!=x);clearInterval(vtIv);clearInterval(rmIv);
-  if(x=="ogren"){ezberAc();$("hero-img").src="poses/"+imgOf("kiyam")+".jpg"}if(x=="kuran")renderKuran();if(x=="vakit")renderVakit();if(x=="ayar")renderSet();if(x=="namaz"){renderV();dgBanner();rmGuncel();rmIv=setInterval(rmGuncel,1000)}store.set("nz-tab",x)}
+  if(x=="ogren"){ezberAc();$("hero-img").src="poses/"+imgOf("kiyam")+".webp"}if(x=="kuran")renderKuran();if(x=="vakit")renderVakit();if(x=="ayar")renderSet();if(x=="namaz"){renderV();dgBanner();rmGuncel();rmIv=setInterval(rmGuncel,1000)}store.set("nz-tab",x)}
 document.querySelector(".tabs").onclick=e=>{const b=e.target.closest("button");if(b)sekme(b.dataset.t)};
 /* ---------- rehberler ---------- */
 function rehberAc(g){if(g=="ezber")return sekme("ogren");if(g=="adim")return adimAc();const l=(g=="abd"?ABD[S.lang]:RH[S.lang]&&RH[S.lang][g])?S.lang:"en",A=g=="abd"?ABD[l]:RH[l][g];
@@ -742,7 +878,7 @@ function adimKur(){const v=VAKIT[0],ps=vParts(v),fi=Math.max(0,ps.findIndex(p=>p
   return S2.filter(g=>g.items.length)}
 function adimAc(){AD_S=adimKur();adI=0;$("adim").classList.add("on");adimGoster()}
 function adimGoster(){const s=AD_S[adI],ar=YAZ()=="ar";
-  $("ad-img").src="poses/"+imgOf(s.pose)+".jpg";$("ad-h").textContent=(T.pz&&T.pz[s.pose])||s.pose;$("ad-rk").textContent=s.rk||"";
+  $("ad-img").src="poses/"+imgOf(s.pose)+".webp";$("ad-h").textContent=(T.pz&&T.pz[s.pose])||s.pose;$("ad-rk").textContent=s.rk||"";
   let h="";if(!s.items.length)h=`<p class="x">${esc(T.adimSes)}</p>`;
   const N=mnMap(),an=S.anl===true;let varMn=false;
   s.items.forEach(it=>{if(it.l)h+=`<b>${esc(it.l)}</b>`;const b0=it.t.replace(/\s+×33$/,""),mn=it.mn||N.get(b0);if(mn)varMn=true;
@@ -786,7 +922,7 @@ $("ay-geri").onclick=()=>{if(--ayM<1){ayM=12;ayY--}vtAy()};$("ay-ileri").onclick
 const radio=(name,opts,val)=>opts.map(([v,l,off])=>`<label class="${off?"off":""}"><input type="radio" name="${name}" value="${v}" ${String(v)==String(val)?"checked":""} ${off?"disabled":""}> ${esc(l)}${off?` <small>${esc(T.soon)}</small>`:""}</label>`).join("");
 const country=cc=>{try{return new Intl.DisplayNames([S.lang],{type:"region"}).of(cc)}catch(e){return cc}};
 function renderSet(){
-  $("s-lang").innerHTML=Object.entries(I18N).map(([k,v])=>`<option value="${k}" ${k==S.lang?"selected":""}>${esc(v.name)}</option>`).join("");
+  $("s-lang").innerHTML=LANGS().map(k=>[k,I18N[k]]).map(([k,v])=>`<option value="${k}" ${k==S.lang?"selected":""}>${esc(v.name)}</option>`).join("");
   $("s-yer").innerHTML=S.loc?`<b>${esc(S.loc.n)}</b><span>${esc(country(S.loc.cc))}</span>`:`<span>${esc(T.noLoc)}</span>`;
   $("s-met").innerHTML=`<option value="auto">${esc(T.auto)}${S.loc?" — "+esc(METHODS[autoMethod(S.loc.cc)].n):""}</option>`+Object.entries(METHODS).map(([k,m])=>`<option value="${k}" ${k==S.method?"selected":""}>${esc(m.n)}</option>`).join("");
   $("s-asr").innerHTML=radio("asr",[["auto",T.auto],[1,T.asr1],[2,T.asr2]],S.asr);
@@ -994,7 +1130,7 @@ let framed=true;try{framed=window.self!==window.top}catch(e){}if(framed||!naviga
 /* ---------- tanışma ---------- */
 let tnI=0,tnLocEl=null,tnLocPar=null,tnLocNext=null;const TN_N=5;
 function tanisAc(){const L=document.querySelector(".ust .marka");["tn-logo","tn-logo2"].forEach(i=>{$(i).innerHTML=L?L.outerHTML.replace("<h1","<div").replace("</h1>","</div>"):""});
-  $("tn-dil").innerHTML=Object.keys(I18N).map(l=>`<button data-l="${l}" lang="${l}" dir="${I18N[l].dir}">${esc(I18N[l].name)}</button>`).join("");
+  $("tn-dil").innerHTML=LANGS().map(l=>`<button data-l="${l}" lang="${l}" dir="${I18N[l].dir}">${esc(I18N[l].name)}</button>`).join("");
   $("tn-nok").innerHTML=Array.from({length:TN_N},()=>"<i></i>").join("");$("tanis").hidden=false;tnI=0;tnGoster()}
 function tnSec(){document.querySelectorAll("#tn-dil button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==S.lang));
   document.querySelectorAll("#tn-kar button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==(S.chr||"w")));
