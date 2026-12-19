@@ -152,6 +152,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #run.tes #akis{padding:18vh 0 40vh}#run.tes #akis .ln{opacity:1;cursor:pointer}#run.tes #akis .ln .t{display:none}
 #durdu.tes .hzx,#durdu.tes .hiz,#durdu.tes .hz-p,#durdu.tes #bu-dua{display:none!important}
 #sc-list .tes-p{display:block;width:100%;margin:10px 0 12px;min-height:56px;border:0;border-radius:16px;background:var(--pri);color:var(--onpri);font:inherit;font-size:17px;font-weight:700;text-align:center;cursor:pointer}
+#sp-kap{position:fixed;inset:0;z-index:120;background:#151b3d;transition:opacity .25s}#sp-kap.out{opacity:0}
 </style>
 </head>
 <body>
@@ -1036,6 +1037,11 @@ if(!S.loc&&!store.get("nz-onb",0)){sekme("namaz");tanisAc()}else{if(S.loc)store.
  const yaz=()=>{$("hz-ozel-t").textContent=T.bBtn;ozet()};yaz();const _al=applyLang;applyLang=function(){_al.apply(this,arguments);try{yaz()}catch(e){}};
 })();
 
+/* arka plana geçerken ekranı açılış rengiyle ört: iOS anlık görüntüsü ana sayfayı göstermesin */
+(()=>{let k=null;const ort=()=>{if(k)return;k=document.createElement("div");k.id="sp-kap";document.body.appendChild(k)};
+ const ac=()=>{if(!k)return;const x=k;k=null;x.classList.add("out");setTimeout(()=>x.remove(),260)};
+ document.addEventListener("visibilitychange",()=>{document.visibilityState=="hidden"?ort():setTimeout(ac,60)});
+ addEventListener("pagehide",ort);addEventListener("pageshow",()=>setTimeout(ac,60))})();
 }
 </script>
 <div id="pw-up" class="pw-t" hidden><span id="pw-up-t"></span><button type="button" id="pw-up-b"></button></div>
