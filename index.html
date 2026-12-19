@@ -716,7 +716,7 @@ function onYukle(){[...new Set(Object.keys(IMG).map(imgOf))].forEach(n=>{const i
 const MHAS=new Set(["kavma","tekbir","kiyam","kiyamS","ruku","secde","kade","teverruk","kunut","selamR","selamL"]);
 const imgOf=x=>{let f=IMG[x]||"kiyam";
   if(S.chr=="m"){if(MEZ()=="s"&&f=="kiyam")f="kiyamS";if(!MHAS.has(f))f=({teverruk:"kade",kiyamS:"kiyam",kunut:"kavma"})[f]||f;return"m/"+f}
-  if(MEZ()=="h"){if(f=="kade")return"teverruk";if(f=="kiyam")return"kiyamH"}return f};
+  if(MEZ()=="h"){if(f=="kade"&&x!="celse")return"teverruk";if(f=="kiyam")return"kiyamH"}return f};
 const VIA={"secde>kiyam":["ruku"],"kade>kiyam":["ruku"],"kavma>secde":["kade"]};
 let front=0,shown="",lastN="niyet",pq=[],pt=0;
 function fade(f,ms){if(f==shown)return;shown=f;
