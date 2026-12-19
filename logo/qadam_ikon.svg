@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151b3d"/><stop offset=".6" stop-color="#4a3d66"/><stop offset=".69" stop-color="#b9808a"/></linearGradient>
+<linearGradient id="sun" gradientUnits="userSpaceOnUse" x1="0" y1="302" x2="0" y2="720"><stop offset="0" stop-color="#fff0c4"/><stop offset="1" stop-color="#f2b465"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232a52"/><stop offset="1" stop-color="#121733"/></linearGradient>
+<radialGradient id="glow" cx="0.5" cy="0.48828125" r=".42"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".42"/><stop offset=".55" stop-color="#ffcf8f" stop-opacity=".12"/><stop offset="1" stop-color="#ffcf8f" stop-opacity="0"/></radialGradient>
+<clipPath id="c"><rect width="1024" height="1024" rx="230"/></clipPath><clipPath id="above"><rect width="1024" height="700"/></clipPath></defs><g clip-path="url(#c)"><rect width="1024" height="1024" fill="url(#sky)"/><rect width="1024" height="1024" fill="url(#glow)"/>
+<circle cx="512" cy="500" r="165" fill="#fff2d6" opacity=".10"/>
+<circle cx="512" cy="500" r="165" fill="none" stroke="url(#sun)" stroke-width="66"/>
+<rect x="0" y="700" width="1024" height="324" fill="url(#sea)"/>
+<path d="M604 600 C652 650 702 688 784 706 C726 728 662 714 578 642 Z" fill="url(#sun)"/>
+<path d="M0 700 H1024" stroke="#f6d6a0" stroke-opacity=".35" stroke-width="3"/>
+<path d="M392 762 H632" stroke="#f6d6a0" stroke-opacity="0.5" stroke-width="11" stroke-linecap="round"/><path d="M428 804 H596" stroke="#f6d6a0" stroke-opacity="0.34" stroke-width="11" stroke-linecap="round"/><path d="M462 842 H562" stroke="#f6d6a0" stroke-opacity="0.22" stroke-width="11" stroke-linecap="round"/><path d="M488 876 H536" stroke="#f6d6a0" stroke-opacity="0.14" stroke-width="11" stroke-linecap="round"/></g></svg>

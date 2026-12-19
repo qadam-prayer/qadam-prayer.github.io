@@ -1,0 +1,25 @@
+<style>
+
+#sp{position:fixed;inset:0;z-index:100;background:#121733;cursor:pointer;animation:spIn .35s ease-out both}#sp svg{position:absolute;inset:0;width:100%;height:100%}
+#sp .qg{animation:rise 1.45s cubic-bezier(.22,.8,.25,1) .25s both}
+#sp .tl{transform-origin:592px 620px;animation:tail .5s ease-out 1.35s both}
+#sp .gl{animation:fade 1.4s ease-out .5s both}#sp .rf{animation:rf .6s ease-out both;transform-origin:512px 0}
+#sp .tx{position:absolute;left:0;right:0;top:calc(50% + min(40vw,250px));text-align:center;color:#f4ecdd}
+#sp .tx b{display:block;font:600 46px/1 "Cormorant Garamond",serif;letter-spacing:.5px;animation:up .8s ease-out 1.6s both}
+#sp .tx span{display:block;margin-top:12px;font-size:16px;color:#cfc3d6;animation:up .7s ease-out 1.95s both}
+@keyframes spIn{from{opacity:0}}@keyframes rise{from{transform:translateY(270px)}}@keyframes tail{from{opacity:0;transform:scale(.4)}}
+@keyframes fade{from{opacity:0}}@keyframes rf{from{opacity:0;transform:scaleX(.2)}}@keyframes up{from{opacity:0;transform:translateY(10px)}}
+#sp.out{animation:spOut .45s ease-in forwards!important}@keyframes spOut{to{opacity:0}}
+
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}</style>
+<div id="sp"><svg viewBox="162 360 700 700" preserveAspectRatio="xMidYMid meet" overflow="visible"><defs>
+<linearGradient id="sp-sky" gradientUnits="userSpaceOnUse" x1="0" y1="150" x2="0" y2="700"><stop offset="0" stop-color="#151b3d"/><stop offset=".55" stop-color="#36305e"/><stop offset=".85" stop-color="#5e4773"/><stop offset="1" stop-color="#b98089"/></linearGradient>
+<linearGradient id="sp-sun" gradientUnits="userSpaceOnUse" x1="0" y1="302" x2="0" y2="720"><stop offset="0" stop-color="#fff0c4"/><stop offset="1" stop-color="#f2b465"/></linearGradient>
+<linearGradient id="sp-sea" gradientUnits="userSpaceOnUse" x1="0" y1="700" x2="0" y2="1300"><stop offset="0" stop-color="#232a52"/><stop offset="1" stop-color="#121733"/></linearGradient>
+<radialGradient id="sp-glow" gradientUnits="userSpaceOnUse" cx="512" cy="500" r="430"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".42"/><stop offset=".55" stop-color="#ffcf8f" stop-opacity=".12"/><stop offset="1" stop-color="#ffcf8f" stop-opacity="0"/></radialGradient>
+<clipPath id="sp-ab"><rect x="-2000" y="-2000" width="5024" height="2700"/></clipPath></defs>
+<rect x="-2000" y="-2000" width="5024" height="5024" fill="url(#sp-sky)"/><rect class="gl" x="-2000" y="-2000" width="5024" height="5024" fill="url(#sp-glow)"/>
+<g clip-path="url(#sp-ab)"><g class="qg"><circle cx="512" cy="500" r="165" fill="#fff2d6" opacity=".10"/><circle cx="512" cy="500" r="165" fill="none" stroke="url(#sp-sun)" stroke-width="66"/></g></g>
+<rect x="-2000" y="700" width="5024" height="3000" fill="url(#sp-sea)"/><path d="M-2000 700 H3024" stroke="#f6d6a0" stroke-opacity=".35" stroke-width="3"/>
+<path class="tl" d="M604 600 C652 650 702 688 784 706 C726 728 662 714 578 642 Z" fill="url(#sp-sun)"/><path class="rf" style="animation-delay:1.25s" d="M392 762 H632" stroke="#f6d6a0" stroke-opacity="0.5" stroke-width="11" stroke-linecap="round"/><path class="rf" style="animation-delay:1.37s" d="M428 804 H596" stroke="#f6d6a0" stroke-opacity="0.34" stroke-width="11" stroke-linecap="round"/><path class="rf" style="animation-delay:1.49s" d="M462 842 H562" stroke="#f6d6a0" stroke-opacity="0.22" stroke-width="11" stroke-linecap="round"/><path class="rf" style="animation-delay:1.6099999999999999s" d="M488 876 H536" stroke="#f6d6a0" stroke-opacity="0.14" stroke-width="11" stroke-linecap="round"/></svg>
+<div class="tx" style="top:calc(50% + min(50vw,350px))"><b>Qadam</b></div></div>

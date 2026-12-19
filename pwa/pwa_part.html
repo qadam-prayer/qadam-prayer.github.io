@@ -1,0 +1,66 @@
+<div id="pw-up" class="pw-t" hidden><span id="pw-up-t"></span><button type="button" id="pw-up-b"></button></div>
+<div id="pw-in" class="pw-s" hidden><div class="pw-box">
+  <img src="icon-192.png" alt="" width="56" height="56">
+  <h3 id="pw-in-h"></h3><p id="pw-in-p"></p>
+  <ol id="pw-in-ios" hidden><li><span id="pw-s1"></span> <svg width="20" height="22" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15V2M5 7l5-5 5 5"/><path d="M6 11H3v11h14V11h-3"/></svg></li><li id="pw-s2"></li><li id="pw-s3"></li></ol>
+  <div class="pw-row"><button type="button" id="pw-in-ok" class="pw-p"></button><button type="button" id="pw-in-x"></button></div>
+</div></div>
+<style>
+.pw-t{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:90;display:flex;align-items:center;gap:12px;background:var(--pri);color:var(--onpri);border-radius:16px;padding:12px 12px 12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-weight:600;font-size:14px}
+.pw-t span{flex:1}.pw-t button{border:0;border-radius:10px;padding:9px 14px;background:var(--onpri);color:var(--pri);font:inherit;font-weight:700}
+.pw-s{position:fixed;inset:0;z-index:95;background:rgba(10,10,20,.45);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.pw-box{width:100%;max-width:440px;background:var(--card);color:var(--ink);border-radius:24px;padding:22px 20px max(18px,env(safe-area-inset-bottom));text-align:center}
+.pw-box img{border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.pw-box h3{margin:12px 0 4px;font:600 26px/1.1 "Cormorant Garamond",serif}.pw-box p{margin:0 0 12px;color:var(--mute);font-size:14.5px;line-height:1.45}
+.pw-box ol{text-align:start;margin:0 0 14px;padding:0 0 0 22px;font-size:15px;line-height:1.5}.pw-box li{margin:6px 0}.pw-box li svg{vertical-align:-4px;color:var(--ac)}
+.pw-row{display:flex;flex-direction:column;gap:8px}.pw-row button{min-height:48px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:600;font-size:15px}
+.pw-row .pw-p{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.pw-ok{position:fixed;bottom:4px;left:50%;transform:translateX(-50%);font-size:34px;color:#fff;animation:pwz 1s ease-in-out infinite}@keyframes pwz{50%{transform:translate(-50%,8px)}}
+</style>
+<script>
+(()=>{const L={
+tr:["Yeni sürüm hazır","Yenile","Qadam'ı telefonuna kur","Ana ekrandan tek dokunuşla, tam ekran ve internetsiz açılır.","Paylaş simgesine dokun (adres çubuğunun yanında ya da ••• menüsünde)","Listeyi kaydırıp “Ana Ekrana Ekle”yi seç","Sağ üstte “Ekle”ye dokun","Kur","Şimdi değil","Anladım","Adres çubuğunun sağındaki Paylaş simgesine dokun"],
+en:["A new version is ready","Refresh","Install Qadam on your phone","Opens from your home screen in one tap, full screen and offline.","Tap the Share icon (next to the address bar or in the ••• menu)","Scroll and choose “Add to Home Screen”","Tap “Add” at the top right","Install","Not now","Got it","Tap the Share icon at the right of the address bar"],
+de:["Neue Version bereit","Aktualisieren","Qadam aufs Handy holen","Startet mit einem Tipp vom Home-Bildschirm, im Vollbild und offline.","Tippe auf das Teilen-Symbol (neben der Adressleiste oder im •••-Menü)","Scrolle und wähle „Zum Home-Bildschirm“","Tippe oben rechts auf „Hinzufügen“","Installieren","Nicht jetzt","Verstanden","Tippe rechts in der Adressleiste auf das Teilen-Symbol"],
+ar:["إصدار جديد جاهز","تحديث","ثبّت Qadam على هاتفك","يفتح من الشاشة الرئيسية بلمسة واحدة، بملء الشاشة وبدون إنترنت.","اضغط على أيقونة المشاركة (بجانب شريط العنوان أو في قائمة •••)","مرّر واختر «إضافة إلى الشاشة الرئيسية»","اضغط «إضافة» في الأعلى","تثبيت","ليس الآن","حسنًا","اضغط على أيقونة المشاركة يمين شريط العنوان"],
+fr:["Nouvelle version prête","Actualiser","Installe Qadam sur ton téléphone","S’ouvre d’un geste depuis l’écran d’accueil, en plein écran et hors ligne.","Touche l’icône Partager (près de la barre d’adresse ou dans le menu •••)","Fais défiler et choisis « Sur l’écran d’accueil »","Touche « Ajouter » en haut à droite","Installer","Plus tard","Compris","Touche l’icône Partager à droite de la barre d’adresse"],
+id:["Versi baru siap","Muat ulang","Pasang Qadam di ponselmu","Buka dari layar utama sekali ketuk, layar penuh dan offline.","Ketuk ikon Bagikan (di samping bilah alamat atau di menu •••)","Gulir dan pilih “Tambah ke Layar Utama”","Ketuk “Tambah” di kanan atas","Pasang","Nanti","Mengerti","Ketuk ikon Bagikan di kanan bilah alamat"],
+ms:["Versi baharu sedia","Muat semula","Pasang Qadam di telefon anda","Buka dari skrin utama dengan satu ketikan, skrin penuh dan luar talian.","Ketik ikon Kongsi (di sebelah bar alamat atau dalam menu •••)","Tatal dan pilih “Tambah ke Skrin Utama”","Ketik “Tambah” di atas kanan","Pasang","Bukan sekarang","Faham","Ketik ikon Kongsi di kanan bar alamat"],
+ur:["نیا ورژن تیار ہے","تازہ کریں","Qadam کو اپنے فون پر انسٹال کریں","ہوم اسکرین سے ایک ٹچ میں، فل اسکرین اور آف لائن کھلتا ہے۔","شیئر آئیکن پر ٹیپ کریں (ایڈریس بار کے ساتھ یا ••• مینو میں)","اسکرول کر کے «Add to Home Screen» چنیں","اوپر «Add» پر ٹیپ کریں","انسٹال","ابھی نہیں","ٹھیک ہے","ایڈریس بار کے دائیں جانب شیئر آئیکن پر ٹیپ کریں"],
+bn:["নতুন সংস্করণ প্রস্তুত","রিফ্রেশ","ফোনে Qadam ইনস্টল করুন","হোম স্ক্রিন থেকে এক ট্যাপে, পূর্ণ স্ক্রিনে ও অফলাইনে খোলে।","শেয়ার আইকনে ট্যাপ করুন (ঠিকানা বারের পাশে বা ••• মেনুতে)","স্ক্রল করে “Add to Home Screen” বেছে নিন","উপরে ডানে “Add” ট্যাপ করুন","ইনস্টল","এখন না","বুঝেছি","ঠিকানা বারের ডানে শেয়ার আইকনে ট্যাপ করুন"],
+fa:["نسخهٔ جدید آماده است","تازه‌سازی","Qadam را روی گوشی نصب کن","با یک لمس از صفحهٔ اصلی، تمام‌صفحه و آفلاین باز می‌شود.","روی نماد اشتراک‌گذاری بزن (کنار نوار نشانی یا در منوی •••)","پایین برو و «افزودن به صفحهٔ اصلی» را بزن","بالا سمت راست «افزودن» را بزن","نصب","فعلاً نه","فهمیدم","روی نماد اشتراک‌گذاری سمت راست نوار نشانی بزن"],
+ru:["Новая версия готова","Обновить","Установи Qadam на телефон","Открывается с главного экрана одним касанием, на весь экран и без интернета.","Нажми значок «Поделиться» (рядом с адресной строкой или в меню •••)","Прокрути и выбери «На экран „Домой“»","Нажми «Добавить» вверху справа","Установить","Не сейчас","Понятно","Нажми значок «Поделиться» справа в адресной строке"],
+es:["Nueva versión lista","Actualizar","Instala Qadam en tu teléfono","Se abre desde la pantalla de inicio con un toque, a pantalla completa y sin conexión.","Toca el icono Compartir (junto a la barra de direcciones o en el menú •••)","Desliza y elige «Añadir a pantalla de inicio»","Toca «Añadir» arriba a la derecha","Instalar","Ahora no","Entendido","Toca el icono Compartir a la derecha de la barra de direcciones"],
+bs:["Nova verzija je spremna","Osvježi","Instaliraj Qadam na telefon","Otvara se jednim dodirom s početnog ekrana, preko cijelog ekrana i bez interneta.","Dodirni ikonu Dijeli (pored adresne trake ili u ••• meniju)","Skrolaj i odaberi „Dodaj na početni ekran“","Dodirni „Dodaj“ gore desno","Instaliraj","Ne sada","Razumijem","Dodirni ikonu Dijeli desno u adresnoj traci"],
+sq:["Versioni i ri është gati","Rifresko","Instalo Qadam në telefon","Hapet me një prekje nga ekrani kryesor, në ekran të plotë dhe pa internet.","Prek ikonën Ndaj (pranë shiritit të adresës ose te menyja •••)","Rrëshqit dhe zgjidh “Shto në ekranin bazë”","Prek “Shto” lart djathtas","Instalo","Jo tani","Në rregull","Prek ikonën Ndaj në të djathtë të shiritit të adresës"],
+sw:["Toleo jipya liko tayari","Onyesha upya","Sakinisha Qadam kwenye simu","Hufunguka kwa mguso mmoja kutoka skrini ya nyumbani, skrini nzima na bila mtandao.","Gusa aikoni ya Shiriki (kando ya upau wa anwani au kwenye menyu ya •••)","Sogeza na uchague “Ongeza kwenye Skrini ya Nyumbani”","Gusa “Ongeza” juu kulia","Sakinisha","Si sasa","Nimeelewa","Gusa aikoni ya Shiriki upande wa kulia wa upau wa anwani"]};
+const $=id=>document.getElementById(id);
+const lang=()=>{try{const s=JSON.parse(localStorage.getItem("nz-set")||"{}");return L[s.lang]?s.lang:"tr"}catch(e){return "tr"}};
+const t=()=>L[lang()];
+/* güncelleme */
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("sw.js").then(reg=>{
+    const goster=w=>{if(!navigator.serviceWorker.controller)return;const x=t();$("pw-up-t").textContent=x[0];$("pw-up-b").textContent=x[1];$("pw-up").hidden=false;$("pw-up-b").onclick=()=>{w.postMessage("skip")}};
+    if(reg.waiting)goster(reg.waiting);
+    reg.addEventListener("updatefound",()=>{const n=reg.installing;n&&n.addEventListener("statechange",()=>{if(n.state=="installed")goster(n)})});
+    document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible")reg.update().catch(()=>{})});
+  }).catch(()=>{});
+  let yeni=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(yeni)return;yeni=true;location.reload()});
+}
+/* kurulum yönlendirmesi */
+const sa=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform=="MacIntel"&&navigator.maxTouchPoints>1);
+let dp=null;
+const gec=()=>{try{return +localStorage.getItem("pw-gec")||0}catch(e){return 0}};
+const kapat=()=>{$("pw-in").hidden=true;try{localStorage.setItem("pw-gec",String(Date.now()))}catch(e){}};
+const ac=()=>{if(sa||Date.now()-gec()<3*864e5)return;const tn=$("tanis");if(!localStorage.getItem("nz-onb")||(tn&&!tn.hidden&&getComputedStyle(tn).display!="none")||document.getElementById("sp"))return setTimeout(ac,4000);
+  const x=t();$("pw-in-h").textContent=x[2];$("pw-in-p").textContent=x[3];$("pw-in-x").textContent=x[8];
+  if(ios){$("pw-in-ios").hidden=false;$("pw-s1").textContent=x[4];$("pw-s2").textContent=x[5];$("pw-s3").textContent=x[6];$("pw-in-ok").textContent=x[9];$("pw-in-ok").onclick=kapat;if(/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent))$("pw-s1").textContent=x[10]}
+  else if(dp){$("pw-in-ok").textContent=x[7];$("pw-in-ok").onclick=async()=>{dp.prompt();try{await dp.userChoice}catch(e){}dp=null;kapat()}}
+  else return;
+  $("pw-in-x").onclick=kapat;$("pw-in").hidden=false};
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;setTimeout(ac,2500)});
+addEventListener("appinstalled",kapat);
+if(ios)setTimeout(ac,3500);
+})();
+</script>
