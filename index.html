@@ -1171,7 +1171,7 @@ if(!S.loc&&!store.get("nz-onb",0)){sekme("namaz");tanisAc()}else{if(S.loc)store.
  $("bu-seg").onclick=e=>{const b=e.target.closest("[data-l]");if(!b)return;const it=L[i],k=it&&it.dk;if(!k)return;
    const o=tpOf(it);ayarla(k,+b.dataset.l);const n=tpOf(it);if(typeof remain!="undefined")remain=remain*o/n;
    b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x==b))};
- const yaz=()=>{$("hz-ozel-t").textContent=T.bBtn;ozet()};yaz();const _al=applyLang;applyLang=function(){_al.apply(this,arguments);try{yaz()}catch(e){}};
+ const yaz=()=>{$("hz-ozel-t").textContent=T.bBtn;ozet()};const hataYaz=()=>{const e=$("hata-a");if(!e)return;e.textContent=T.hata;const sw=navigator.serviceWorker&&navigator.serviceWorker.controller?"pwa":"web";e.href="mailto:qadam.prayer@gmail.com?subject="+encodeURIComponent("Qadam: "+T.hata)+"&body="+encodeURIComponent("\n\n---\n"+[S.lang,MEZ(),S.loc?S.loc.cc:"-",sw,navigator.userAgent].join(" | "));$("hata-w").hidden=false};hataYaz();yaz();const _al=applyLang;applyLang=function(){_al.apply(this,arguments);try{yaz();hataYaz()}catch(e){}};
 })();
 
 /* arka plana geçerken ekranı açılış rengiyle ört: iOS anlık görüntüsü ana sayfayı göstermesin */
