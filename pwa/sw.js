@@ -14,3 +14,7 @@ self.addEventListener("fetch",e=>{
   if(/fonts\.(googleapis|gstatic)\.com/.test(u.host)){
     e.respondWith(caches.open(RUN).then(c=>c.match(r).then(m=>{const f=fetch(r).then(res=>{c.put(r,res.clone());return res}).catch(()=>m);return m||f})))}
 });
+/* vakit bildirimleri */
+self.addEventListener("push",e=>{let d={};try{d=e.data.json()}catch(x){d={title:"Qadam",body:e.data?e.data.text():""}}
+  e.waitUntil(self.registration.showNotification(d.title||"Qadam",{body:d.body||"",icon:"icon-192.png",badge:"icon-96.png",tag:"vakit",renotify:true}))});
+self.addEventListener("notificationclick",e=>{e.notification.close();e.waitUntil(clients.matchAll({type:"window",includeUncontrolled:true}).then(cs=>{for(const c of cs)if("focus" in c)return c.focus();return clients.openWindow("./")}))});
