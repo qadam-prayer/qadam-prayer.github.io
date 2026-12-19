@@ -421,7 +421,7 @@ let lastPose="niyet",i=0,timer=0,remain=0,startT=0,paused=false,V=null,lock=null
 const HAR=/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,plen=s=>/[\u0600-\u06FF]/.test(s)?s.replace(HAR,"").length*1.45:s.length;
 let BIL=store.get("nz-bil",{}),HZ3=store.get("nz-hz3",{o:1.15,a:.85}),TP=tempo;
 const bilOf=k=>k&&BIL[k]!=null?BIL[k]:2;
-const tpOf=it=>{const l=bilOf(it&&it.dk);return l==2?tempo:Math.min(tempo,l==1?HZ3.o:HZ3.a)};
+const tpOf=it=>{const l=bilOf(it&&it.dk);return l==2?tempo:(l==1?HZ3.o:HZ3.a)};
 const dur=it=>{const tp=tpOf(it);if(it.fix)return 1000*Math.max(it.s/tp,it.s*.85);if(it.t3)return 1000/tp*1.45;return 1000/tp*(it.s?it.s:it.k=="say"?(0.75+plen(it.t)*0.085+(S.anl===true&&it.mn?it.mn.length*.02:0)):it.k=="info"?(3.4+it.t.length*0.03):1.3)};
 function nextIdx(j,d){do j+=d;while(j>=0&&j<L.length&&L[j].k=="sec");return j}
 function blockStart(j){for(;;){const p=nextIdx(j,-1);if(p<0||L[p].pose!=L[j].pose)return j;j=p}}
@@ -597,11 +597,13 @@ if(!S.loc&&!store.get("nz-onb",0)){sekme("namaz");tanisAc()}else{if(S.loc)store.
  const kaydet=()=>{store.set("nz-bil",BIL);store.set("nz-hz3",HZ3)};
  const ayarla=(k,l)=>{if(l==2)delete BIL[k];else BIL[k]=l;kaydet();ozet()};
  const ozet=()=>{const n=Object.keys(BIL).length;$("hz-ozel-s").textContent=n?"· "+n:""};
- const hzRow=(id,vals,key)=>{$(id).innerHTML=vals.map(v=>`<button type="button" data-v="${v}" aria-pressed="${Math.abs(HZ3[key]-v)<.001}">${tPct(v)}</button>`).join("");
-   $(id).querySelectorAll("button").forEach(b=>b.onclick=()=>{HZ3[key]=+b.dataset.v;kaydet();hzRow(id,vals,key)})};
+ const hzRow=(id,vals,key)=>{const v0=HZ3[key];$(id).innerHTML=`<div class="bil-sl"><button type="button" data-d="-0.05" aria-label="-">−</button><input type="range" min="0.5" max="2" step="0.05" value="${v0}"><button type="button" data-d="0.05" aria-label="+">+</button><b>${tPct(v0)}</b></div>`+vals.map(v=>`<button type="button" data-v="${v}" aria-pressed="${Math.abs(v0-v)<.001}">${tPct(v)}</button>`).join("");
+   const set=v=>{HZ3[key]=Math.round(Math.min(2,Math.max(.5,v))*100)/100;kaydet();hzRow(id,vals,key)};
+   $(id).querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>set(+b.dataset.v));$(id).querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>set(HZ3[key]+ +b.dataset.d));
+   const rg=$(id).querySelector("input");rg.oninput=()=>{$(id).querySelector(".bil-sl b").textContent=tPct(+rg.value)};rg.onchange=()=>set(+rg.value)};
  window.bilAc=()=>{$("bil-ad").textContent=T.bOzel;$("bil-ac").textContent=T.bAc;$("bil-h2").textContent=T.b2+" — "+tName(tempo);
    $("bil-h1").textContent=T.b1;$("bil-h0").textContent=T.b0;$("bil-kapat").textContent=T.bKapat;
-   hzRow("bil-v1",[.75,1,1.15,1.3],"o");hzRow("bil-v0",[.5,.65,.75,.85,1],"a");
+   hzRow("bil-v1",[.75,1,1.25,1.55,2],"o");hzRow("bil-v0",[.5,.75,1,1.25,1.55],"a");
    $("bil-list").innerHTML=ADL().map(k=>`<div class="bil-r"><span>${esc(ezAd(k))}</span>${seg(k,bilOf(k))}</div>`).join("");
    $("bil").classList.add("on")};
  $("bil-list").onclick=e=>{const b=e.target.closest("[data-l]");if(!b)return;const w=b.parentNode;ayarla(w.dataset.k,+b.dataset.l);w.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x==b))};
