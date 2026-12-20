@@ -419,9 +419,9 @@ table.ay{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numer
         <div class="sonraki"><span id="vt-sad"></span><b id="vt-say">--:--:--</b><small id="vt-saat"></small></div>
         <ol class="gunluk" id="vt-gun"></ol>
       </div>
-      <div class="dg"><div class="dg-ust"><h3 data-i="dgT"></h3><span id="dg-hicri"></span></div><ul id="dg-list"></ul><p class="not" data-i="dgNot"></p></div>
       <div class="kible"><svg viewBox="0 0 120 120"><g id="kb-kadran"><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="2"/><text x="60" y="17" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" opacity=".55">N</text><g id="kb-ok"><path d="M60 22l9 40H51z" fill="var(--ac)"/><path d="M60 98l-6-36h12z" fill="currentColor" opacity=".2"/><rect x="54" y="14" width="12" height="12" rx="2" fill="#1d1d1f"/><rect x="54" y="17" width="12" height="2" fill="#c9a44c"/></g></g><circle cx="60" cy="60" r="4" fill="currentColor" opacity=".6"/></svg>
         <div><h3 data-i="qibla"></h3><p id="kb-der"></p><p id="kb-ipucu"></p><button class="gpsb" id="kb-canli" data-i="qlive" hidden></button></div></div>
+      <div class="dg"><div class="dg-ust"><h3 data-i="dgT"></h3><span id="dg-hicri"></span></div><ul id="dg-list"></ul><p class="not" data-i="dgNot"></p></div>
       <div class="ayhead"><button class="ok" id="ay-geri" aria-label="‹">‹</button><b id="ay-ad"></b><button class="ok" id="ay-ileri" aria-label="›">›</button></div>
       <div class="scroll"><table class="ay"><thead><tr id="ay-th"></tr></thead><tbody id="ay-tb"></tbody></table></div>
       <p class="not" id="vt-not"></p>
@@ -934,8 +934,8 @@ $("ez-geri").onclick=()=>{sesDur();ezberAc()};$("ez-x").onclick=()=>{sesDur();$(
 const kibleAci=(lat,lng)=>{const r=Math.PI/180,f1=lat*r,f2=21.4225*r,dl=(39.8262-lng)*r;return(Math.atan2(Math.sin(dl),Math.cos(f1)*Math.tan(f2)-Math.sin(f1)*Math.cos(dl))/r+360)%360};
 let kbA=0,kbCanli=false;
 function renderKible(){kbA=kibleAci(S.loc.lat,S.loc.lng);$("kb-ok").setAttribute("transform",`rotate(${kbA.toFixed(1)} 60 60)`);
-  $("kb-der").textContent=fmt(T.qdeg,{d:Math.round(kbA)});$("kb-ipucu").textContent=kbCanli?T.qhint:T.qfix;
-  let fr=true;try{fr=window.self!==window.top}catch(e){}$("kb-canli").hidden=fr||!("DeviceOrientationEvent" in window)||kbCanli}
+  $("kb-der").textContent=fmt(T.qdeg,{d:Math.round(kbA)});let fr=true;try{fr=window.self!==window.top}catch(e){}const yok=fr||!("DeviceOrientationEvent" in window);$("kb-canli").hidden=yok||kbCanli;
+  $("kb-ipucu").textContent=kbCanli?T.qhint:(yok?T.qfix:"")}
 function yon(e){let h=e.webkitCompassHeading;if(h==null&&e.absolute&&e.alpha!=null)h=360-e.alpha;if(h==null)return;
   if(!kbCanli){kbCanli=true;renderKible()}$("kb-kadran").style.transform=`rotate(${-h}deg)`}
 $("kb-canli").onclick=async()=>{try{if(typeof DeviceOrientationEvent.requestPermission=="function"&&await DeviceOrientationEvent.requestPermission()!="granted")return}catch(e){return}
