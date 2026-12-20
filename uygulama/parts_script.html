@@ -528,19 +528,23 @@ $("cik").onclick=exit;
 
 /* ---------- Kur'an dinle ---------- */
 const MEAL={tr:"Diyanet İşleri Başkanlığı",en:"Saheeh International",de:"Frank Bubenheim & Nadeem Elyas",fr:"Muhammad Hamidullah",id:"Kementerian Agama RI",ms:"Abdullah Muhammad Basmeih",ur:"Fateh Muhammad Jalandhry",bn:"Muhiuddin Khan",fa:"Naser Makarem Shirazi",ru:"Elmir Kuliev",es:"Muhammad Isa García",bs:"Besim Korkut",sq:"Sherif Ahmeti",sw:"Ali Muhsin Al-Barwani",ar:"التفسير الميسر"};Object.assign(MEAL,window.MEALX||{});
+const TFS={tr:"1.1.0",ar:"1.0.0",fr:"1.0.0",es:"1.0.0",it:"1.0.0",bs:"1.0.0",id:"1.0.0",fa:"1.0.0",bn:"1.0.0",az:"1.0.0",uz:"1.0.0",ru:"",ps:"1.0.0",hi:"1.0.0",ta:"1.0.0"},TFC={};let tfVar=null;
 let KQ=null,KT={},kS=-1,kA=0,kOn=false,kTok=0;const KA=new Audio(),KP=new Audio();KA.preload=KP.preload="auto";
 async function kData(){if(!KQ)KQ=await (await fetch("k/quran.json")).json();let l=MEAL[S.lang]?S.lang:({kk:"ru"}[S.lang]||"en");if(!KT[l]){let r=await fetch("k/t-"+l+".json");if(!r.ok){l="en";r=await fetch("k/t-en.json")}KT[l]=await r.json()}return [KQ,KT[l],l]}
 const kName=s=>(KQ.names[S.lang]||{})[s.n]||s.tl;
 async function renderKuran(){const[Q,,l]=await kData();
   $("sure-l").innerHTML=Q.s.map((s,j)=>`<button class="sr" data-k="${j}"><i>${s.n}</i><div><b>${esc(s.tl)}</b><small>${esc(kName(s)!=s.tl?kName(s)+" · ":"")}${s.v.length}</small></div><em>${s.ar.replace("سورة ","")}</em></button>`).join("");
-  $("kcredit").innerHTML=`${esc(T.meal)}: ${esc(MEAL[l])} · <a href="https://tanzil.net/trans/" target="_blank" rel="noopener">tanzil.net</a><br>Ali el-Huzeyfî · King Fahd Glorious Qur'an Printing Complex`}
+  const tl=TFS[l]!=null?l:null;if(tfVar===null&&tl){try{tfVar=(await fetch(`k/tf-${tl}/1.json`,{method:"HEAD"})).ok}catch(e){tfVar=false}}$("tf-sw").hidden=!(tl&&tfVar);$("tf-cb").checked=!!S.tefsir;
+  $("kcredit").innerHTML=`${esc(T.meal)}: ${esc(MEAL[l])} · <a href="https://tanzil.net/trans/" target="_blank" rel="noopener">tanzil.net</a><br>Ali el-Huzeyfî · King Fahd Glorious Qur'an Printing Complex`+(tl&&tfVar?`<br>${esc(T.tefsir)}: Al-Mukhtasar in Interpreting the Noble Quran · Tafsir Center for Quranic Studies · <a href="https://quranenc.com" target="_blank" rel="noopener">QuranEnc.com</a>${TFS[tl]?" · V"+TFS[tl]:""}`:"")}
+$("tf-cb").onchange=e=>{S.tefsir=e.target.checked;save();if($("kp").classList.contains("on")&&kS>=0)kAc(kS,Math.max(kA,0),false)};
+async function tfGet(l,n){if(!S.tefsir||TFS[l]==null||!tfVar)return null;const k=l+"/"+n;if(!TFC[k]){try{const r=await fetch(`k/tf-${l}/${n}.json`);TFC[k]=r.ok?await r.json():[]}catch(e){return null}}return TFC[k]}
 $("sure-l").onclick=e=>{const b=e.target.closest("[data-k]");if(b){kUnlock();kAc(+b.dataset.k,0,true)}};
 function kUnlock(){if(KA.src)return;KA.src="k/s112.mp4";KA.muted=true;const p=KA.play();if(p)p.then(()=>{if(!kOn)KA.pause()}).catch(()=>{})}
-async function kAc(j,a,play){const[Q,M,l]=await kData();kS=j;const s=Q.s[j],tr=M[String(s.n)]||[],rtl=["ar","ur","fa"].includes(l);
+async function kAc(j,a,play){const[Q,M,l]=await kData();kS=j;const s=Q.s[j],tr=M[String(s.n)]||[],rtl=["ar","ur","fa"].includes(l),tf=await tfGet(l,s.n),trtl=["ar","fa","ps","ur"].includes(l);
   $("kad").textContent=s.tl;$("kalt").textContent=(kName(s)!=s.tl?kName(s)+" · ":"")+s.v.length;$("kar").textContent=s.ar;
   const bsm=s.n!=1&&s.n!=9;
   $("kliste").innerHTML=(bsm?`<div class="ky bsm" data-a="-1"><div class="a">${DS.ar.besmele[0]}</div></div>`:"")+
-    s.v.map((v,i)=>`<div class="ky" data-a="${i}"><div class="a">${v}<sup>${(i+1).toLocaleString("ar-EG")}</sup></div><div class="m" dir="${rtl?"rtl":"ltr"}">${esc(tr[i]||"")}</div></div>`).join("");
+    s.v.map((v,i)=>`<div class="ky" data-a="${i}"><div class="a">${v}<sup>${(i+1).toLocaleString("ar-EG")}</sup></div><div class="m" dir="${rtl?"rtl":"ltr"}">${esc(tr[i]||"")}</div>${tf&&tf[i]?`<details class="tf" dir="${trtl?"rtl":"ltr"}"><summary>${esc(T.tefsir)}</summary><p>${esc(tf[i])}</p></details>`:""}</div>`).join("");
   $("kp").classList.add("on");wake();kA=bsm&&a==0?-1:a;if(play)kCal();else kIsaret()}
 function kIsaret(){document.querySelectorAll("#kliste .ky").forEach(e=>e.classList.toggle("cur",+e.dataset.a==kA));const c=document.querySelector("#kliste .ky.cur");if(c)c.scrollIntoView({block:"center",behavior:"smooth"});$("kpl").textContent=kOn?"⏸":"▶"}
 const kDosya=s=>`k/s${String(s.n).padStart(3,"0")}.mp4`;
@@ -555,7 +559,7 @@ function kDur(){kTok++;kOn=false;KA.pause();kIsaret()}
 $("kpl").onclick=()=>{if(kOn)kDur();else kCal()};
 $("knext").onclick=()=>{if(kS+1<KQ.s.length){kDur();kAc(kS+1,0,true)}};
 $("kprev").onclick=()=>{kDur();if(kA>0||(kA==0&&KQ.s[kS].n!=1&&KQ.s[kS].n!=9)){kAc(kS,0,true)}else if(kS>0)kAc(kS-1,0,true)};
-$("kliste").onclick=e=>{const d=e.target.closest(".ky");if(!d)return;kTok++;kA=+d.dataset.a;kCal()};
+$("kliste").onclick=e=>{if(e.target.closest(".tf"))return;const d=e.target.closest(".ky");if(!d)return;kTok++;kA=+d.dataset.a;kCal()};
 $("kgeri").onclick=()=>{kDur();$("kp").classList.remove("on");try{lock?.release()}catch(e){}};
 
 applyLang();saveT();save();

@@ -156,6 +156,8 @@
 #sahne img:not(.on){transition:opacity var(--fd,1.3s) cubic-bezier(.45,0,.25,1),filter var(--fd,1.3s) ease,transform var(--fd,1.3s) cubic-bezier(.4,0,.6,1)}
 #s-ntfon{gap:6px}#s-ntfon label{flex:1 1 0;justify-content:center;padding:8px 2px;min-height:42px;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer}#s-ntfon input{position:absolute;opacity:0;width:1px;height:1px}#s-ntfon label:has(input:checked){background:var(--pri);border-color:var(--pri);color:var(--onpri)}
 .kbd-ip{display:none}@media (hover:hover) and (pointer:fine) and (min-width:900px){.kbd-ip{display:block;position:absolute;left:18px;bottom:12px;z-index:5;font-size:12px;color:var(--mute);opacity:.85;pointer-events:none}}
+.tf-sw{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-weight:600;cursor:pointer}.tf-sw input{width:22px;height:22px;accent-color:var(--pri)}
+.ky .tf{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}.ky .tf summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--pri);list-style:none;display:inline-flex;align-items:center;gap:6px}.ky .tf summary::-webkit-details-marker{display:none}.ky .tf summary::before{content:"›";display:inline-block;transition:transform .2s;font-size:16px}.ky .tf[open] summary::before{transform:rotate(90deg)}.ky .tf p{margin:8px 0 2px;font-size:15px;line-height:1.65;color:var(--ink)}
 </style>
 <style>
 :root{color-scheme:light dark;--gold:light-dark(#a87523,#d9a441);--bg:light-dark(#f8f7f4,#141316);--ink:light-dark(#2f2d33,#f2ece2);--mute:light-dark(#776e65,#9d958b);--card:light-dark(#ffffff,#1e1c21);--line:light-dark(#e8e5df,#2f2c33);--ac:light-dark(#4a4072,#d9a441);--ac2:light-dark(#c99a4a,#f0c977);--pri:light-dark(#3d3460,#d9a441);--onpri:light-dark(#f7f4ee,#17151a);--stage:light-dark(#e8e2d7,#e8e2d7);--r:20px}
@@ -414,6 +416,7 @@ table.ay{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numer
   </section>
   <section id="t-kuran" hidden>
     <p class="not" style="margin:0 0 14px" data-i="qSub"></p>
+    <label class="tf-sw" id="tf-sw" hidden><input type="checkbox" id="tf-cb"><span data-i="tfGoster"></span></label>
     <div class="sure-l" id="sure-l"></div>
     <p class="kcredit" id="kcredit"></p>
   </section>

@@ -38,7 +38,7 @@ for root,ds,fs in os.walk(OUT):
     for f in fs:
         rel=os.path.relpath(os.path.join(root,f),OUT)
         if rel in("sw.js","index.html","manifest.webmanifest","CNAME",".nojekyll") or rel.startswith("k/") and rel.endswith(".mp4"):continue
-        if rel.startswith("k/t-") or rel.startswith("q/") or rel=="cities.json":continue  # istendikçe önbelleğe alınır
+        if rel.startswith("k/t-") or rel.startswith("k/tf-") or rel.startswith("q/") or rel=="cities.json":continue  # istendikçe önbelleğe alınır
         pre.append(rel)
 dig=hashlib.sha1()
 for r in sorted(pre[1:]):
