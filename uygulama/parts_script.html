@@ -152,13 +152,13 @@ const MHAS=new Set(["kavma","tekbir","kiyam","kiyamS","ruku","secde","kade","tev
 const imgOf=x=>{let f=IMG[x]||"kiyam";
   if(S.chr=="m"){if(MEZ()=="s"&&f=="kiyam")f="kiyamS";if(!MHAS.has(f))f=({teverruk:"kade",kiyamS:"kiyam",kunut:"kavma"})[f]||f;return"m/"+f}
   if(MEZ()=="h"){if(f=="kade"&&x!="celse")return"teverruk";if(f=="kiyam")return"kiyamH"}return f};
-const VIA={"secde>kiyam":["ruku"],"kade>kiyam":["ruku"],"kavma>secde":["celse"]};
+const VIA={"secde>kiyam":["ruku"],"kade>kiyam":["ruku"],"kavma>secde":["ruku","celse"]};
 let front=0,shown="",lastN="niyet",pq=[],pt=0;
 function fade(f,ms){if(f==shown)return;shown=f;
   const a=$(front?"ia":"ib"),b=$(front?"ib":"ia");$("sahne").style.setProperty("--fd",ms+"ms");
   a.src="poses/"+f+".jpg";a.classList.remove("gir");void a.offsetWidth;a.classList.add("on","gir");b.classList.remove("on");front^=1}
 function setPose(n){clearTimeout(pt);const via=VIA[lastN+">"+n]||[];lastN=n;pq=[...via,n].map(imgOf);
-  const step=()=>{const f=pq.shift();fade(f,pq.length?1100:1300);if(pq.length)pt=setTimeout(step,1050)};step()}
+  const step=()=>{const f=pq.shift();fade(f,pq.length?750:1300);if(pq.length)pt=setTimeout(step,700)};step()}
 
 /* ---------- vakit hesabı (dünya geneli) ---------- */
 const METHODS={
