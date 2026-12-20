@@ -145,10 +145,10 @@
 #sp .tx b{display:flex!important;align-items:center;justify-content:center;font:500 46px/1 "Playfair Display",serif!important;letter-spacing:.025em;background:none!important;-webkit-text-fill-color:#efe4cf;color:#efe4cf!important}#sp .tx b i{width:1px;height:34px;background:#e9b46a;opacity:.6;margin:0 13px}#sp .tx b em{font:700 42px/1 "Scheherazade New","Amiri","Noto Naskh Arabic",serif;font-style:normal;color:#e9b46a;-webkit-text-fill-color:#e9b46a}
 #sp .tl{animation:fade .45s ease-out 1.45s both!important}
 .kb-box .kible{flex-direction:column;text-align:center;border:0;background:none;padding:6px 0 0;margin:0;box-shadow:none}.kb-box .kible svg{width:min(64vw,250px);height:min(64vw,250px)}.kb-box .kible h3{font-size:30px}
-.kbk{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:124px;-webkit-tap-highlight-color:transparent;color:var(--ink)}.kbk b{font:600 15px/1.2 Figtree,sans-serif;color:var(--ink)}.kbk span{font-size:13px;color:var(--mute)}
-.kbk svg.kbd{width:96px;height:96px;border-radius:50%;background:light-dark(#fff,#1f1e23);box-shadow:0 6px 18px -8px rgba(20,20,40,.35);color:var(--ink)}
+.kbk{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:124px;padding:12px 10px;border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:0 1px 2px rgba(20,33,61,.06),0 8px 24px -12px rgba(20,33,61,.25);-webkit-tap-highlight-color:transparent;color:var(--ink)}.kbk b{font:600 15px/1.2 Figtree,sans-serif;color:var(--ink)}
+.kbk svg.kbd{width:min(30vw,118px);height:min(30vw,118px);border-radius:50%;background:light-dark(#fff,#1b1a1f);box-shadow:0 4px 14px -8px rgba(20,20,40,.35);color:var(--ink)}
 .kbk .kbr{transition:transform .25s linear;transform-origin:60px 60px}
-.kbk span.canli::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#e9b46a;margin-inline-start:7px;vertical-align:middle;animation:kbp 1.6s ease-in-out infinite}
+.kbk b.canli::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#e9b46a;margin-inline-start:7px;vertical-align:middle;animation:kbp 1.6s ease-in-out infinite}
 @keyframes kbp{50%{opacity:.25}}
 .kbk.hiza svg.kbd,.kible.hiza svg{filter:drop-shadow(0 0 10px rgba(233,180,106,.6))}.kbk.hiza svg.kbd{box-shadow:0 0 0 2px #e9b46a}
 </style>
