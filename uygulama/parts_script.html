@@ -354,7 +354,7 @@ const kibleAci=(lat,lng)=>{const r=Math.PI/180,f1=lat*r,f2=21.4225*r,dl=(39.8262
 let kbA=0,kbCanli=false;
 function renderKible(){kbA=kibleAci(S.loc.lat,S.loc.lng);$("kb-ok").setAttribute("transform",`rotate(${kbA.toFixed(1)} 60 60)`);
   $("kb-der").textContent=fmt(T.qdeg,{d:Math.round(kbA)});let fr=true;try{fr=window.self!==window.top}catch(e){}const yok=fr||!("DeviceOrientationEvent" in window);$("kb-canli").hidden=yok||kbCanli;
-  $("kb-ipucu").textContent=kbCanli?T.qhint:(yok?T.qfix:"")}
+  $("kb-ipucu").textContent=yok&&!kbCanli?T.qfix:T.qhint}
 function yon(e){let h=e.webkitCompassHeading;if(h==null&&e.absolute&&e.alpha!=null)h=360-e.alpha;if(h==null)return;
   if(!S.loc)return;if(!kbCanli){kbCanli=true;window.kbL=true;renderKible();const q=$("kbk-s");if(q)q.classList.add("canli")}const t=`rotate(${-h}deg)`;$("kb-kadran").style.transform=t;
   document.querySelectorAll(".kbr").forEach(g=>g.style.transform=t);const d=Math.abs(((kbHes(S.loc.lat,S.loc.lng)-h)%360+540)%360-180)<5;
