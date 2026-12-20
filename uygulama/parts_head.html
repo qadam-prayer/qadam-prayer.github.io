@@ -155,6 +155,7 @@
 .kb-box #kb-der{display:none}
 #sahne img:not(.on){transition:opacity var(--fd,1.3s) cubic-bezier(.45,0,.25,1),filter var(--fd,1.3s) ease,transform var(--fd,1.3s) cubic-bezier(.4,0,.6,1)}
 #s-ntfon{gap:6px}#s-ntfon label{flex:1 1 0;justify-content:center;padding:8px 2px;min-height:42px;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer}#s-ntfon input{position:absolute;opacity:0;width:1px;height:1px}#s-ntfon label:has(input:checked){background:var(--pri);border-color:var(--pri);color:var(--onpri)}
+.kbd-ip{display:none}@media (hover:hover) and (pointer:fine) and (min-width:900px){.kbd-ip{display:block;position:absolute;left:18px;bottom:12px;z-index:5;font-size:12px;color:var(--mute);opacity:.85;pointer-events:none}}
 </style>
 <style>
 :root{color-scheme:light dark;--gold:light-dark(#a87523,#d9a441);--bg:light-dark(#f8f7f4,#141316);--ink:light-dark(#2f2d33,#f2ece2);--mute:light-dark(#776e65,#9d958b);--card:light-dark(#ffffff,#1e1c21);--line:light-dark(#e8e5df,#2f2c33);--ac:light-dark(#4a4072,#d9a441);--ac2:light-dark(#c99a4a,#f0c977);--pri:light-dark(#3d3460,#d9a441);--onpri:light-dark(#f7f4ee,#17151a);--stage:light-dark(#e8e2d7,#e8e2d7);--r:20px}
@@ -505,7 +506,7 @@ table.ay{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numer
 <div class="kbar"><button id="kprev" aria-label="prev">⏮</button><button id="kpl" aria-label="play">▶</button><button id="knext" aria-label="next">⏭</button></div></section>
 <section id="run">
   <div class="bar"><b id="rvakit"></b><span id="rpart"></span><span class="yer" id="ryer"></span><button type="button" class="r-mn" id="r-mn" aria-label="Menü">⋯</button></div>
-  <div class="prog"><i id="rprog"></i></div>
+  <div class="prog"><i id="rprog"></i></div><div class="kbd-ip" data-i="kbdIp" aria-hidden="true"></div>
   <div class="panes">
     <div id="yazi"><div id="akis"></div>
       <div id="rsay" aria-live="polite"><p class="rs-z" id="rs-z"></p>
