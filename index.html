@@ -958,8 +958,8 @@ function kbAc(){renderKible();$("kb-kapat").textContent=T.bKapat;$("kb-ov").clas
 $("kb-kapat").onclick=()=>$("kb-ov").classList.remove("on");$("kb-ov").onclick=e=>{if(e.target.id=="kb-ov")$("kb-ov").classList.remove("on")};
 (()=>{let fr=true;try{fr=window.self!==window.top}catch(e){}if(fr||typeof DeviceOrientationEvent=="undefined")return;
   if(typeof DeviceOrientationEvent.requestPermission!="function"){kbBagla();return}
-  const dok=()=>{let iz=null;try{iz=localStorage.getItem("kb-izin")}catch(e){}if(iz=="1"){const f=()=>{removeEventListener("touchend",f,true);kbIzinIste()};addEventListener("touchend",f,true)}};
-  try{DeviceOrientationEvent.requestPermission().then(r=>{r=="granted"?kbBagla():dok()},dok)}catch(e){dok()}})();
+  /* iPhone izni yalnızca dokunuşla ve her açılışta yeniden ister: kendiliğinden sormuyoruz, kullanıcı karta basınca soruluyor */
+  try{DeviceOrientationEvent.requestPermission().then(r=>{if(r=="granted")kbBagla()},()=>{})}catch(e){}})();
 $("kb-canli").onclick=kbIzinIste;
 $("vt-git").onclick=()=>sekme("ayar");
 $("ay-geri").onclick=()=>{if(--ayM<1){ayM=12;ayY--}vtAy()};$("ay-ileri").onclick=()=>{if(++ayM>12){ayM=1;ayY++}vtAy()};
