@@ -159,6 +159,7 @@
 .kbk.hiza svg.kbd,.kible.hiza svg{filter:drop-shadow(0 0 10px rgba(233,180,106,.6))}.kbk.hiza svg.kbd{box-shadow:0 0 0 2px #e9b46a}
 #vakitler{grid-auto-rows:1fr}#vakitler>*{min-height:146px}
 .kb-box #kb-der{display:none}
+#sahne img:not(.on){transition:opacity var(--fd,1.3s) cubic-bezier(.45,0,.25,1),filter var(--fd,1.3s) ease,transform var(--fd,1.3s) cubic-bezier(.4,0,.6,1)}
 </style>
 <style>
 :root{color-scheme:light dark;--gold:light-dark(#a87523,#d9a441);--bg:light-dark(#f8f7f4,#141316);--ink:light-dark(#2f2d33,#f2ece2);--mute:light-dark(#776e65,#9d958b);--card:light-dark(#ffffff,#1e1c21);--line:light-dark(#e8e5df,#2f2c33);--ac:light-dark(#4a4072,#d9a441);--ac2:light-dark(#c99a4a,#f0c977);--pri:light-dark(#3d3460,#d9a441);--onpri:light-dark(#f7f4ee,#17151a);--stage:light-dark(#e8e2d7,#e8e2d7);--r:20px}
@@ -503,7 +504,7 @@ table.ay{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numer
 #sahne .nefes{position:absolute;inset:6px 0 0;transform-origin:50% 92%;animation:nefes 5s ease-in-out infinite}
 @keyframes nefes{50%{transform:scale(1.012)}}
 #sahne img.gir{animation:otur 1.6s cubic-bezier(.25,.6,.2,1)}
-@keyframes otur{from{transform:scale(1.012)}to{transform:none}}
+@keyframes otur{from{transform:translateY(var(--gy,0%)) scale(1.012)}to{transform:none}}
 </style>
 <section id="kp"><div class="kh"><button class="ok" id="kgeri" aria-label="‹">‹</button><div><b id="kad"></b><br><span id="kalt"></span></div><span class="ar" id="kar"></span></div><div id="kliste"></div>
 <div class="kbar"><button id="kprev" aria-label="prev">⏮</button><button id="kpl" aria-label="play">▶</button><button id="knext" aria-label="next">⏭</button></div></section>
@@ -748,9 +749,11 @@ const imgOf=x=>{let f=IMG[x]||"kiyam";
   if(MEZ()=="h"){if(f=="kade"&&x!="celse")return"teverruk";if(f=="kiyam")return"kiyamH"}return f};
 const VIA={"secde>kiyam":["ruku"],"kade>kiyam":["ruku"],"kavma>secde":["ruku","celse"]};
 let front=0,shown="",lastN="niyet",pq=[],pt=0;
-function fade(f,ms){if(f==shown)return;shown=f;
+const SEV=f=>{f=f.replace(/^m\//,"");return f=="ruku"?1:(f=="secde"?3:(/^(kade|teverruk|celse)/.test(f)?2:0))};
+function fade(f,ms){if(f==shown)return;const yn=Math.sign(SEV(f)-SEV(shown||f));shown=f;
   const a=$(front?"ia":"ib"),b=$(front?"ib":"ia");$("sahne").style.setProperty("--fd",ms+"ms");
-  a.src="poses/"+f+".webp";a.classList.remove("gir");void a.offsetWidth;a.classList.add("on","gir");b.classList.remove("on");front^=1}
+  a.style.setProperty("--gy",(-yn*3)+"%");a.style.transform="";
+  a.src="poses/"+f+".webp";a.classList.remove("gir");void a.offsetWidth;a.classList.add("on","gir");b.classList.remove("on");b.style.transform=yn?`translateY(${yn*3}%)`:"";front^=1}
 function setPose(n){clearTimeout(pt);const via=VIA[lastN+">"+n]||[];lastN=n;pq=[...via,n].map(imgOf);
   const step=()=>{const f=pq.shift();fade(f,pq.length?750:1300);if(pq.length)pt=setTimeout(step,700)};step()}
 
