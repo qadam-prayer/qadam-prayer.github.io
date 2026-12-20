@@ -300,6 +300,12 @@ input,textarea,[contenteditable],#kliste,#akis{-webkit-user-select:text;user-sel
 document.addEventListener("contextmenu",e=>{if(e.target.tagName==="IMG"||!ok(e))e.preventDefault()});
 document.addEventListener("dragstart",e=>{if(e.target.tagName==="IMG")e.preventDefault()});
 document.addEventListener("copy",e=>{if(!ok(e))e.preventDefault()})})();</script>
+<style id="baslik">
+.ust{text-align:center;padding-top:6px;margin-bottom:6px}
+.ust .marka,[dir=rtl] .ust .marka{justify-content:center;gap:14px;margin:0}
+.ust .marka img,.ust>p{display:none}
+.ust .marka .wm-c{height:30px}
+</style>
 </head>
 <body>
 <style>
