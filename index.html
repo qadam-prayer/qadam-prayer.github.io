@@ -746,7 +746,7 @@ const MHAS=new Set(["kavma","tekbir","kiyam","kiyamS","ruku","secde","kade","tev
 const imgOf=x=>{let f=IMG[x]||"kiyam";
   if(S.chr=="m"){if(MEZ()=="s"&&f=="kiyam")f="kiyamS";if(!MHAS.has(f))f=({teverruk:"kade",kiyamS:"kiyam",kunut:"kavma"})[f]||f;return"m/"+f}
   if(MEZ()=="h"){if(f=="kade"&&x!="celse")return"teverruk";if(f=="kiyam")return"kiyamH"}return f};
-const VIA={"secde>kiyam":["ruku"],"kade>kiyam":["ruku"],"kavma>secde":["kade"]};
+const VIA={"secde>kiyam":["ruku"],"kade>kiyam":["ruku"],"kavma>secde":["celse"]};
 let front=0,shown="",lastN="niyet",pq=[],pt=0;
 function fade(f,ms){if(f==shown)return;shown=f;
   const a=$(front?"ia":"ib"),b=$(front?"ib":"ia");$("sahne").style.setProperty("--fd",ms+"ms");
