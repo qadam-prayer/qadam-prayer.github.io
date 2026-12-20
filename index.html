@@ -290,6 +290,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 #sc-list .tes-p{display:block;width:100%;margin:10px 0 12px;min-height:56px;border:0;border-radius:16px;background:var(--pri);color:var(--onpri);font:inherit;font-size:17px;font-weight:700;text-align:center;cursor:pointer}
 #sp-kap{position:fixed;inset:0;z-index:120;background:#151b3d;transition:opacity .25s}#sp-kap.out{opacity:0}
 </style>
+<style id="koruma">
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;pointer-events:none}
+button img,a img{pointer-events:auto}
+input,textarea,[contenteditable],#kliste,#akis{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+</style>
+<script>(function(){const ok=e=>e.target.closest&&e.target.closest("#kliste,#akis,input,textarea");
+document.addEventListener("contextmenu",e=>{if(e.target.tagName==="IMG"||!ok(e))e.preventDefault()});
+document.addEventListener("dragstart",e=>{if(e.target.tagName==="IMG")e.preventDefault()});
+document.addEventListener("copy",e=>{if(!ok(e))e.preventDefault()})})();</script>
 </head>
 <body>
 <style>
