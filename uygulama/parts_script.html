@@ -205,7 +205,9 @@ function applyLang(){T=I18N[S.lang]||I18N.en;document.documentElement.lang=S.lan
   $("s-ara").placeholder=T.search;document.title="Qadam"}
 const GLY={dawn:'<circle cx="17" cy="24" r="7" fill="#f6b9a0"/><path d="M4 26h26" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',sun:'<circle cx="17" cy="17" r="8" fill="#f8d77a"/>',sun2:'<circle cx="17" cy="19" r="7.5" fill="#f2c26b"/>',dusk:'<circle cx="17" cy="24" r="7" fill="#ee8f97"/><path d="M4 26h26" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',moon:'<circle cx="17" cy="17" r="9" fill="#f4ecd8"/><circle cx="21" cy="14" r="8" fill="#1c2648"/>'};
 function renderV(){let tt=null;if(S.loc){const n=nowIn(S.loc.tz);tt=times(n.year,n.month,n.day)}
-  $("vakitler").innerHTML=VAKIT.map(v=>`<button class="vk${v.gece?" gece":""}" data-id="${v.id}" style="background:linear-gradient(160deg,${v.dk[0]},${v.dk[1]})"><svg viewBox="0 0 34 34">${GLY[v.g]}</svg><b>${esc(vName(v))}</b><span>${tt?hm(tt[v.ix])+" · ":""}${vParts(v).reduce((a,p)=>a+p[1],0)} ${esc(T.rakat)}</span></button>`).join("")}
+  $("vakitler").innerHTML=VAKIT.map(v=>`<button class="vk${v.gece?" gece":""}" data-id="${v.id}" style="background:linear-gradient(160deg,${v.dk[0]},${v.dk[1]})"><svg viewBox="0 0 34 34">${GLY[v.g]}</svg><b>${esc(vName(v))}</b><span>${tt?hm(tt[v.ix])+" · ":""}${vParts(v).reduce((a,p)=>a+p[1],0)} ${esc(T.rakat)}</span></button>`).join("")+kbKart()}
+function kbHes(lat,lng){const r=Math.PI/180,f1=lat*r,f2=21.4225*r,dl=(39.8262-lng)*r;return(Math.atan2(Math.sin(dl),Math.cos(f1)*Math.tan(f2)-Math.sin(f1)*Math.cos(dl))/r+360)%360}
+function kbKart(){if(!S.loc)return"";const a=kbHes(S.loc.lat,S.loc.lng);return`<button class="vk gece kbk" id="kbk" data-id="kible"><svg class="kbd" viewBox="0 0 120 120"><g class="kbr"><circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="3"/><text x="60" y="20" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor" opacity=".7">N</text><g transform="rotate(${a.toFixed(1)} 60 60)"><path d="M60 24l10 38H50z" fill="#e9b46a"/><path d="M60 96l-6-34h12z" fill="currentColor" opacity=".25"/><rect x="53" y="15" width="14" height="14" rx="2" fill="#0d0d0f" stroke="#e9b46a" stroke-width="1"/><rect x="53" y="19" width="14" height="2.5" fill="#e9b46a"/></g></g><circle cx="60" cy="60" r="4.5" fill="currentColor" opacity=".7"/></svg><b>${esc(T.qibla)}</b><span id="kbk-s"${window.kbL?' class="canli"':""}>${Math.round(a)}°</span></button>`}
 const monthName=(y,m)=>{try{return new Intl.DateTimeFormat(S.lang,{month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(Date.UTC(y,m-1,15)))}catch(e){return m+"/"+y}};
 const dateName=n=>{try{return new Intl.DateTimeFormat(S.lang,{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(Date.UTC(n.year,n.month-1,n.day)))}catch(e){return n.day+"."+n.month+"."+n.year}};
 let ayY,ayM,vtIv=0;
@@ -354,9 +356,18 @@ function renderKible(){kbA=kibleAci(S.loc.lat,S.loc.lng);$("kb-ok").setAttribute
   $("kb-der").textContent=fmt(T.qdeg,{d:Math.round(kbA)});let fr=true;try{fr=window.self!==window.top}catch(e){}const yok=fr||!("DeviceOrientationEvent" in window);$("kb-canli").hidden=yok||kbCanli;
   $("kb-ipucu").textContent=kbCanli?T.qhint:(yok?T.qfix:"")}
 function yon(e){let h=e.webkitCompassHeading;if(h==null&&e.absolute&&e.alpha!=null)h=360-e.alpha;if(h==null)return;
-  if(!kbCanli){kbCanli=true;renderKible()}$("kb-kadran").style.transform=`rotate(${-h}deg)`}
-$("kb-canli").onclick=async()=>{try{if(typeof DeviceOrientationEvent.requestPermission=="function"&&await DeviceOrientationEvent.requestPermission()!="granted")return}catch(e){return}
-  addEventListener("deviceorientationabsolute",yon);addEventListener("deviceorientation",yon)};
+  if(!S.loc)return;if(!kbCanli){kbCanli=true;window.kbL=true;renderKible();const q=$("kbk-s");if(q)q.classList.add("canli")}const t=`rotate(${-h}deg)`;$("kb-kadran").style.transform=t;
+  document.querySelectorAll(".kbr").forEach(g=>g.style.transform=t);const d=Math.abs(((kbHes(S.loc.lat,S.loc.lng)-h)%360+540)%360-180)<5;
+  const c=$("kbk");if(c)c.classList.toggle("hiza",d);document.querySelector(".kb-box .kible")?.classList.toggle("hiza",d)}
+let kbDin=false;const kbBagla=()=>{if(kbDin)return;kbDin=true;addEventListener("deviceorientationabsolute",yon);addEventListener("deviceorientation",yon)};
+const kbIzinIste=async()=>{try{if(typeof DeviceOrientationEvent=="undefined")return;if(typeof DeviceOrientationEvent.requestPermission=="function"){if(await DeviceOrientationEvent.requestPermission()!="granted")return;try{localStorage.setItem("kb-izin","1")}catch(e){}}kbBagla()}catch(e){}};
+function kbAc(){renderKible();$("kb-kapat").textContent=T.bKapat;$("kb-ov").classList.add("on");if(!kbCanli)kbIzinIste()}
+$("kb-kapat").onclick=()=>$("kb-ov").classList.remove("on");$("kb-ov").onclick=e=>{if(e.target.id=="kb-ov")$("kb-ov").classList.remove("on")};
+(()=>{let fr=true;try{fr=window.self!==window.top}catch(e){}if(fr||typeof DeviceOrientationEvent=="undefined")return;
+  if(typeof DeviceOrientationEvent.requestPermission!="function"){kbBagla();return}
+  const dok=()=>{let iz=null;try{iz=localStorage.getItem("kb-izin")}catch(e){}if(iz=="1"){const f=()=>{removeEventListener("touchend",f,true);kbIzinIste()};addEventListener("touchend",f,true)}};
+  try{DeviceOrientationEvent.requestPermission().then(r=>{r=="granted"?kbBagla():dok()},dok)}catch(e){dok()}})();
+$("kb-canli").onclick=kbIzinIste;
 $("vt-git").onclick=()=>sekme("ayar");
 $("ay-geri").onclick=()=>{if(--ayM<1){ayM=12;ayY--}vtAy()};$("ay-ileri").onclick=()=>{if(++ayM>12){ayM=1;ayY++}vtAy()};
 
@@ -482,7 +493,7 @@ async function start(pi,cd){
   const iv=setInterval(()=>{n--;if(n<=0){clearInterval(iv);$("hazir").classList.remove("on");show(nextIdx(-1,1))}else $("say").textContent=n},1000)}
 function openV(id){V=VAKIT.find(v=>v.id==id);$("sc-t").textContent=fmt(T.ptitle,{x:vName(V)});
   $("sc-list").innerHTML=vParts(V).map((p,k)=>`<button class="parca" data-p="${k}"><i>${k+1}</i><b>${esc(pName(p))}</b><span>${p[1]} ${esc(T.rakat)} ›</span></button>`).join("")+`<button class="tes-p" data-tes="1">${esc(T.tesbT)}</button>`;$("secim").classList.add("on")}
-$("vakitler").onclick=e=>{const b=e.target.closest(".vk");if(b)openV(b.dataset.id)};
+$("vakitler").onclick=e=>{const b=e.target.closest(".vk");if(!b)return;if(b.id=="kbk"){kbAc();return}openV(b.dataset.id)};
 $("sc-list").onclick=e=>{if(e.target.closest("[data-tes]")){start(-1,0);return}const b=e.target.closest("[data-p]");if(b)sesAcil();if(b)start(+b.dataset.p,5)};
 $("sc-x").onclick=()=>$("secim").classList.remove("on");
 $("bt-next").onclick=e=>{if(e.target.closest("#bt-go")){sesAcil();start(cp+1,4)}else if(e.target.closest("#bt-tes")){start(-1,0)}};

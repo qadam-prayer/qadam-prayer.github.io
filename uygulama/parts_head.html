@@ -144,6 +144,13 @@
 .marka .wm{font:500 32px/1 "Playfair Display","Cormorant Garamond",serif!important;color:light-dark(#2f2d33,#efe4cf)!important;letter-spacing:.025em}.marka .wm-c{display:block;width:1px;height:24px;background:light-dark(#a8752a,#e9b46a);opacity:.55;margin:0}.tn-logo .marka .wm-a{font-size:36px}.tn-logo .marka .wm{font-size:42px!important}.marka .wm-a{line-height:1.45!important;padding-top:2px;font:700 27px/1.45 "Scheherazade New","Amiri","Noto Naskh Arabic",serif;color:light-dark(#a8752a,#e9b46a);margin-top:2px}
 #sp .tx b{display:flex!important;align-items:center;justify-content:center;font:500 46px/1 "Playfair Display",serif!important;letter-spacing:.025em;background:none!important;-webkit-text-fill-color:#efe4cf;color:#efe4cf!important}#sp .tx b i{width:1px;height:34px;background:#e9b46a;opacity:.6;margin:0 13px}#sp .tx b em{font:700 42px/1 "Scheherazade New","Amiri","Noto Naskh Arabic",serif;font-style:normal;color:#e9b46a;-webkit-text-fill-color:#e9b46a}
 #sp .tl{animation:fade .45s ease-out 1.45s both!important}
+.kb-box .kible{flex-direction:column;text-align:center;border:0;background:none;padding:6px 0 0;margin:0;box-shadow:none}.kb-box .kible svg{width:min(64vw,250px);height:min(64vw,250px)}.kb-box .kible h3{font-size:30px}
+.vk.kbk{background:linear-gradient(160deg,#2c2b31,#141317)!important;border-color:rgba(233,180,106,.22)!important}
+.vk.kbk svg.kbd{position:absolute;right:10px;top:10px;width:66px;height:66px;color:#efe4cf}
+.vk.kbk .kbr{transition:transform .25s linear;transform-origin:60px 60px}
+.vk.kbk span.canli::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#e9b46a;margin-inline-start:7px;vertical-align:middle;animation:kbp 1.6s ease-in-out infinite}
+@keyframes kbp{50%{opacity:.25}}
+.vk.kbk.hiza,.kible.hiza svg{filter:drop-shadow(0 0 10px rgba(233,180,106,.55))}.vk.kbk.hiza{border-color:#e9b46a!important}
 </style>
 <style>
 :root{color-scheme:light dark;--gold:light-dark(#a87523,#d9a441);--bg:light-dark(#f8f7f4,#141316);--ink:light-dark(#2f2d33,#f2ece2);--mute:light-dark(#776e65,#9d958b);--card:light-dark(#ffffff,#1e1c21);--line:light-dark(#e8e5df,#2f2c33);--ac:light-dark(#4a4072,#d9a441);--ac2:light-dark(#c99a4a,#f0c977);--pri:light-dark(#3d3460,#d9a441);--onpri:light-dark(#f7f4ee,#17151a);--stage:light-dark(#e8e2d7,#e8e2d7);--r:20px}
@@ -413,8 +420,6 @@ table.ay{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numer
         <div class="sonraki"><span id="vt-sad"></span><b id="vt-say">--:--:--</b><small id="vt-saat"></small></div>
         <ol class="gunluk" id="vt-gun"></ol>
       </div>
-      <div class="kible"><svg viewBox="0 0 120 120"><g id="kb-kadran"><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="2"/><text x="60" y="17" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" opacity=".55">N</text><g id="kb-ok"><path d="M60 22l9 40H51z" fill="var(--ac)"/><path d="M60 98l-6-36h12z" fill="currentColor" opacity=".2"/><rect x="54" y="14" width="12" height="12" rx="2" fill="#1d1d1f"/><rect x="54" y="17" width="12" height="2" fill="#c9a44c"/></g></g><circle cx="60" cy="60" r="4" fill="currentColor" opacity=".6"/></svg>
-        <div><h3 data-i="qibla"></h3><p id="kb-der"></p><p id="kb-ipucu"></p><button class="gpsb" id="kb-canli" data-i="qlive" hidden></button></div></div>
       <div class="dg"><div class="dg-ust"><h3 data-i="dgT"></h3><span id="dg-hicri"></span></div><ul id="dg-list"></ul><p class="not" data-i="dgNot"></p></div>
       <div class="ayhead"><button class="ok" id="ay-geri" aria-label="‹">‹</button><b id="ay-ad"></b><button class="ok" id="ay-ileri" aria-label="›">›</button></div>
       <div class="scroll"><table class="ay"><thead><tr id="ay-th"></tr></thead><tbody id="ay-tb"></tbody></table></div>
@@ -522,6 +527,10 @@ table.ay{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numer
 #sayac b{display:block;font:600 130px/1 "Cormorant Garamond","Amiri",serif}
 #sayac small{display:block;font-size:19px;margin-top:10px;opacity:.85}
 </style>
+<div class="ov" id="kb-ov"><div class="box kb-box">
+<div class="kible"><svg viewBox="0 0 120 120"><g id="kb-kadran"><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="2"/><text x="60" y="17" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" opacity=".55">N</text><g id="kb-ok"><path d="M60 22l9 40H51z" fill="var(--ac)"/><path d="M60 98l-6-36h12z" fill="currentColor" opacity=".2"/><rect x="54" y="14" width="12" height="12" rx="2" fill="#1d1d1f" stroke="#c9a44c" stroke-width=".8"/><rect x="54" y="17" width="12" height="2" fill="#c9a44c"/></g></g><circle cx="60" cy="60" r="4" fill="currentColor" opacity=".6"/></svg>
+        <div><h3 data-i="qibla"></h3><p id="kb-der"></p><p id="kb-ipucu"></p><button class="gpsb" id="kb-canli" data-i="qlive" hidden></button></div></div>
+  <div class="row" style="margin-top:14px"><button class="btn p" id="kb-kapat"></button></div></div></div>
 <div class="ov" id="bil"><div class="box">
   <h2 id="bil-ad"></h2><small id="bil-ac"></small>
   <div class="bil-hz"><p id="bil-h2"></p><p id="bil-h1"></p><div class="bil-v" id="bil-v1"></div><p id="bil-h0"></p><div class="bil-v" id="bil-v0"></div></div>
