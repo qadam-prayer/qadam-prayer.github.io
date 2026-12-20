@@ -516,6 +516,9 @@ $("run").onclick=e=>{if(SAY&&!paused){sayacDokun();return}
   if(cp<0){if(e.target.closest(".bar"))return;if(i>=L.length)return;const ln=e.target.closest("#akis .ln");if(ln&&+ln.dataset.a!=i&&!(i>=+ln.dataset.a&&i<=+ln.dataset.b)){show(+ln.dataset.a);return}adv();return}
   if(i<L.length)pause()};
 $("r-mn").onclick=e=>{e.stopPropagation();pause()};
+addEventListener("keydown",e=>{if(!$("run").classList.contains("on")||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))return;
+  if(e.code=="Space"||e.key==" "){e.preventDefault();if(paused)resume();else $("run").onclick({target:$("run")})}
+  else if(e.key=="ArrowLeft"){e.preventDefault();$("geri").click()}else if(e.key=="ArrowRight"){e.preventDefault();$("ileri").click()}});
 $("devam").onclick=resume;
 $("geri").onclick=()=>{let s=blockStart(i);if(s==i){const p=nextIdx(i,-1);if(p>=0)s=blockStart(p)}jump(s)};
 $("ileri").onclick=()=>{let j=i;const p=L[j].pose;while(j<L.length&&(L[j].k=="sec"||L[j].pose==p))j++;jump(j<L.length?j:i)};
