@@ -150,6 +150,13 @@
 .marka .wm{font:500 32px/1 "Playfair Display","Cormorant Garamond",serif!important;color:light-dark(#2f2d33,#efe4cf)!important;letter-spacing:.025em}.marka .wm-c{display:block;width:1px;height:24px;background:light-dark(#a8752a,#e9b46a);opacity:.55;margin:0}.tn-logo .marka .wm-a{font-size:36px}.tn-logo .marka .wm{font-size:42px!important}.marka .wm-a{line-height:1.45!important;padding-top:2px;font:700 27px/1.45 "Scheherazade New","Amiri","Noto Naskh Arabic",serif;color:light-dark(#a8752a,#e9b46a);margin-top:2px}
 #sp .tx b{display:flex!important;align-items:center;justify-content:center;font:500 46px/1 "Playfair Display",serif!important;letter-spacing:.025em;background:none!important;-webkit-text-fill-color:#efe4cf;color:#efe4cf!important}#sp .tx b i{width:1px;height:34px;background:#e9b46a;opacity:.6;margin:0 13px}#sp .tx b em{font:700 42px/1 "Scheherazade New","Amiri","Noto Naskh Arabic",serif;font-style:normal;color:#e9b46a;-webkit-text-fill-color:#e9b46a}
 #sp .tl{animation:fade .45s ease-out 1.45s both!important}
+.kb-box .kible{flex-direction:column;text-align:center;border:0;background:none;padding:6px 0 0;margin:0;box-shadow:none}.kb-box .kible svg{width:min(64vw,250px);height:min(64vw,250px)}.kb-box .kible h3{font-size:30px}
+.vk.kbk{background:linear-gradient(160deg,#2c2b31,#141317)!important;border-color:rgba(233,180,106,.22)!important}
+.vk.kbk svg.kbd{position:absolute;right:10px;top:10px;width:66px;height:66px;color:#efe4cf}
+.vk.kbk .kbr{transition:transform .25s linear;transform-origin:60px 60px}
+.vk.kbk span.canli::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#e9b46a;margin-inline-start:7px;vertical-align:middle;animation:kbp 1.6s ease-in-out infinite}
+@keyframes kbp{50%{opacity:.25}}
+.vk.kbk.hiza,.kible.hiza svg{filter:drop-shadow(0 0 10px rgba(233,180,106,.55))}.vk.kbk.hiza{border-color:#e9b46a!important}
 </style>
 <style>
 :root{color-scheme:light dark;--gold:light-dark(#a87523,#d9a441);--bg:light-dark(#f8f7f4,#141316);--ink:light-dark(#2f2d33,#f2ece2);--mute:light-dark(#776e65,#9d958b);--card:light-dark(#ffffff,#1e1c21);--line:light-dark(#e8e5df,#2f2c33);--ac:light-dark(#4a4072,#d9a441);--ac2:light-dark(#c99a4a,#f0c977);--pri:light-dark(#3d3460,#d9a441);--onpri:light-dark(#f7f4ee,#17151a);--stage:light-dark(#e8e2d7,#e8e2d7);--r:20px}
@@ -419,8 +426,6 @@ table.ay{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numer
         <div class="sonraki"><span id="vt-sad"></span><b id="vt-say">--:--:--</b><small id="vt-saat"></small></div>
         <ol class="gunluk" id="vt-gun"></ol>
       </div>
-      <div class="kible"><svg viewBox="0 0 120 120"><g id="kb-kadran"><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="2"/><text x="60" y="17" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" opacity=".55">N</text><g id="kb-ok"><path d="M60 22l9 40H51z" fill="var(--ac)"/><path d="M60 98l-6-36h12z" fill="currentColor" opacity=".2"/><rect x="54" y="14" width="12" height="12" rx="2" fill="#1d1d1f"/><rect x="54" y="17" width="12" height="2" fill="#c9a44c"/></g></g><circle cx="60" cy="60" r="4" fill="currentColor" opacity=".6"/></svg>
-        <div><h3 data-i="qibla"></h3><p id="kb-der"></p><p id="kb-ipucu"></p><button class="gpsb" id="kb-canli" data-i="qlive" hidden></button></div></div>
       <div class="dg"><div class="dg-ust"><h3 data-i="dgT"></h3><span id="dg-hicri"></span></div><ul id="dg-list"></ul><p class="not" data-i="dgNot"></p></div>
       <div class="ayhead"><button class="ok" id="ay-geri" aria-label="‹">‹</button><b id="ay-ad"></b><button class="ok" id="ay-ileri" aria-label="›">›</button></div>
       <div class="scroll"><table class="ay"><thead><tr id="ay-th"></tr></thead><tbody id="ay-tb"></tbody></table></div>
@@ -528,6 +533,10 @@ table.ay{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numer
 #sayac b{display:block;font:600 130px/1 "Cormorant Garamond","Amiri",serif}
 #sayac small{display:block;font-size:19px;margin-top:10px;opacity:.85}
 </style>
+<div class="ov" id="kb-ov"><div class="box kb-box">
+<div class="kible"><svg viewBox="0 0 120 120"><g id="kb-kadran"><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="2"/><text x="60" y="17" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" opacity=".55">N</text><g id="kb-ok"><path d="M60 22l9 40H51z" fill="var(--ac)"/><path d="M60 98l-6-36h12z" fill="currentColor" opacity=".2"/><rect x="54" y="14" width="12" height="12" rx="2" fill="#1d1d1f" stroke="#c9a44c" stroke-width=".8"/><rect x="54" y="17" width="12" height="2" fill="#c9a44c"/></g></g><circle cx="60" cy="60" r="4" fill="currentColor" opacity=".6"/></svg>
+        <div><h3 data-i="qibla"></h3><p id="kb-der"></p><p id="kb-ipucu"></p><button class="gpsb" id="kb-canli" data-i="qlive" hidden></button></div></div>
+  <div class="row" style="margin-top:14px"><button class="btn p" id="kb-kapat"></button></div></div></div>
 <div class="ov" id="bil"><div class="box">
   <h2 id="bil-ad"></h2><small id="bil-ac"></small>
   <div class="bil-hz"><p id="bil-h2"></p><p id="bil-h1"></p><div class="bil-v" id="bil-v1"></div><p id="bil-h0"></p><div class="bil-v" id="bil-v0"></div></div>
@@ -788,7 +797,9 @@ function applyLang(){T=I18N[S.lang]||I18N.en;document.documentElement.lang=S.lan
   $("s-ara").placeholder=T.search;document.title="Qadam"}
 const GLY={dawn:'<circle cx="17" cy="24" r="7" fill="#f6b9a0"/><path d="M4 26h26" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',sun:'<circle cx="17" cy="17" r="8" fill="#f8d77a"/>',sun2:'<circle cx="17" cy="19" r="7.5" fill="#f2c26b"/>',dusk:'<circle cx="17" cy="24" r="7" fill="#ee8f97"/><path d="M4 26h26" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',moon:'<circle cx="17" cy="17" r="9" fill="#f4ecd8"/><circle cx="21" cy="14" r="8" fill="#1c2648"/>'};
 function renderV(){let tt=null;if(S.loc){const n=nowIn(S.loc.tz);tt=times(n.year,n.month,n.day)}
-  $("vakitler").innerHTML=VAKIT.map(v=>`<button class="vk${v.gece?" gece":""}" data-id="${v.id}" style="background:linear-gradient(160deg,${v.dk[0]},${v.dk[1]})"><svg viewBox="0 0 34 34">${GLY[v.g]}</svg><b>${esc(vName(v))}</b><span>${tt?hm(tt[v.ix])+" · ":""}${vParts(v).reduce((a,p)=>a+p[1],0)} ${esc(T.rakat)}</span></button>`).join("")}
+  $("vakitler").innerHTML=VAKIT.map(v=>`<button class="vk${v.gece?" gece":""}" data-id="${v.id}" style="background:linear-gradient(160deg,${v.dk[0]},${v.dk[1]})"><svg viewBox="0 0 34 34">${GLY[v.g]}</svg><b>${esc(vName(v))}</b><span>${tt?hm(tt[v.ix])+" · ":""}${vParts(v).reduce((a,p)=>a+p[1],0)} ${esc(T.rakat)}</span></button>`).join("")+kbKart()}
+function kbHes(lat,lng){const r=Math.PI/180,f1=lat*r,f2=21.4225*r,dl=(39.8262-lng)*r;return(Math.atan2(Math.sin(dl),Math.cos(f1)*Math.tan(f2)-Math.sin(f1)*Math.cos(dl))/r+360)%360}
+function kbKart(){if(!S.loc)return"";const a=kbHes(S.loc.lat,S.loc.lng);return`<button class="vk gece kbk" id="kbk" data-id="kible"><svg class="kbd" viewBox="0 0 120 120"><g class="kbr"><circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="3"/><text x="60" y="20" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor" opacity=".7">N</text><g transform="rotate(${a.toFixed(1)} 60 60)"><path d="M60 24l10 38H50z" fill="#e9b46a"/><path d="M60 96l-6-34h12z" fill="currentColor" opacity=".25"/><rect x="53" y="15" width="14" height="14" rx="2" fill="#0d0d0f" stroke="#e9b46a" stroke-width="1"/><rect x="53" y="19" width="14" height="2.5" fill="#e9b46a"/></g></g><circle cx="60" cy="60" r="4.5" fill="currentColor" opacity=".7"/></svg><b>${esc(T.qibla)}</b><span id="kbk-s"${window.kbL?' class="canli"':""}>${Math.round(a)}°</span></button>`}
 const monthName=(y,m)=>{try{return new Intl.DateTimeFormat(S.lang,{month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(Date.UTC(y,m-1,15)))}catch(e){return m+"/"+y}};
 const dateName=n=>{try{return new Intl.DateTimeFormat(S.lang,{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(Date.UTC(n.year,n.month-1,n.day)))}catch(e){return n.day+"."+n.month+"."+n.year}};
 let ayY,ayM,vtIv=0;
@@ -937,9 +948,18 @@ function renderKible(){kbA=kibleAci(S.loc.lat,S.loc.lng);$("kb-ok").setAttribute
   $("kb-der").textContent=fmt(T.qdeg,{d:Math.round(kbA)});let fr=true;try{fr=window.self!==window.top}catch(e){}const yok=fr||!("DeviceOrientationEvent" in window);$("kb-canli").hidden=yok||kbCanli;
   $("kb-ipucu").textContent=kbCanli?T.qhint:(yok?T.qfix:"")}
 function yon(e){let h=e.webkitCompassHeading;if(h==null&&e.absolute&&e.alpha!=null)h=360-e.alpha;if(h==null)return;
-  if(!kbCanli){kbCanli=true;renderKible()}$("kb-kadran").style.transform=`rotate(${-h}deg)`}
-$("kb-canli").onclick=async()=>{try{if(typeof DeviceOrientationEvent.requestPermission=="function"&&await DeviceOrientationEvent.requestPermission()!="granted")return}catch(e){return}
-  addEventListener("deviceorientationabsolute",yon);addEventListener("deviceorientation",yon)};
+  if(!S.loc)return;if(!kbCanli){kbCanli=true;window.kbL=true;renderKible();const q=$("kbk-s");if(q)q.classList.add("canli")}const t=`rotate(${-h}deg)`;$("kb-kadran").style.transform=t;
+  document.querySelectorAll(".kbr").forEach(g=>g.style.transform=t);const d=Math.abs(((kbHes(S.loc.lat,S.loc.lng)-h)%360+540)%360-180)<5;
+  const c=$("kbk");if(c)c.classList.toggle("hiza",d);document.querySelector(".kb-box .kible")?.classList.toggle("hiza",d)}
+let kbDin=false;const kbBagla=()=>{if(kbDin)return;kbDin=true;addEventListener("deviceorientationabsolute",yon);addEventListener("deviceorientation",yon)};
+const kbIzinIste=async()=>{try{if(typeof DeviceOrientationEvent=="undefined")return;if(typeof DeviceOrientationEvent.requestPermission=="function"){if(await DeviceOrientationEvent.requestPermission()!="granted")return;try{localStorage.setItem("kb-izin","1")}catch(e){}}kbBagla()}catch(e){}};
+function kbAc(){renderKible();$("kb-kapat").textContent=T.bKapat;$("kb-ov").classList.add("on");if(!kbCanli)kbIzinIste()}
+$("kb-kapat").onclick=()=>$("kb-ov").classList.remove("on");$("kb-ov").onclick=e=>{if(e.target.id=="kb-ov")$("kb-ov").classList.remove("on")};
+(()=>{let fr=true;try{fr=window.self!==window.top}catch(e){}if(fr||typeof DeviceOrientationEvent=="undefined")return;
+  if(typeof DeviceOrientationEvent.requestPermission!="function"){kbBagla();return}
+  const dok=()=>{let iz=null;try{iz=localStorage.getItem("kb-izin")}catch(e){}if(iz=="1"){const f=()=>{removeEventListener("touchend",f,true);kbIzinIste()};addEventListener("touchend",f,true)}};
+  try{DeviceOrientationEvent.requestPermission().then(r=>{r=="granted"?kbBagla():dok()},dok)}catch(e){dok()}})();
+$("kb-canli").onclick=kbIzinIste;
 $("vt-git").onclick=()=>sekme("ayar");
 $("ay-geri").onclick=()=>{if(--ayM<1){ayM=12;ayY--}vtAy()};$("ay-ileri").onclick=()=>{if(++ayM>12){ayM=1;ayY++}vtAy()};
 
@@ -1065,7 +1085,7 @@ async function start(pi,cd){
   const iv=setInterval(()=>{n--;if(n<=0){clearInterval(iv);$("hazir").classList.remove("on");show(nextIdx(-1,1))}else $("say").textContent=n},1000)}
 function openV(id){V=VAKIT.find(v=>v.id==id);$("sc-t").textContent=fmt(T.ptitle,{x:vName(V)});
   $("sc-list").innerHTML=vParts(V).map((p,k)=>`<button class="parca" data-p="${k}"><i>${k+1}</i><b>${esc(pName(p))}</b><span>${p[1]} ${esc(T.rakat)} ›</span></button>`).join("")+`<button class="tes-p" data-tes="1">${esc(T.tesbT)}</button>`;$("secim").classList.add("on")}
-$("vakitler").onclick=e=>{const b=e.target.closest(".vk");if(b)openV(b.dataset.id)};
+$("vakitler").onclick=e=>{const b=e.target.closest(".vk");if(!b)return;if(b.id=="kbk"){kbAc();return}openV(b.dataset.id)};
 $("sc-list").onclick=e=>{if(e.target.closest("[data-tes]")){start(-1,0);return}const b=e.target.closest("[data-p]");if(b)sesAcil();if(b)start(+b.dataset.p,5)};
 $("sc-x").onclick=()=>$("secim").classList.remove("on");
 $("bt-next").onclick=e=>{if(e.target.closest("#bt-go")){sesAcil();start(cp+1,4)}else if(e.target.closest("#bt-tes")){start(-1,0)}};
