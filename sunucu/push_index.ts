@@ -23,7 +23,7 @@ Deno.serve(async (req) => {
   if (path === "subscribe") {
     const s = b.sub;
     if (!s || !okEndpoint(s.endpoint) || !s.keys?.p256dh || !s.keys?.auth) return json({ error: "sub" }, 400);
-    const jobs = Array.isArray(b.jobs) ? b.jobs.slice(0, 80) : [];
+    const jobs = Array.isArray(b.jobs) ? b.jobs.slice(0, 160) : [];
     const now = Date.now(), max = now + 16 * 864e5;
     const rows = jobs.filter((j: any) => Number.isFinite(j.t) && j.t > now && j.t < max && typeof j.b === "string")
       .map((j: any) => ({ endpoint: s.endpoint, fire_at: new Date(j.t).toISOString(), body: String(j.b).slice(0, 200) }));

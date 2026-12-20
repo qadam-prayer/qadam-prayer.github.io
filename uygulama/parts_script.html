@@ -631,17 +631,17 @@ if(!S.loc&&!store.get("nz-onb",0)){sekme("namaz");tanisAc()}else{if(S.loc)store.
  const reg=async()=>{try{return await navigator.serviceWorker?.getRegistration()}catch(e){return null}};
  const isler=()=>{if(!S.loc)return[];const out=[],now=Date.now(),f=new Intl.DateTimeFormat("en-CA",{timeZone:S.loc.tz,year:"numeric",month:"2-digit",day:"2-digit"});
    for(let k=0;k<16;k++){const p=f.format(new Date(now+k*864e5)).split("-").map(Number),t=times(p[0],p[1],p[2]),z=tzOff(S.loc.tz,p[0],p[1],p[2]);
-     [0,2,3,4,5].forEach((ix,j)=>{const m=t[ix];if(!isFinite(m))return;const ep=Date.UTC(p[0],p[1]-1,p[2])+Math.round((m-z*60)*6e4);if(ep>now)out.push({t:ep,b:fmt(T.ntfB,{x:T.pr[j],t:hm(m)})})})}
-   const g=new Set();return out.filter(j=>!g.has(j.t)&&g.add(j.t)).sort((a,b)=>a.t-b.t).slice(0,75)};
+     [0,2,3,4,5].forEach((ix,j)=>{const m=t[ix];if(!isFinite(m))return;const ep=Date.UTC(p[0],p[1]-1,p[2])+Math.round((m-z*60)*6e4);if(ep>now)out.push({t:ep,b:fmt(T.ntfB,{x:T.pr[j],t:hm(m)})});const on=+S.ntfOn||0,eo=ep-on*6e4;if(on&&eo>now)out.push({t:eo,b:fmt(T.ntfOnB,{x:T.pr[j],n:on,t:hm(m)})})})}
+   const g=new Set();return out.filter(j=>!g.has(j.t)&&g.add(j.t)).sort((a,b)=>a.t-b.t).slice(0,160)};
  const gonder=async()=>{if(!S.ntf||!("Notification" in window)||Notification.permission!="granted")return;const r=await reg(),s=r&&await r.pushManager.getSubscription();if(!s)return;
    try{await fetch(PU+"subscribe",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({sub:s.toJSON(),jobs:isler()})})}catch(e){}};
  const ciz=async()=>{const r=await reg();if(!r||!("PushManager" in window)||!("Notification" in window)){w.hidden=!(r&&ios&&!sa);if(!w.hidden){cb.disabled=true;not.textContent=T.ntfIos}return}
-   w.hidden=false;cb.disabled=false;cb.checked=!!S.ntf&&Notification.permission=="granted";not.textContent=Notification.permission=="denied"?T.ntfNo:T.ntfS};
+   w.hidden=false;cb.disabled=false;cb.checked=!!S.ntf&&Notification.permission=="granted";$("ntf-on").hidden=!cb.checked;$("s-ntfon").innerHTML=radio("ntfon",[0,5,10,15,20,30].map(n=>[String(n),n?n+" "+T.dk:T.ntfKap]),String(+S.ntfOn||0));not.textContent=Notification.permission=="denied"?T.ntfNo:T.ntfS};
  cb.onchange=async()=>{if(cb.checked){try{const p=await Notification.requestPermission();if(p!="granted"){cb.checked=false;not.textContent=T.ntfNo;return}
      const r=await navigator.serviceWorker.ready;let s=await r.pushManager.getSubscription();if(!s)s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(VK)});
      S.ntf=true;save();await gonder();ciz()}catch(e){cb.checked=false;not.textContent=T.ntfNo}}
    else{S.ntf=false;save();const r=await reg(),s=r&&await r.pushManager.getSubscription();if(s){fetch(PU+"unsubscribe",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({endpoint:s.endpoint})}).catch(()=>{});s.unsubscribe().catch(()=>{})}ciz()}};
- let zt=0;const sset=store.set.bind(store);store.set=(k,v)=>{sset(k,v);if(k=="nz-set"&&S.ntf){clearTimeout(zt);zt=setTimeout(gonder,2500)}};
+ $("s-ntfon").onchange=e=>{S.ntfOn=+e.target.value;save()};let zt=0;const sset=store.set.bind(store);store.set=(k,v)=>{sset(k,v);if(k=="nz-set"&&S.ntf){clearTimeout(zt);zt=setTimeout(gonder,2500)}};
  document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible")gonder()});
  const al=applyLang;applyLang=function(){al.apply(this,arguments);try{ciz()}catch(e){}};
  ciz();setTimeout(ciz,1500);navigator.serviceWorker?.ready.then(()=>{ciz();gonder()});
