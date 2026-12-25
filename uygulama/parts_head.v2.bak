@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Namaz Rehberi</title>
+<meta name="claude:search" content="Telefonda kendi kendine akan bir namaz rehberi ve namaz vakitleri takvimi. Vakti ve sünnet ya da farz bölümünü seçip başlatıyorsunuz; bordo örtülü karakterin görseli sıradaki harekete yumuşakça geçerken okunacak dualar sırayla vurgulanıyor. Ayrı sekmede Mönchengladbach için günlük ve aylık ezan saatleri var.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f0e9,#151214);--ink:light-dark(#2a2427,#f1ebe5);--mute:light-dark(#8a8079,#9a908a);--card:light-dark(#fbf8f3,#201b1e);--line:light-dark(#e4dcd0,#2f282c);--ac:light-dark(#7a2335,#b8566a);--ac2:#c8b08a;--stage:#e1ded7}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#home{max-width:780px;margin:0 auto;padding:28px 18px 44px}
+#home h1{font:600 34px/1.05 "Cormorant Garamond",serif;margin:0 0 4px}
+.ust{margin:0 0 18px}.ust p{margin:0;color:var(--mute);font-size:15px}
+.vakitler{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+/*vk*/.vk{position:relative;overflow:hidden;border:1px solid transparent;border-radius:20px;padding:16px 14px 14px;text-align:left;min-height:124px;display:flex;flex-direction:column;justify-content:flex-end;color:#14213d;box-shadow:0 1px 2px rgba(20,33,61,.06),0 8px 24px -12px rgba(20,33,61,.25);transition:transform .2s}
+.vk.gece{color:#eef1f7}
+.vk b{font:600 28px/1 "Cormorant Garamond",serif}
+.vk span{font-size:13px;opacity:.8;margin-top:4px}
+.vk svg{position:absolute;right:12px;top:12px;width:34px;height:34px}
+.vk[aria-pressed=true]{border-color:var(--ac);outline:2.5px solid var(--ac);outline-offset:3px}
+.ayar{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 18px 14px}
+.ayar label{display:block;font-weight:600;margin-bottom:2px}
+.hiz{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;color:var(--mute);font-size:14px}
+.hiz input{width:100%;accent-color:var(--ac);height:44px}
+.hiz-ad{font-weight:800;color:var(--ac);font-size:15px;margin-left:6px}
+.ayar small{color:var(--mute);display:block}
+.chk{display:flex;gap:10px;align-items:center;margin-top:10px;min-height:44px;font-weight:400!important}
+.chk input{width:22px;height:22px;accent-color:var(--ac)}
+.not{color:var(--mute);font-size:14px;margin-top:16px}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--line);border-radius:16px;padding:4px;margin:0 0 22px}
+.tabs button{border:0;background:none;min-height:44px;border-radius:12px;font-weight:600;font-size:16px;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.vk em{font-style:normal;font-size:20px;font-weight:600;position:absolute;left:14px;top:14px;opacity:.85}
+.bugun{background:var(--ac);color:#fff;border-radius:24px;padding:20px 20px 10px}
+.yer2{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;opacity:.85}.yer2 b{font:600 24px/1 "Cormorant Garamond",serif;opacity:1}
+.sonraki{margin:18px 0 14px}.sonraki span{display:block;font-size:14px;opacity:.8}.sonraki b{display:block;font:600 46px/1.1 Figtree,sans-serif;letter-spacing:-.01em;font-variant-numeric:tabular-nums}.sonraki small{font-size:14px;opacity:.8}
+.gunluk{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.18)}
+.gunluk li{padding:10px 0;font-size:13px;opacity:.75}.gunluk li b{display:block;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}.gunluk li.su{opacity:1}.gunluk li.su b{color:#f3dfb8}
+.ayhead{display:flex;align-items:center;justify-content:space-between;margin:24px 0 8px}.ayhead b{font:600 26px/1 "Cormorant Garamond",serif}
+.ok{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:22px}
+table.ay{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+.ay th{font-weight:600;color:var(--mute);text-align:right;padding:6px 4px;font-size:12px}.ay th:first-child,.ay td:first-child{text-align:left}
+.ay td{padding:7px 4px;text-align:right;border-top:1px solid var(--line)}.ay tr.bu td{background:color-mix(in srgb,var(--ac) 12%,transparent);font-weight:700}
+.parca{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:16px;padding:14px 16px;margin-bottom:10px;min-height:60px}
+.parca i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.parca b{font-size:18px}.parca span{margin-left:auto;color:var(--mute);font-size:15px}
+.box input[type=range]{width:100%;accent-color:var(--ac);height:44px}
+.set{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 18px;margin-bottom:14px}
+.set>div{padding:14px 0;border-top:1px solid var(--line)}.set>div:first-child{border-top:0}
+.set h3{margin:0 0 8px;font-size:14px;font-weight:600;color:var(--mute)}
+.set select,.set input[type=search]{width:100%;font:inherit;font-size:16px;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:8px 12px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg label{flex:1 1 140px;display:flex;align-items:center;gap:8px;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg)}
+.seg input{accent-color:var(--ac);width:20px;height:20px}.seg label.off{opacity:.5}.seg small{color:var(--mute);margin-inline-start:auto;font-size:12px}
+.yerim{display:flex;align-items:center;gap:10px;margin-bottom:10px}.yerim b{font-size:18px}.yerim span{color:var(--mute);font-size:14px}
+.gpsb{min-height:46px;border-radius:12px;border:1px solid var(--ac);color:var(--ac);background:none;font-weight:600;padding:8px 14px;margin-bottom:10px;width:100%}
+#sonuc{list-style:none;margin:6px 0 0;padding:0;max-height:260px;overflow:auto}#sonuc button{width:100%;text-align:start;border:0;background:none;padding:11px 6px;border-bottom:1px solid var(--line);min-height:44px}#sonuc small{color:var(--mute)}
+.bos{background:var(--card);border:1px dashed var(--line);border-radius:20px;padding:22px;text-align:center;color:var(--mute)}.bos button{margin-top:12px}
+[dir=rtl] .ay th,[dir=rtl] .ay td{text-align:left}[dir=rtl] .ay th:first-child,[dir=rtl] .ay td:first-child{text-align:right}
+[dir=rtl] .vk{text-align:right}[dir=rtl] .vk svg{right:auto;left:12px}[dir=rtl] .parca{text-align:right}[dir=rtl] .parca span{margin-left:0;margin-right:auto}
+</style>
+<main id="home">
+  <header class="ust"><h1 data-i="title"></h1><p data-i="sub"></p></header>
+  <nav class="tabs" role="tablist"><button role="tab" data-t="namaz" data-i="tabPray"></button><button role="tab" data-t="vakit" data-i="tabTimes"></button><button role="tab" data-t="ayar" data-i="tabSet"></button></nav>
+  <section id="t-namaz">
+    <div class="vakitler" id="vakitler"></div>
+    <p class="not" data-i="tap"></p>
+  </section>
+  <section id="t-vakit" hidden>
+    <div id="vt-yok" class="bos"><p data-i="noLoc"></p><button class="btn p" id="vt-git" data-i="tabSet"></button></div>
+    <div id="vt-var">
+      <div class="bugun">
+        <div class="yer2"><b id="vt-yer"></b><span id="vt-tarih"></span></div>
+        <div class="sonraki"><span id="vt-sad"></span><b id="vt-say">--:--:--</b><small id="vt-saat"></small></div>
+        <ol class="gunluk" id="vt-gun"></ol>
+      </div>
+      <div class="ayhead"><button class="ok" id="ay-geri" aria-label="‹">‹</button><b id="ay-ad"></b><button class="ok" id="ay-ileri" aria-label="›">›</button></div>
+      <div class="scroll"><table class="ay"><thead><tr id="ay-th"></tr></thead><tbody id="ay-tb"></tbody></table></div>
+      <p class="not" id="vt-not"></p>
+    </div>
+  </section>
+  <section id="t-ayar" hidden>
+    <div class="set">
+      <div><h3 data-i="lang"></h3><select id="s-lang"></select></div>
+      <div><h3 data-i="loc"></h3><div class="yerim" id="s-yer"></div><button class="gpsb" id="s-gps" data-i="gps"></button><input type="search" id="s-ara" autocomplete="off"><ul id="sonuc"></ul><small class="not" id="s-gpserr" hidden data-i="gpsErr"></small></div>
+      <div><h3 data-i="method"></h3><select id="s-met"></select></div>
+      <div><h3 data-i="asr"></h3><div class="seg" id="s-asr"></div></div>
+    </div>
+    <div class="set">
+      <div><h3 data-i="mez"></h3><div class="seg" id="s-mez"></div></div>
+      <div><h3 data-i="chr"></h3><div class="seg" id="s-chr"></div></div>
+    </div>
+    <div class="set">
+      <div><h3><span data-i="speed"></span> <span class="hiz-ad" id="tempoOut"></span></h3>
+        <div class="hiz"><span data-i="slow"></span><input id="tempo" type="range" min="0.5" max="1.5" step="0.05" value="1"><span data-i="fast"></span></div>
+        <small class="not" data-i="speedHint"></small></div>
+      <div><label class="chk"><input id="tesbihat" type="checkbox"> <span data-i="tesb"></span></label></div>
+    </div>
+  </section>
+</main>
+
+<style>
+#run{position:fixed;inset:0;display:none;flex-direction:column;background:var(--bg)}
+#run.on{display:flex}
+.bar{display:flex;align-items:baseline;gap:10px;padding:10px 18px 8px;font-size:14px;color:var(--mute);border-bottom:1px solid var(--line);background:var(--card)}
+.bar b{font:600 22px/1 "Cormorant Garamond",serif;color:var(--ink)}.bar .yer{margin-left:auto;font-weight:600;color:var(--ink)}
+.prog{height:3px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .6s}
+.panes{flex:1;display:grid;grid-template-rows:1fr 1fr;min-height:0}
+@media (orientation:landscape){.panes{grid-template-rows:none;grid-template-columns:1.1fr 1fr}}
+#yazi{overflow:hidden;padding:0 18px;order:2;mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+@media (orientation:landscape){#yazi{order:1}}
+#akis{padding:42vh 0}
+.sec{font-size:13px;color:var(--mute);font-weight:600;margin:28px 0 8px 14px;display:flex;align-items:center;gap:10px}
+.sec::after{content:"";flex:1;height:1px;background:var(--line)}
+[dir=rtl] .ln .t{left:auto;right:0}
+.ln{font-size:22px;line-height:1.3;font-weight:600;padding:9px 14px;border-radius:14px;margin:2px 0;transition:background .35s,color .35s,opacity .35s,transform .35s;opacity:.42;position:relative;overflow:hidden;transform-origin:left center}
+.ln.lbl::before{content:attr(data-l);display:block;font-size:12px;font-weight:600;color:var(--mute);margin-bottom:1px}
+.ln.info{font-size:16px;font-weight:400;color:var(--mute)}
+.ln.past{opacity:.2}
+.ln.t3{display:flex;align-items:center;justify-content:space-between;gap:10px}.ln.t3 .sy{flex:none;font-size:15px;padding:3px 10px}.ln.t3.cur{font-size:23px}
+.sy{display:inline-block;white-space:nowrap;margin-left:8px;font-size:.62em;font-weight:600;padding:1px 8px;border-radius:99px;background:color-mix(in srgb,currentColor 14%,transparent);vertical-align:middle}
+.ln.cur{opacity:1;background:var(--ac);color:#fff;font-size:25px;box-shadow:0 12px 28px -14px var(--ac)}
+.ln.cur.lbl::before{color:rgba(255,255,255,.75)}
+.ln.info.cur{background:var(--card);color:var(--ink);font-size:19px;box-shadow:inset 0 0 0 1px var(--line)}
+.ln .t{position:absolute;left:0;bottom:0;height:3px;background:rgba(255,255,255,.7);width:0}
+.ln.info .t{background:var(--ac2)}
+#sahne{position:relative;order:1;background:var(--stage);overflow:hidden}
+@media (orientation:landscape){#sahne{order:2}}
+#sahne{background:#e1ded7!important}
+#sahne img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;opacity:0;transition:opacity var(--fd,1.3s) cubic-bezier(.45,0,.25,1),filter var(--fd,1.3s) ease;filter:blur(1.5px);-webkit-mask-image:radial-gradient(ellipse 50% 58% at 50% 56%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 50% 58% at 50% 56%,#000 62%,transparent 100%)}
+#sahne img.on{opacity:1;filter:none}
+#sahne .nefes{position:absolute;inset:6px 0 0;transform-origin:50% 92%;animation:nefes 5s ease-in-out infinite}
+@keyframes nefes{50%{transform:scale(1.012)}}
+#sahne img.gir{animation:otur 1.6s cubic-bezier(.25,.6,.2,1)}
+@keyframes otur{from{transform:scale(1.012)}to{transform:none}}
+</style>
+<section id="run">
+  <div class="bar"><b id="rvakit"></b><span id="rpart"></span><span class="yer" id="ryer"></span></div>
+  <div class="prog"><i id="rprog"></i></div>
+  <div class="panes">
+    <div id="yazi"><div id="akis"></div></div>
+    <div id="sahne"><div class="nefes"><img id="ia" alt=""><img id="ib" alt=""></div></div>
+  </div>
+</section>
+
+<style>
+.ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(8,12,24,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:5;padding:16px}
+.ov.on{display:flex}
+.box{background:var(--card);border-radius:24px;padding:22px;width:min(460px,100%);max-height:92vh;overflow:auto;box-shadow:0 30px 60px -20px rgba(0,0,0,.4)}
+.box h2{margin:0 0 14px;font:600 30px/1 "Cormorant Garamond",serif}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.btn{flex:1;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--bg);font-weight:600;padding:8px 10px}
+.btn.p{background:var(--ac);color:#fff;border:0}
+.box small{color:var(--mute)}
+.box p{margin:14px 0 6px;font-weight:600}
+#sayac{text-align:center;color:#fff}
+#sayac b{display:block;font:600 130px/1 "Cormorant Garamond",serif}
+#sayac small{display:block;font-size:19px;margin-top:10px;opacity:.85}
+</style>
+<div class="ov" id="durdu">
+  <div class="box">
+    <h2 data-i="paused"></h2>
+    <div class="row"><button class="btn p" id="devam" data-i="resume"></button></div>
+    <div class="row"><button class="btn" id="geri" data-i="prev"></button><button class="btn" id="ileri" data-i="next"></button></div>
+    <p><span data-i="speed"></span>: <span id="hizyaz" style="color:var(--ac)"></span></p>
+    <div class="hiz"><span data-i="slow"></span><input id="tempo2" type="range" min="0.5" max="1.5" step="0.05" value="1"><span data-i="fast"></span></div>
+    <div class="row"><button class="btn" id="cik" data-i="exit"></button></div>
+  </div>
+</div>
+<div class="ov" id="secim"><div class="box"><h2 id="sc-t"></h2><div id="sc-list"></div><div class="row"><button class="btn" id="sc-x" data-i="cancel"></button></div></div></div>
+<div class="ov" id="bitti"><div class="box"><h2 id="bt-t"></h2><div id="bt-next"></div><div class="row"><button class="btn" id="bt-home" data-i="home"></button></div></div></div>
+<div class="ov" id="hazir"><div id="sayac"><b id="say">5</b><small data-i="place"></small></div></div>
+

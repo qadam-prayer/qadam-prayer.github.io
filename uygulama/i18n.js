@@ -204,21 +204,21 @@ sq:["Lexim me zë (arabisht)","Përdor zërin arab të integruar të telefonit. 
 sw:["Soma kwa sauti (Kiarabu)","Hutumia sauti ya Kiarabu iliyo ndani ya simu. Ni sauti ya mashine; tajwidi si kamili, ni msaada wa kujifunza.","Hakuna sauti ya Kiarabu kwenye kifaa hiki. Pakua kwenye mipangilio ya maandishi-kwa-sauti.","Jaribu sauti"]
 };const I=window.I18N;for(const l in X)if(I[l]){const[a,b,c,d]=X[l];Object.assign(I[l],{ses:a,sesNot:b,sesYok:c,sesDene:d})}})();
 ;(function(){const X={
-tr:["Sesli okuma","Kur'an bölümleri (Fâtiha, sureler, Âyetel Kürsî) gerçek hafız sesiyle okunur.","Diğer duaları telefonun sesiyle oku (makine sesi)"],
-en:["Read aloud","Qur'an parts (Al-Fatiha, surahs, Ayat al-Kursi) are recited by a real reciter.","Read other prayers with the phone's voice (machine voice)"],
-de:["Vorlesen","Die Koranteile (Al-Fatiha, Suren, Ayat al-Kursi) werden von einem echten Rezitator gelesen.","Andere Gebete mit der Handystimme lesen (Computerstimme)"],
-ar:["القراءة الصوتية","تُتلى أجزاء القرآن (الفاتحة والسور وآية الكرسي) بصوت قارئ حقيقي.","اقرأ الأدعية الأخرى بصوت الهاتف (صوت آلي)"],
-fr:["Lecture à voix haute","Les parties du Coran (Al-Fatiha, sourates, Ayat al-Kursi) sont récitées par un vrai récitateur.","Lire les autres invocations avec la voix du téléphone (voix de synthèse)"],
-id:["Bacakan","Bagian Al-Qur'an (Al-Fatihah, surah, Ayat Kursi) dibacakan oleh qari sungguhan.","Bacakan doa lain dengan suara ponsel (suara mesin)"],
-ms:["Baca kuat","Bahagian al-Quran (Al-Fatihah, surah, Ayat Kursi) dibaca oleh qari sebenar.","Baca doa lain dengan suara telefon (suara mesin)"],
-ur:["آواز سے پڑھنا","قرآن کے حصے (فاتحہ، سورتیں، آیت الکرسی) حقیقی قاری کی آواز میں ہیں۔","باقی دعائیں فون کی آواز میں پڑھیں (مشینی آواز)"],
-bn:["উচ্চস্বরে পড়া","কুরআনের অংশ (ফাতিহা, সূরা, আয়াতুল কুরসি) প্রকৃত কারীর কণ্ঠে।","অন্য দোয়া ফোনের কণ্ঠে পড়ুন (যান্ত্রিক কণ্ঠ)"],
-fa:["خواندن با صدا","بخش‌های قرآن (فاتحه، سوره‌ها، آیة‌الکرسی) با صدای قاری واقعی تلاوت می‌شود.","دعاهای دیگر را با صدای گوشی بخوان (صدای ماشینی)"],
-ru:["Чтение вслух","Части Корана (Аль-Фатиха, суры, Аят аль-Курси) читает настоящий чтец.","Читать другие молитвы голосом телефона (синтезированный голос)"],
-es:["Leer en voz alta","Las partes del Corán (Al-Fatiha, suras, Ayat al-Kursi) las recita un recitador real.","Leer las demás oraciones con la voz del teléfono (voz sintética)"],
-bs:["Čitanje naglas","Dijelove Kur'ana (Fatiha, sure, Ajetul-kursija) uči pravi učač.","Ostale dove čitaj glasom telefona (mašinski glas)"],
-sq:["Lexim me zë","Pjesët e Kuranit (Fatiha, suret, Ajetul Kursij) i lexon një lexues i vërtetë.","Lexo lutjet e tjera me zërin e telefonit (zë makinerie)"],
-sw:["Soma kwa sauti","Sehemu za Qur'ani (Al-Fatiha, sura, Ayatul Kursi) zinasomwa na msomaji halisi.","Soma dua nyingine kwa sauti ya simu (sauti ya mashine)"]
+tr:["Sesli okuma","Bütün dualar ve sureler Arapça olarak sesli okunur.","Diğer duaları telefonun sesiyle oku (makine sesi)"],
+en:["Read aloud","All prayers and surahs are read aloud in Arabic.","Read other prayers with the phone's voice (machine voice)"],
+de:["Vorlesen","Alle Gebete und Suren werden auf Arabisch vorgelesen.","Andere Gebete mit der Handystimme lesen (Computerstimme)"],
+ar:["القراءة الصوتية","تُقرأ جميع الأدعية والسور بصوت مسموع بالعربية.","اقرأ الأدعية الأخرى بصوت الهاتف (صوت آلي)"],
+fr:["Lecture à voix haute","Toutes les invocations et sourates sont lues à voix haute en arabe.","Lire les autres invocations avec la voix du téléphone (voix de synthèse)"],
+id:["Bacakan","Semua doa dan surah dibacakan dalam bahasa Arab.","Bacakan doa lain dengan suara ponsel (suara mesin)"],
+ms:["Baca kuat","Semua doa dan surah dibacakan dalam bahasa Arab.","Baca doa lain dengan suara telefon (suara mesin)"],
+ur:["آواز سے پڑھنا","تمام دعائیں اور سورتیں عربی میں آواز سے پڑھی جاتی ہیں۔","باقی دعائیں فون کی آواز میں پڑھیں (مشینی آواز)"],
+bn:["উচ্চস্বরে পড়া","সব দোয়া ও সূরা আরবিতে উচ্চস্বরে পড়া হয়।","অন্য দোয়া ফোনের কণ্ঠে পড়ুন (যান্ত্রিক কণ্ঠ)"],
+fa:["خواندن با صدا","همهٔ دعاها و سوره‌ها به عربی با صدا خوانده می‌شوند.","دعاهای دیگر را با صدای گوشی بخوان (صدای ماشینی)"],
+ru:["Чтение вслух","Все молитвы и суры читаются вслух на арабском.","Читать другие молитвы голосом телефона (синтезированный голос)"],
+es:["Leer en voz alta","Todas las oraciones y suras se leen en voz alta en árabe.","Leer las demás oraciones con la voz del teléfono (voz sintética)"],
+bs:["Čitanje naglas","Sve dove i sure čitaju se naglas na arapskom.","Ostale dove čitaj glasom telefona (mašinski glas)"],
+sq:["Lexim me zë","Të gjitha lutjet dhe suret lexohen me zë në arabisht.","Lexo lutjet e tjera me zërin e telefonit (zë makinerie)"],
+sw:["Soma kwa sauti","Dua zote na sura zinasomwa kwa sauti kwa Kiarabu.","Soma dua nyingine kwa sauti ya simu (sauti ya mashine)"]
 };const I=window.I18N;for(const l in X)if(I[l]){const[a,b,c]=X[l];Object.assign(I[l],{ses:a,sesNot:b,robotL:c})}})();
 ;(function(){const X={
 tr:["Kur'an","Fâtiha ve Amme cüzü — hafız sesi ve meal. Bir sureye dokun, dinlemeye başla; bir ayete dokunursan oradan devam eder.","Meal"],

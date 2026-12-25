@@ -1,0 +1,270 @@
+<script src="i18n.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=(s,o)=>s.replace(/\{(\w)\}/g,(_,k)=>o[k]??"");
+/* ---------- ayarlar ---------- */
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const S=Object.assign({lang:null,loc:null,method:"auto",asr:"auto"},store.get("nz-set",{}));
+if(!S.lang){const n=(navigator.language||"tr").slice(0,2);S.lang=I18N[n]?n:"en"}
+// önceki sürümü kullanan için konumu koru
+if(!S.loc&&store.get("nz-tempo2",null)!=null)S.loc={n:"Mönchengladbach",cc:"DE",lat:51.185,lng:6.442,tz:"Europe/Berlin"};
+const save=()=>store.set("nz-set",S);
+let T=I18N[S.lang];
+const t=k=>T[k]??I18N.en[k]??k;
+
+/* ---------- namaz yapısı ---------- */
+const VAKIT=[
+ {id:"sabah",ix:0,sky:["#f4d8cf","#e8e6f3"],g:"dawn",parts:[["s",2,"sabah namazının sünnetini"],["f",2,"sabah namazının farzını"]]},
+ {id:"ogle",ix:2,sky:["#dbe9f5","#f6f1e6"],g:"sun",parts:[["s1",4,"öğle namazının ilk sünnetini","m"],["f",4,"öğle namazının farzını"],["s2",2,"öğle namazının son sünnetini"]]},
+ {id:"ikindi",ix:3,sky:["#f2e3c9","#f6f1e8"],g:"sun2",parts:[["s",4,"ikindi namazının sünnetini","g"],["f",4,"ikindi namazının farzını"]]},
+ {id:"aksam",ix:4,sky:["#e9cfdc","#d4d9ee"],g:"dusk",parts:[["f",3,"akşam namazının farzını"],["s",2,"akşam namazının sünnetini"]]},
+ {id:"yatsi",ix:5,sky:["#1c2648","#0f1530"],g:"moon",gece:1,parts:[["s1",4,"yatsı namazının ilk sünnetini","g"],["f",4,"yatsı namazının farzını"],["s2",2,"yatsı namazının son sünnetini"],["w",3,"vitir namazını","v"]]}
+];
+const vName=v=>T.pr[VAKIT.indexOf(v)];
+const pName=p=>T.parts[p[0]];
+const D={
+ subhaneke:["Subhaneke Allahumme wa bi7amdik","Wa tabarakasmuk","Wa ta3ala jadduk","Wa la ilaha ğayruk"],
+ euzu:["A3uzu billahi mineş-şeytanirracim"],
+ besmele:["Bismillahirra7manirra7im"],
+ fatiha:["El7amdu lillahi rabbil 3alemin","Erra7manirra7im","Maliki yawmiddin","İyyaka na3budu wa iyyaka neste3in","İhdinas-sıratal-mustaqim","Sıratallezine en3amta 3aleyhim","Ğayrilmağdubi 3aleyhim walad-dallin","Amin"],
+ ihlas:["Qul huwallahu a7ad","Allahus-samed","Lam yalid wa lam yulad","Wa lam yakul-lahu kufuwan a7ad"],
+ felak:["Qul a3uzu birabbil-falaq","Min şarri ma 5alaq","Wa min şarri ğasiqin iza waqab","Wa min şarrin-naffasati fil-3uqad","Wa min şarri 7asidin iza 7asad"],
+ nas:["Qul a3uzu birabbin-nas","Malikin-nas","İlahin-nas","Min şarril-waswasil-5annas","Allazi yuwaswisu fi sudurin-nas","Minal-jinnati wan-nas"],
+ tehiyyat:["Ette7iyyatu lillahi was-salawatu wat-tayyibat","Assalamu 3alayka ayyuhan-nabiyyu wa ra7matullahi wa barakatuh","Assalamu 3alayna wa 3ala 3ibadillahis-salihin","Eşhedu en la ilaha illallah","Wa eşhedu enne Mu7ammeden 3abduhu wa rasuluh"],
+ salli:["Allahumme salli 3ala Mu7ammedin wa 3ala ali Mu7ammed","Kema salleyta 3ala İbrahime wa 3ala ali İbrahim","İnneke 7amidun mejid"],
+ barik:["Allahumme barik 3ala Mu7ammedin wa 3ala ali Mu7ammed","Kema barakta 3ala İbrahime wa 3ala ali İbrahim","İnneke 7amidun mejid"],
+ rabbena:["Rabbena atina fid-dunya 7asaneten","Wa fil-a5irati 7asaneten","Wa qina 3azaban-nar"],
+ rabbenagfir:["Rabbenağfir li wa liwalidayya","Wa lil-mu^minine yawma yaqumul-7isab"],
+ kunut1:["Allahumme inna nasta3inuka wa nastağfiruka wa nastahdik","Wa nu^minu bika wa natubu ilayk","Wa natawakkalu 3alayk","Wa nusni 3alaykal-5ayra kullahu naşkuruk","Wa la nakfuruka wa na5la3u wa natruku man yafjuruk"],
+ kunut2:["Allahumme iyyaka na3budu","Wa laka nusalli wa nasjudu","Wa ilayka nas3a wa na7fidu","Narju ra7mataka wa na5şa 3azabak","İnna 3azabaka bil-kuffari mul7iq"],
+ ayet:["Allahu la ilaha illa huwal-7ayyul-qayyum","La ta^5uzuhu sinatun wa la nawm","Lahu ma fis-samawati wa ma fil-^ard","Man zallazi yaşfa3u 3indahu illa bi iznih","Ya3lamu ma bayna aydihim wa ma 5alfahum","Wa la yu7ituna bi şay^im-min 3ilmihi illa bima şa^","Wasi3a kursiyyuhus-samawati wal-^ard","Wa la ya^uduhu 7ifzuhuma wa huwal-3aliyyul-3azim"]
+};
+const ADN={
+ tr:{subhaneke:"Sübhaneke",euzu:"Eûzü",besmele:"Besmele",fatiha:"Fâtiha",ihlas:"İhlâs",felak:"Felak",nas:"Nâs",tehiyyat:"Ettehiyyatü",salli:"Salli",barik:"Bârik",rabbena:"Rabbena âtina",rabbenagfir:"Rabbenağfir",kunut1:"Kunut 1",kunut2:"Kunut 2",ayet:"Âyetel Kürsî"},
+ lat:{subhaneke:"Thana (Subhanaka)",euzu:"Ta'awwudh",besmele:"Basmala",fatiha:"Al-Fatiha",ihlas:"Al-Ikhlas",felak:"Al-Falaq",nas:"An-Nas",tehiyyat:"Tashahhud",salli:"Salat Ibrahimiyya 1",barik:"Salat Ibrahimiyya 2",rabbena:"Rabbana atina",rabbenagfir:"Rabbana-ghfir li",kunut1:"Qunut 1",kunut2:"Qunut 2",ayet:"Ayat al-Kursi"},
+ ara:{subhaneke:"دعاء الاستفتاح",euzu:"الاستعاذة",besmele:"البسملة",fatiha:"الفاتحة",ihlas:"الإخلاص",felak:"الفلق",nas:"الناس",tehiyyat:"التشهد",salli:"الصلاة الإبراهيمية ١",barik:"الصلاة الإبراهيمية ٢",rabbena:"ربنا آتنا",rabbenagfir:"ربنا اغفر لي",kunut1:"القنوت ١",kunut2:"القنوت ٢",ayet:"آية الكرسي"}};
+const AD=()=>S.lang=="tr"?ADN.tr:["ar","ur","fa"].includes(S.lang)?ADN.ara:ADN.lat;
+
+/* ---------- akış ---------- */
+let L=[],pose="niyet",part=0,rk="";
+const sec=x=>L.push({k:"sec",t:x});
+const say=(x,p,o={})=>{if(p)pose=p;L.push({k:"say",t:x,pose,part,rk,...o})};
+const sil=(p,s=1.3)=>{if(p)pose=p;L.push({k:"sil",t:"",s,pose,part,rk})};
+const info=(x,p)=>{if(p)pose=p;L.push({k:"info",t:x,pose,part,rk})};
+const dua=(key,p)=>D[key].forEach((x,i)=>say(x,p,i?{}:{l:AD()[key]}));
+const x3=x=>{for(let i=1;i<=3;i++)say(x,0,{t3:1,rep:i})};
+function rekat(n,o={}){
+  rk=fmt(T.rk,{n});sec(rk);
+  if(o.first){sil("tekbir",1.1);say("Allahu Ekber");sil("kiyam",1)}
+  if(o.first||o.subh){dua("subhaneke","kiyam");dua("euzu")}
+  dua("besmele","kiyam");dua("fatiha");
+  if(o.sure)dua(o.sure);
+  if(o.kunut){sil("tekbir",1);say("Allahu Ekber");sil("kiyam",1);dua("kunut1");dua("kunut2")}
+  say("Allahu Ekber","ruku");x3("Sub7ana Rabbiyal-3azim");
+  say("Semi3allahu liman 7amidah","kavma");say("Rabbana lakal-7amd");
+  say("Allahu Ekber","secde",{s:2.8,fix:1});x3("Sub7ana Rabbiyal-a3la");
+  say("Allahu Ekber","celse",{s:1.3});sil(0,.5);
+  say("Allahu Ekber","secde",{s:1.4});x3("Sub7ana Rabbiyal-a3la");
+  const e=o.end||"stand";
+  if(e=="stand")say("Allahu Ekber","kiyam",{s:3.2,fix:1});
+  else if(e=="kisa"||e=="uzun"){say("Allahu Ekber","kade");dua("tehiyyat");if(e=="uzun"){dua("salli");dua("barik")}say("Allahu Ekber","kiyam",{s:3.2,fix:1})}
+  else{say("Allahu Ekber","kade");["tehiyyat","salli","barik","rabbena","rabbenagfir"].forEach(k=>dua(k));
+    sil("selamR",1);say("Assalamu 3alaykum wa ra7matullah");sil("selamL",1);say("Assalamu 3alaykum wa ra7matullah");sil("kade",.8)}
+}
+function build(v,only,tes){
+  L=[];part=0;
+  v.parts.forEach((p,pi)=>{if(pi!=only)return;const[,n,niy,tip]=p;
+    part=pi;rk="";sec(pName(p)+" · "+n+" "+T.rakat);
+    info(S.lang=="tr"?"Niyet ettim Allah rızası için "+niy+" kılmaya.":fmt(NIYET[S.lang],{p:vName(v),k:pName(p)}),"niyet");
+    if(n==2){rekat(1,{first:1,sure:"ihlas"});rekat(2,{sure:"felak",end:"son"})}
+    else if(tip=="v"){rekat(1,{first:1,sure:"ihlas"});rekat(2,{sure:"felak",end:"kisa"});rekat(3,{sure:"nas",kunut:1,end:"son"})}
+    else if(n==3){rekat(1,{first:1,sure:"ihlas"});rekat(2,{sure:"felak",end:"kisa"});rekat(3,{end:"son"})}
+    else if(tip=="m"){rekat(1,{first:1,sure:"ihlas"});rekat(2,{sure:"felak",end:"kisa"});rekat(3,{sure:"nas"});rekat(4,{sure:"nas",end:"son"})}
+    else if(tip=="g"){rekat(1,{first:1,sure:"ihlas"});rekat(2,{sure:"felak",end:"uzun"});rekat(3,{subh:1,sure:"ihlas"});rekat(4,{sure:"felak",end:"son"})}
+    else{rekat(1,{first:1,sure:"ihlas"});rekat(2,{sure:"felak",end:"kisa"});rekat(3,{});rekat(4,{end:"son"})}
+    rk="";
+  });
+  if(tes){part=only;rk="";sec(T.tesbT);say("Allahumme entas-salamu wa minkas-salam","kade");say("Tabarakta ya zal-jalali wal-ikram");dua("ayet");
+    say("Sub7anallah  ×33",0,{s:30});say("El7amdulillah  ×33",0,{s:30});say("Allahu Ekber  ×33",0,{s:30});say("Amin","dua",{s:8})}
+}
+
+/* ---------- görseller ---------- */
+const IMG={niyet:"kavma",kavma:"kavma",kiyam:"kiyam",tekbir:"tekbir",ruku:"ruku",secde:"secde",celse:"kade",kade:"kade",selamR:"selamR",selamL:"selamL",dua:"kade"};
+Object.values(IMG).forEach(n=>{const i=new Image();i.src="poses/"+n+".jpg"});
+const VIA={"secde>kiyam":["ruku"],"kade>kiyam":["ruku"],"kavma>secde":["kade"]};
+let front=0,shown="",lastN="niyet",pq=[],pt=0;
+function fade(f,ms){if(f==shown)return;shown=f;
+  const a=$(front?"ia":"ib"),b=$(front?"ib":"ia");$("sahne").style.setProperty("--fd",ms+"ms");
+  a.src="poses/"+f+".jpg";a.classList.remove("gir");void a.offsetWidth;a.classList.add("on","gir");b.classList.remove("on");front^=1}
+function setPose(n){clearTimeout(pt);const via=VIA[lastN+">"+n]||[];lastN=n;pq=[...via,n].map(x=>IMG[x]||"kiyam");
+  const step=()=>{const f=pq.shift();fade(f,pq.length?1100:1300);if(pq.length)pt=setTimeout(step,1050)};step()}
+
+/* ---------- vakit hesabı (dünya geneli) ---------- */
+const METHODS={
+ diyanet:{n:"Diyanet",f:18,i:16,hl:[.205,.18],off:[0,-7,5,4,7,0]},
+ mwl:{n:"Muslim World League",f:18,i:17},
+ isna:{n:"ISNA",f:15,i:15},
+ egypt:{n:"Egyptian General Authority",f:19.5,i:17.5},
+ makkah:{n:"Umm al-Qura",f:18.5,im:90},
+ karachi:{n:"Univ. of Islamic Sciences, Karachi",f:18,i:18},
+ tehran:{n:"Inst. of Geophysics, Tehran",f:17.7,i:14,mg:4.5},
+ jakim:{n:"JAKIM (Malaysia)",f:20,i:18},
+ kemenag:{n:"Kemenag (Indonesia)",f:20,i:18},
+ muis:{n:"MUIS (Singapore)",f:20,i:18}
+};
+const EU="DE AT CH NL BE FR DK SE NO GB IT ES LU FI IE PL CZ HU GR BG RO SK SI HR PT".split(" ");
+function autoMethod(cc){if(cc=="TR"||(S.lang=="tr"&&EU.includes(cc)))return"diyanet";
+  if(["SA","YE","AE","QA","KW","BH","OM"].includes(cc))return"makkah";if(["US","CA"].includes(cc))return"isna";
+  if(["EG","SD","LY","SY","LB","IQ","JO","PS","DZ","TN","MA"].includes(cc))return"egypt";if(["PK","IN","BD","AF"].includes(cc))return"karachi";
+  if(cc=="IR")return"tehran";if(cc=="MY")return"jakim";if(cc=="ID")return"kemenag";if(["SG","BN"].includes(cc))return"muis";return"mwl"}
+const curMethod=()=>S.loc?(S.method=="auto"?autoMethod(S.loc.cc):S.method):"mwl";
+const curAsr=()=>S.asr=="auto"?(S.loc&&["PK","IN","BD","AF"].includes(S.loc.cc)?2:1):+S.asr;
+function tzOff(tz,y,m,d){try{const dt=new Date(Date.UTC(y,m-1,d,12));const p={};new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric"}).formatToParts(dt).forEach(x=>p[x.type]=+x.value);return(Date.UTC(p.year,p.month-1,p.day,p.hour%24,p.minute)-dt)/36e5}catch(e){return -new Date(y,m-1,d,12).getTimezoneOffset()/60}}
+function nowIn(tz){const d=new Date();try{const p={};new Intl.DateTimeFormat("en-GB",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",second:"numeric"}).formatToParts(d).forEach(x=>p[x.type]=+x.value);return p}catch(e){return{year:d.getFullYear(),month:d.getMonth()+1,day:d.getDate(),hour:d.getHours(),minute:d.getMinutes(),second:d.getSeconds()}}}
+const VT=(()=>{const Rd=Math.PI/180,sn=d=>Math.sin(d*Rd),cs=d=>Math.cos(d*Rd),tn=d=>Math.tan(d*Rd),as=x=>Math.asin(x)/Rd,ac=x=>Math.acos(x)/Rd,at2=(y,x)=>Math.atan2(y,x)/Rd,acot=x=>Math.atan(1/x)/Rd,fa=a=>((a%360)+360)%360,fh=h=>((h%24)+24)%24;
+  const jul=(y,m,d)=>{if(m<=2){y--;m+=12}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5};
+  const sun=jd=>{const D=jd-2451545,g=fa(357.529+.98560028*D),q=fa(280.459+.98564736*D),L=fa(q+1.915*sn(g)+.02*sn(2*g)),e=23.439-.00000036*D,RA=at2(cs(e)*sn(L),cs(L))/15;return{decl:as(sn(e)*sn(L)),eqt:q/15-fh(RA)}};
+  return function(y,m,d,loc,M,af){const LAT=loc.lat,LNG=loc.lng,JD=jul(y,m,d)-LNG/360,mid=x=>fh(12-sun(JD+x).eqt);
+    const sat=(a,x,ccw)=>{const s=sun(JD+x),n=mid(x),T=ac((-sn(a)-sn(s.decl)*sn(LAT))/(cs(s.decl)*cs(LAT)))/15;return n+(ccw?-T:T)};
+    const asr=x=>{const s=sun(JD+x);return sat(-acot(af+tn(Math.abs(LAT-s.decl))),x)};
+    let r={f:5,r:6,z:12,a:13,s:18,m:18,i:18};
+    for(let k=0;k<2;k++){const p=x=>r[x]/24;r={f:sat(M.f,p("f"),1),r:sat(.833,p("r"),1),z:mid(p("z")),a:asr(p("a")),s:sat(.833,p("s")),m:M.mg?sat(M.mg,p("m")):0,i:M.i?sat(M.i,p("i")):0}}
+    const night=24-(r.s-r.r),hl=M.hl||[M.f/60,(M.i||17)/60];
+    if(isNaN(r.f)||r.f<r.r-hl[0]*night)r.f=r.r-hl[0]*night;
+    const mg=M.mg&&!isNaN(r.m)?r.m:r.s;
+    if(M.im)r.i=mg+M.im/60;else if(isNaN(r.i)||r.i>r.s+hl[1]*night)r.i=r.s+hl[1]*night;
+    const z=tzOff(loc.tz,y,m,d)-LNG/15,off=M.off||[0,0,0,0,0,0];
+    return[r.f,r.r,r.z,r.a,mg,r.i].map((h,k)=>Math.round((h+z)*60+off[k]))}})();
+const times=(y,m,d)=>{let M=METHODS[curMethod()];if(M===METHODS.diyanet&&S.loc.cc=="TR")M={...M,i:17};return VT(y,m,d,S.loc,M,curAsr())};
+const hm=m=>{m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
+
+/* ---------- metinleri uygula ---------- */
+function applyLang(){T=I18N[S.lang]||I18N.en;document.documentElement.lang=S.lang;document.documentElement.dir=T.dir;
+  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
+  $("s-ara").placeholder=T.search;document.title=T.title}
+const GLY={dawn:'<circle cx="17" cy="24" r="7" fill="#f6b9a0"/><path d="M4 26h26" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',sun:'<circle cx="17" cy="17" r="8" fill="#f8d77a"/>',sun2:'<circle cx="17" cy="19" r="7.5" fill="#f2c26b"/>',dusk:'<circle cx="17" cy="24" r="7" fill="#ee8f97"/><path d="M4 26h26" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',moon:'<circle cx="17" cy="17" r="9" fill="#f4ecd8"/><circle cx="21" cy="14" r="8" fill="#1c2648"/>'};
+function renderV(){let tt=null;if(S.loc){const n=nowIn(S.loc.tz);tt=times(n.year,n.month,n.day)}
+  $("vakitler").innerHTML=VAKIT.map(v=>`<button class="vk${v.gece?" gece":""}" data-id="${v.id}" style="background:linear-gradient(160deg,${v.sky[0]},${v.sky[1]})"><svg viewBox="0 0 34 34">${GLY[v.g]}</svg><b>${esc(vName(v))}</b><span>${tt?hm(tt[v.ix])+" · ":""}${v.parts.reduce((a,p)=>a+p[1],0)} ${esc(T.rakat)}</span></button>`).join("")}
+const monthName=(y,m)=>{try{return new Intl.DateTimeFormat(S.lang,{month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(Date.UTC(y,m-1,15)))}catch(e){return m+"/"+y}};
+const dateName=n=>{try{return new Intl.DateTimeFormat(S.lang,{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(Date.UTC(n.year,n.month-1,n.day)))}catch(e){return n.day+"."+n.month+"."+n.year}};
+let ayY,ayM,vtIv=0;
+function vtGun(){const n=nowIn(S.loc.tz),tt=times(n.year,n.month,n.day),now=n.hour*60+n.minute+n.second/60;
+  let k=tt.findIndex(x=>x>now),hedef,ad;
+  if(k<0){const d=new Date(Date.UTC(n.year,n.month-1,n.day+1));hedef=times(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate())[0]+1440;ad=T.tm[0]}else{hedef=tt[k];ad=T.tm[k]}
+  const kal=Math.max(0,Math.round((hedef-now)*60));
+  $("vt-yer").textContent=S.loc.n;$("vt-tarih").textContent=dateName(n);
+  $("vt-sad").textContent=fmt(T.left,{x:ad});$("vt-say").textContent=[kal/3600|0,(kal%3600)/60|0,kal%60].map(x=>String(x).padStart(2,"0")).join(":");
+  $("vt-saat").textContent=ad+" "+hm(hedef);
+  $("vt-gun").innerHTML=tt.map((x,j)=>`<li class="${j==k?"su":""}">${esc(T.tm[j])}<b>${hm(x)}</b></li>`).join("")}
+function vtAy(){const n=nowIn(S.loc.tz);$("ay-ad").textContent=monthName(ayY,ayM);
+  $("ay-th").innerHTML=`<th>${esc(T.day)}</th>`+T.tm.map(x=>`<th>${esc(x)}</th>`).join("");
+  const gs=new Date(Date.UTC(ayY,ayM,0)).getUTCDate();let h="";
+  for(let d=1;d<=gs;d++){const tt=times(ayY,ayM,d);h+=`<tr class="${d==n.day&&ayM==n.month&&ayY==n.year?"bu":""}"><td>${d}</td>${tt.map(x=>`<td>${hm(x)}</td>`).join("")}</tr>`}
+  $("ay-tb").innerHTML=h;$("vt-not").textContent=fmt(T.note,{x:METHODS[curMethod()].n})}
+function renderVakit(){clearInterval(vtIv);$("vt-yok").hidden=!!S.loc;$("vt-var").hidden=!S.loc;if(!S.loc)return;
+  const n=nowIn(S.loc.tz);if(!ayY){ayY=n.year;ayM=n.month}vtGun();vtAy();vtIv=setInterval(vtGun,1000)}
+let tab="namaz";
+function sekme(x){tab=x;document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t==x));
+  ["namaz","vakit","ayar"].forEach(k=>$("t-"+k).hidden=k!=x);clearInterval(vtIv);
+  if(x=="vakit")renderVakit();if(x=="ayar")renderSet();if(x=="namaz")renderV();store.set("nz-tab",x)}
+document.querySelector(".tabs").onclick=e=>{const b=e.target.closest("button");if(b)sekme(b.dataset.t)};
+$("vt-git").onclick=()=>sekme("ayar");
+$("ay-geri").onclick=()=>{if(--ayM<1){ayM=12;ayY--}vtAy()};$("ay-ileri").onclick=()=>{if(++ayM>12){ayM=1;ayY++}vtAy()};
+
+/* ---------- ayarlar sekmesi ---------- */
+const radio=(name,opts,val)=>opts.map(([v,l,off])=>`<label class="${off?"off":""}"><input type="radio" name="${name}" value="${v}" ${String(v)==String(val)?"checked":""} ${off?"disabled":""}> ${esc(l)}${off?` <small>${esc(T.soon)}</small>`:""}</label>`).join("");
+const country=cc=>{try{return new Intl.DisplayNames([S.lang],{type:"region"}).of(cc)}catch(e){return cc}};
+function renderSet(){
+  $("s-lang").innerHTML=Object.entries(I18N).map(([k,v])=>`<option value="${k}" ${k==S.lang?"selected":""}>${esc(v.name)}</option>`).join("");
+  $("s-yer").innerHTML=S.loc?`<b>${esc(S.loc.n)}</b><span>${esc(country(S.loc.cc))}</span>`:`<span>${esc(T.noLoc)}</span>`;
+  $("s-met").innerHTML=`<option value="auto">${esc(T.auto)}${S.loc?" — "+esc(METHODS[autoMethod(S.loc.cc)].n):""}</option>`+Object.entries(METHODS).map(([k,m])=>`<option value="${k}" ${k==S.method?"selected":""}>${esc(m.n)}</option>`).join("");
+  $("s-asr").innerHTML=radio("asr",[["auto",T.auto],[1,T.asr1],[2,T.asr2]],S.asr);
+  $("s-mez").innerHTML=radio("mez",[["h",T.han],["s",T.saf,1]],"h");
+  $("s-chr").innerHTML=radio("chr",[["w",T.wom],["m",T.man,1]],"w");
+}
+$("s-lang").onchange=e=>{S.lang=e.target.value;save();applyLang();renderSet()};
+$("s-met").onchange=e=>{S.method=e.target.value;save()};
+$("s-asr").onchange=e=>{S.asr=e.target.value;save()};
+let CITY=null;
+async function cities(){if(CITY)return CITY;const r=await fetch("cities.json");const j=await r.json();CITY=j.c.map(c=>({n:c[0],cc:c[1],lat:c[2],lng:c[3],tz:j.tz[c[4]],k:c[0].normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}));return CITY}
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/ı/g,"i");
+let araT=0;
+$("s-ara").oninput=e=>{clearTimeout(araT);const q=norm(e.target.value.trim());if(q.length<2){$("sonuc").innerHTML="";return}
+  araT=setTimeout(async()=>{const C=await cities();const a=C.filter(c=>c.k.startsWith(q)),b=a.length<12?C.filter(c=>!c.k.startsWith(q)&&c.k.includes(q)):[];
+    $("sonuc").innerHTML=[...a,...b].slice(0,12).map(c=>`<li><button data-c="${C.indexOf(c)}">${esc(c.n)} <small>${esc(country(c.cc))}</small></button></li>`).join("")},150)};
+function setLoc(c){S.loc={n:c.n,cc:c.cc,lat:c.lat,lng:c.lng,tz:c.tz};ayY=0;save();$("s-ara").value="";$("sonuc").innerHTML="";renderSet();renderV()}
+$("sonuc").onclick=e=>{const b=e.target.closest("[data-c]");if(b)setLoc(CITY[+b.dataset.c])};
+$("s-gps").onclick=()=>{$("s-gpserr").hidden=true;
+  const fail=()=>{$("s-gpserr").hidden=false};
+  try{navigator.geolocation.getCurrentPosition(async p=>{const C=await cities();const{latitude:la,longitude:lo}=p.coords;let best=null,bd=1e9;
+    for(const c of C){const d=(c.lat-la)**2+((c.lng-lo)*Math.cos(la*Math.PI/180))**2;if(d<bd){bd=d;best=c}}
+    let tz;try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
+    setLoc({n:best?best.n:la.toFixed(2)+", "+lo.toFixed(2),cc:best?best.cc:"",lat:la,lng:lo,tz:tz||(best&&best.tz)||"UTC"})},fail,{timeout:12000})}catch(e){fail()}};
+
+/* ---------- hız ---------- */
+let tempo=store.get("nz-tempo2",1)||1;
+const tName=v=>T.sp[v<.7?0:v<.9?1:v<=1.1?2:v<1.3?3:4];
+const saveT=()=>{$("tempo").value=tempo;$("tempo2").value=tempo;$("tempoOut").textContent=tName(tempo);$("hizyaz").textContent=tName(tempo);store.set("nz-tempo2",tempo)};
+$("tempo").oninput=e=>{tempo=+e.target.value;saveT()};
+$("tesbihat").checked=store.get("nz-tes2",false);$("tesbihat").onchange=e=>store.set("nz-tes2",e.target.checked);
+
+/* ---------- oynatıcı ---------- */
+let lastPose="niyet",i=0,timer=0,remain=0,startT=0,paused=false,V=null,lock=null,els=[],cp=0;
+const dur=it=>{if(it.fix)return 1000*Math.max(it.s/tempo,it.s*.85);if(it.t3)return 1000/tempo*1.45;return 1000/tempo*(it.s?it.s:it.k=="say"?(0.75+it.t.length*0.085):it.k=="info"?(3.4+it.t.length*0.03):1.3)};
+function nextIdx(j,d){do j+=d;while(j>=0&&j<L.length&&L[j].k=="sec");return j}
+function blockStart(j){for(;;){const p=nextIdx(j,-1);if(p<0||L[p].pose!=L[j].pose)return j;j=p}}
+function renderList(){
+  let h="";L.forEach((it,j)=>{if(it.k=="sec")h+=`<div class="sec">${esc(it.t)}</div>`;else if(it.k!="sil"&&!(it.t3&&it.rep>1))h+=`<div class="ln ${it.k}${it.l?" lbl":""}${it.t3?" t3":""}" id="l${j}" data-a="${j}" data-b="${it.t3?j+2:j}" ${it.l?`data-l="${esc(it.l)}"`:""} dir="${it.k=="info"?"auto":"ltr"}">${esc(it.t)}${it.t3?`<span class="sy">1/3</span>`:""}<i class="t"></i></div>`});
+  $("akis").innerHTML=h;els=L.map((it,j)=>$("l"+(it.t3?j-it.rep+1:j)))}
+function show(j){
+  i=j;const it=L[j],el=els[j];
+  document.querySelectorAll("#akis .ln").forEach(e=>{const a=+e.dataset.a,b=+e.dataset.b;e.classList.toggle("cur",j>=a&&j<=b);e.classList.toggle("past",b<j);const x=e.querySelector(".t");x.style.transition="none";x.style.width="0"});
+  if(it.t3&&el)el.querySelector(".sy").textContent=it.rep+"/3";
+  if(el)el.scrollIntoView({block:"center",behavior:"smooth"});
+  if(it.pose!=lastPose){lastPose=it.pose;setPose(it.pose)}
+  const p=V.parts[it.part];$("rpart").textContent=p?pName(p):T.tesbT;$("ryer").textContent=it.rk||"";
+  $("rprog").style.width=(100*j/(L.length-1))+"%";run(dur(it))}
+function bar(ms){const e=els[i];if(!e)return;const x=e.querySelector(".t");requestAnimationFrame(()=>{x.style.transition=`width ${ms}ms linear`;x.style.width="100%"})}
+function run(ms){clearTimeout(timer);remain=ms;startT=performance.now();bar(ms);timer=setTimeout(adv,ms)}
+function adv(){const n=nextIdx(i,1);if(n<L.length)show(n);else finish()}
+function pause(){if(paused)return;paused=true;clearTimeout(timer);remain-=performance.now()-startT;const e=els[i];if(e){const x=e.querySelector(".t"),w=getComputedStyle(x).width;x.style.transition="none";x.style.width=w}$("durdu").classList.add("on")}
+function resume(){paused=false;$("durdu").classList.remove("on");const ms=Math.max(remain,300);startT=performance.now();remain=ms;bar(ms);timer=setTimeout(adv,ms)}
+function jump(j){paused=false;$("durdu").classList.remove("on");show(j)}
+function finish(){clearTimeout(timer);i=L.length;$("rprog").style.width="100%";
+  const p=V.parts[cp],nx=V.parts[cp+1];$("bt-t").textContent=fmt(T.done,{x:pName(p)});
+  $("bt-next").innerHTML=nx?`<button class="parca" id="bt-go"><i>${cp+2}</i><b>${esc(pName(nx))}</b><span>${nx[1]} ${esc(T.rakat)} ›</span></button>`:`<p style="margin:0 0 14px;color:var(--mute)">${esc(T.accept)}</p>`;
+  $("bitti").classList.add("on")}
+async function wake(){try{lock=await navigator.wakeLock?.request("screen")}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible"&&$("run").classList.contains("on"))wake()});
+async function start(pi,cd){
+  cp=pi;const last=pi==V.parts.length-1;
+  build(V,pi,$("tesbihat").checked&&last);renderList();$("rvakit").textContent=vName(V);$("rprog").style.width="0";
+  wake();try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen?.()}catch(e){}
+  ["secim","bitti"].forEach(x=>$(x).classList.remove("on"));
+  $("home").style.display="none";$("run").classList.add("on");shown="";lastN="niyet";lastPose="niyet";fade("kavma",10);
+  let n=cd;$("hazir").classList.add("on");$("say").textContent=n;
+  const iv=setInterval(()=>{n--;if(n<=0){clearInterval(iv);$("hazir").classList.remove("on");show(nextIdx(-1,1))}else $("say").textContent=n},1000)}
+function openV(id){V=VAKIT.find(v=>v.id==id);$("sc-t").textContent=fmt(T.ptitle,{x:vName(V)});
+  $("sc-list").innerHTML=V.parts.map((p,k)=>`<button class="parca" data-p="${k}"><i>${k+1}</i><b>${esc(pName(p))}</b><span>${p[1]} ${esc(T.rakat)} ›</span></button>`).join("");$("secim").classList.add("on")}
+$("vakitler").onclick=e=>{const b=e.target.closest(".vk");if(b)openV(b.dataset.id)};
+$("sc-list").onclick=e=>{const b=e.target.closest("[data-p]");if(b)start(+b.dataset.p,5)};
+$("sc-x").onclick=()=>$("secim").classList.remove("on");
+$("bt-next").onclick=e=>{if(e.target.closest("#bt-go"))start(cp+1,4)};
+$("bt-home").onclick=()=>exit();
+$("run").onclick=()=>{if(i<L.length)pause()};
+$("devam").onclick=resume;
+$("geri").onclick=()=>{let s=blockStart(i);if(s==i){const p=nextIdx(i,-1);if(p>=0)s=blockStart(p)}jump(s)};
+$("ileri").onclick=()=>{let j=i;const p=L[j].pose;while(j<L.length&&(L[j].k=="sec"||L[j].pose==p))j++;jump(j<L.length?j:i)};
+$("tempo2").oninput=e=>{const o=tempo;tempo=+e.target.value;remain=remain*o/tempo;saveT()};
+function exit(){clearTimeout(timer);paused=false;["durdu","bitti","secim","hazir"].forEach(x=>$(x).classList.remove("on"));$("run").classList.remove("on");$("home").style.display="";renderV();try{lock?.release();document.fullscreenElement&&document.exitFullscreen()}catch(e){}}
+$("cik").onclick=exit;
+
+applyLang();saveT();save();
+let framed=true;try{framed=window.self!==window.top}catch(e){}if(framed||!navigator.geolocation)$("s-gps").hidden=true;
+sekme(S.loc?store.get("nz-tab","namaz"):"ayar");
+}
+</script>
+</body>
+</html>
